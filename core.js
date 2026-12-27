@@ -783,32 +783,34 @@ MM.draw3d = function (g, o) {
     h += poly([P(A[0], A[1], 0), P(B[0], B[1], 0), P(B[0], B[1], 16), P(A[0], A[1], 16)], D ? "#3a1f28" : "#e8e0d2", D ? "#5e3641" : "#b9ad99", 0.9);
   });
   if (g.bg) h += `<image href="${g.bg.src}" x="0" y="0" width="${g.bg.w}" height="${g.bg.h}" opacity="${g.plan ? 1 : 0.45}" preserveAspectRatio="none" transform="matrix(${V.c} ${V.K * V.s} ${-V.s} ${V.K * V.c} ${-V.c * V.cx + V.s * V.cy} ${V.K * (-V.s * V.cx - V.c * V.cy)})"/>`;
-  if (!g.hasArea) for (const s of g.segs) {
-    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, len = Math.hypot(dx, dy) || 1, nx = -dy / len * g.cw / 2, ny = dx / len * g.cw / 2;
-    h += poly([P(s.x1 + nx, s.y1 + ny, 0.2), P(s.x2 + nx, s.y2 + ny, 0.2), P(s.x2 - nx, s.y2 - ny, 0.2), P(s.x1 - nx, s.y1 - ny, 0.2)], s.kind === "link" ? (D ? "#3d222b" : "#e6d9c6") : (D ? "#462832" : "#ece1d0"), D ? "#5a3540" : "#d9cbb6", 0.6);
+  /* ruas: primeiro todos os contornos, depois todos os pisos na mesma cor. Assim os cruzamentos se abrem em vez de uma rua cortar a outra */
+  if (!g.hasArea) {
+    const rua = (s, folga) => {
+      const dx = s.x2 - s.x1, dy = s.y2 - s.y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, m = g.cw / 2 + folga, e = (s.kind === "link" ? g.cw / 2 : 0) + folga;
+      return [[s.x1 - ux * e - uy * m, s.y1 - uy * e + ux * m], [s.x2 + ux * e - uy * m, s.y2 + uy * e + ux * m], [s.x2 + ux * e + uy * m, s.y2 + uy * e - ux * m], [s.x1 - ux * e + uy * m, s.y1 - uy * e - ux * m]].map(([x, y]) => P(x, y, 0.2));
+    };
+    for (const s of g.segs) h += poly(rua(s, 1.2), D ? "#70434f" : "#b7a78d");
+    for (const s of g.segs) h += poly(rua(s, 0), D ? "#462832" : "#ece1d0");
   }
   for (const sh of g.shapes || []) {
     if (!g.bg && (sh.k === "area" || sh.k === "praca")) h += poly(sh.pts.map(([x, y]) => P(x, y, 0.25)), sh.k === "praca" ? (D ? "#54303b" : "#efe2c8") : (D ? "#462832" : "#ece1d0"), D ? "#5a3540" : "#d9cbb6", 0.6);
     else if (sh.k === "bloco" || (sh.k === "loja" && !sh.st)) h += box(0, 0, 0, 0, 0, sh.k === "bloco" ? 10 : 6, D ? "#3d222b" : "#e9e2d6", D ? "#6d414d" : "#d8d0c2", "rgba(0,0,0,.2)", 0.6, sh.pts).h;
     if (sh.t && (sh.k === "area" || sh.k === "praca")) { const p = P(sh.cx, sh.cy, 0.5); h += `<text x="${r1(p.x)}" y="${r1(p.y)}" font-size="9" font-weight="900" fill="${D ? "#f3c9d0" : "#6b1c2b"}" text-anchor="middle" pointer-events="none"${halo}>${esc(sh.t.toUpperCase())}</text>`; }
   }
-  for (const L of g.lanes) {
-    const s = L.seg, len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1) || 1, ux = (s.x2 - s.x1) / len, uy = (s.y2 - s.y1) / len;
-    const lab = (t, anchor) => { const p = P(s.x1 + ux * t, s.y1 + uy * t, 0.4); return `<text class="cor3" x="${r1(p.x)}" y="${r1(p.y + 2.5)}" font-size="7.5" font-weight="800" fill="${D ? "#f3c9d0" : "#6b1c2b"}" text-anchor="${anchor}" pointer-events="none"${halo}>${esc(L.name)}</text>`; };
-    h += lab(10, "start"); if (len > 260) h += lab(len - 10, "end");
-  }
-  if (!g.hasArea) for (const s of g.segs) {
-    if (s.kind === "link") continue;
-    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, len = Math.hypot(dx, dy) || 1, nx = -dy / len * g.cw / 2, ny = dx / len * g.cw / 2, ec = D ? "#70434f" : "#b7a78d";
-    [1, -1].forEach(k => { const a = P(s.x1 + nx * k, s.y1 + ny * k, 0.3), c = P(s.x2 + nx * k, s.y2 + ny * k, 0.3); h += `<line x1="${r1(a.x)}" y1="${r1(a.y)}" x2="${r1(c.x)}" y2="${r1(c.y)}" stroke="${ec}" stroke-width="1" pointer-events="none"/>`; });
-  }
   for (const s of g.stores) { if (!s.door) continue; const a = P(s.door.x, s.door.y, 0.5); h += `<ellipse cx="${r1(a.x)}" cy="${r1(a.y)}" rx="3.2" ry="${r1(3.2 * V.K)}" fill="${s.vaga ? "#e2a400" : "var(--acc2)"}" opacity=".85" pointer-events="none"/>`; }
+  /* nome da rua pintado no piso, na faixa que a loja da frente não cobre */
+  for (const L of g.lanes) {
+    const s = L.seg, len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1) || 1, k0 = ((s.x2 - s.x1) * V.c - (s.y2 - s.y1) * V.s) < 0 ? -1 : 1, ux = k0 * (s.x2 - s.x1) / len, uy = k0 * (s.y2 - s.y1) / len;
+    const vx = -uy, vy = ux, A = [ux * V.c - uy * V.s, (ux * V.s + uy * V.c) * V.K], B = [vx * V.c - vy * V.s, (vx * V.s + vy * V.c) * V.K], fundo = B[1] > 0 ? -1 : 1, fs = Math.min(10, g.cw * 0.5);
+    const lab = (t, anchor) => { const d = fundo * g.cw * 0.24, p = P((k0 > 0 ? s.x1 : s.x2) + ux * t + vx * d, (k0 > 0 ? s.y1 : s.y2) + uy * t + vy * d, 0.4); return `<text class="cor3" transform="matrix(${[A[0], A[1], B[0], B[1]].map(v => v.toFixed(3)).join(" ")} ${r1(p.x)} ${r1(p.y)})" y="${r1(fs * 0.35)}" font-size="${r1(fs)}" font-weight="800" fill="${D ? "#f3c9d0" : "#6b1c2b"}" text-anchor="${anchor}" pointer-events="none"${halo}>${esc(L.name)}</text>`; };
+    h += lab(0, "start"); if (len > 260) h += lab(len, "end");
+  }
 
   const depth = s => { const dx = s.cx - V.cx, dy = s.cy - V.cy; return dx * V.s + dy * V.c; };
   const stores = g.stores.slice().sort((a, b) => depth(a) - depth(b)), tops = {};
   for (const s of stores) {
     const on = !o.filter || o.filter(s), sel = o.sel === s.id, col = MM.SEGCOLOR[s.prim] || "#999";
-    const H = !on ? 3 : sel ? 26 : s.dest ? 18 : 14, k = Math.min(1, s.bw / 40), wall = D ? "#6d414d" : "#d8d0c2";
+    const H = !on ? 3 : sel ? 18 : s.dest ? 12 : 9, /* baixo o bastante para a rua de trás continuar à vista */ k = Math.min(1, s.bw / 40), wall = D ? "#6d414d" : "#d8d0c2";
     const bx = box(s.cx, s.cy, s.ang, s.bw, s.bh, s.poly ? Math.min(H, 8 + (sel ? 10 : 0)) : H, sel ? (D ? "#7a3348" : "#ffe3e3") : s.vaga ? (D ? "#5a4a12" : "#ffe69a") : s.dest ? (D ? "#4a2f38" : "#fffaf0") : (D ? hexMix(col, 22, 0.7) : hexMix(col, 255, 0.78)), sel ? col : wall, sel ? "var(--acc)" : s.vaga ? "#c98a00" : s.dest ? "#e2a400" : "rgba(0,0,0,.25)", sel ? 2 : s.dest ? 1.6 : 0.6, s.poly);
     tops[s.id] = bx.top;
     h += `<g data-id="${s.id}" opacity="${on ? 1 : 0.35}" style="cursor:pointer">${bx.h}`;

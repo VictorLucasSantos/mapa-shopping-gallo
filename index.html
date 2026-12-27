@@ -446,7 +446,8 @@ function declutter3d(m){
   m.querySelectorAll(".legenda .lgs, .ent .lgs, .bdg .lgs, .parei .lgs").forEach(add);
   document.querySelectorAll("#mapwrap .fab, #mapwrap .fabl button, #locb").forEach(add);
   const hit=a=>P.some(b=>!(a.right<b.left||a.left>b.right||a.bottom<b.top||a.top>b.bottom));
-  m.querySelectorAll("text.cor3").forEach(t=>{ t.style.visibility=""; const r=t.getBoundingClientRect(); if(!r.width) return; if(hit(r)) t.style.visibility="hidden"; else P.push(r); });
+  m.querySelectorAll("text.cor3").forEach(t=>{ t.style.visibility=""; if(!t.getBoundingClientRect().width) return; /* o texto é inclinado: testa pontos ao longo dele, não a caixa inteira */
+    const b=t.getBBox(), M=t.getScreenCTM(); if(b.height*Math.hypot(M.a,M.b)<9){ t.style.visibility="hidden"; return; } for(let i=0;i<=8;i++){ const q=new DOMPoint(b.x+b.width*i/8,b.y+b.height/2).matrixTransform(M); if(hit({left:q.x-3,right:q.x+3,top:q.y-3,bottom:q.y+3})){ t.style.visibility="hidden"; return; } } });
   const gs=[...m.querySelectorAll("g[data-id]")].reverse(), sel=st.sel!=null?gs.find(g=>+g.dataset.id===st.sel):null; if(sel){ gs.splice(gs.indexOf(sel),1); gs.unshift(sel); }
   gs.forEach(g=>g.querySelectorAll(".m3, text.zl").forEach(e=>{ e.style.visibility=""; const r=e.getBoundingClientRect(); if(!r.width) return; if(hit(r)) e.style.visibility="hidden"; else P.push(r); }));
 }
