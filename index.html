@@ -295,6 +295,8 @@ footer#bar{display:flex;background:var(--panel);border-top:1px solid var(--line)
 #map .legenda{animation:legenda .26s cubic-bezier(.2,.8,.2,1) both}
 @keyframes legenda{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 #map.zf .legenda{display:none}
+/* corredor longo visto de longe: a linha do passo mantém a espessura, a loja de destino continua nomeada e as bolhas de contagem saem da frente */
+#map.zf .trecho polyline{vector-effect:non-scaling-stroke}#map.zf:has(.trecho) .clu{display:none}#map.zf:has(.trecho) .legenda{display:block}
 /* alto contraste (sol forte) */
 [data-hc]{--lst:#9a3412;--lst-ink:#fff;--ent-bg:#4a0010;--ent-ink:#fff;--bdg-bg:#4a0010;--bdg-ink:#fff;--ink:#000;--mut:#33252a;--line:#7d6a6f;--bg:#fff;--panel:#fff;--panel2:#fff;--corr:#cdbab5;--store:#fff;--acc:#a30021;--acc2:#4a0010;--chip:#ece0dc;--halo:#fff;--glass:#fff;--gold-ink:#5c3d00}
 [data-hc][data-theme=dark]{--lst:#ffb15c;--lst-ink:#000;--ent-bg:#fff;--ent-ink:#000;--bdg-bg:#ffd25e;--bdg-ink:#000;--chip:#2a1a20;--acc:#ff8fa0;--acc-ink:#1a0d11;--acc2:#f3c9d0;--ink:#fff;--mut:#e8d8dc;--line:#b49aa1;--bg:#000;--panel:#120a0d;--panel2:#120a0d;--corr:#4d3a40;--store:#1d1216;--halo:#000;--glass:#120a0d;--gold-ink:#ffd25e}
@@ -340,7 +342,7 @@ footer#bar{display:flex;background:var(--panel);border-top:1px solid var(--line)
   <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa do andar"></svg>
   <div class="fabl"><button id="mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>Marcar onde estou</button></div>
   <div class="fab">
-    <button id="navb" class="on" aria-label="Navegar até a loja (mapa que gira com o celular ou câmera)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
+    <button id="navb" class="on" aria-label="Navegar"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
     <button id="v3" class="t3" aria-label="Alternar entre mapa 2D e 3D">3D</button>
     <button id="rl" class="rot" aria-label="Girar para a esquerda">⟲</button>
     <button id="rr" class="rot" aria-label="Girar para a direita">⟳</button>
@@ -471,6 +473,13 @@ function lod(vb){
 }
 /* anti-colisão: nada se sobrepõe. Prioridade: selecionada, lista, destaque, resto. Tenta a pílula; se bater, vira só o ícone; se ainda bater, some até aproximar mais */
 /* placa da entrada: se a entrada está na tela mas a placa sai pela borda, empurra a placa para dentro (4) */
+/* na tela: o começo do trecho do passo atual e a seta (ou anel) do fim; placa e legenda não cobrem nenhum dos dois */
+function pontasTrecho(m){
+  const tr=st.step!=null&&m.querySelector(".trecho"); if(!tr) return [];
+  const l=[tr.querySelector(".pin").getBoundingClientRect()], ln=tr.querySelector("polyline");
+  if(ln){ const p=ln.points[0], c=ln.getScreenCTM(), x=p.x*c.a+p.y*c.c+c.e, y=p.x*c.b+p.y*c.d+c.f; l.push({left:x-7,right:x+7,top:y-7,bottom:y+7}); }
+  return l;
+}
 function clampPlaca(m){
   const g=m.querySelector(".ent"); if(!g||g.dataset.x==null) return; const ex=+g.dataset.x, ey=+g.dataset.y; g.setAttribute("transform",`translate(${ex} ${ey})`);
   const w=$("mapwrap").getBoundingClientRect(), vb=pz.vb(), u=vb.w/(w.width||1), px=w.left+(ex-vb.x)/u, py=w.top+(ey-vb.y)/u;
@@ -479,10 +488,12 @@ function clampPlaca(m){
   if(r.left<w.left+M) dx=w.left+M-r.left; else if(r.right>w.right-M) dx=w.right-M-r.right;
   if(r.top<w.top+M) dy=w.top+M-r.top; else if(r.bottom>w.bottom-M) dy=w.bottom-M-r.bottom;
   if(dx||dy) g.setAttribute("transform",`translate(${ex+dx*u} ${ey+dy*u})`);
-  /* o anel ou a seta do passo atual fica à vista: a placa sobe ou, sem espaço, desce */
-  const t=st.step!=null&&m.querySelector(".trecho .pin"); if(!t) return;
-  const a=g.querySelector(".lgs").getBoundingClientRect(), b=t.getBoundingClientRect(); if(a.right<b.left||a.left>b.right||a.bottom<b.top||a.top>b.bottom) return;
-  const sobe=a.bottom-b.top+4, my=a.top-sobe>=w.top+M?-sobe:b.bottom-a.top+4; g.setAttribute("transform",`translate(${ex+dx*u} ${ey+(dy+my)*u})`);
+  /* passo atual: a placa desvia do começo do trecho e da seta (ou anel) do fim, de preferência para cima */
+  const livres=pontasTrecho(m); if(!livres.length) return;
+  const a=g.querySelector(".lgs").getBoundingClientRect(), bate=(x,y)=>livres.some(b=>a.right+x>b.left&&a.left+x<b.right&&a.bottom+y>b.top&&a.top+y<b.bottom);
+  if(!bate(0,0)) return;
+  const op=livres.flatMap(b=>[[0,b.top-a.bottom-4],[0,b.bottom-a.top+4],[b.left-a.right-4,0],[b.right-a.left+4,0]]).filter(([x,y])=>!bate(x,y)&&a.left+x>=w.left+2&&a.right+x<=w.right-2&&a.top+y>=w.top+2&&a.bottom+y<=w.bottom-2).sort((p,q)=>(q[1]<0)-(p[1]<0)||Math.hypot(...p)-Math.hypot(...q))[0]; /* de preferência para cima, fora da linha */
+  if(op) g.setAttribute("transform",`translate(${ex+(dx+op[0])*u} ${ey+(dy+op[1])*u})`);
 }
 /* 3D: nomes de corredor e rótulos de loja não ficam sob a placa, os selos, a legenda nem os controles; a loja da frente ganha o lugar (7) */
 function declutter3d(m){
@@ -528,12 +539,17 @@ const pz = MM.panZoom($("map"), $("mapwrap"), {
 function centerOn(x,y,w){ const p = st.v3 ? V().P(x,y,0) : {x,y}; pz.center(p.x,p.y,w); relod(); }
 /* depois de mover o mapa por código, recalcula o nível de zoom e o anti-colisão dos rótulos */
 function relod(){ try{ lod(pz.vb()); declutter(); ajustaLegenda(); }catch(e){} }
-/* legenda colada na borda (menos de 12 px) troca de lado uma vez */
+/* legenda colada na borda (menos de 12 px), atrás dos botões do mapa ou sobre uma ponta do trecho troca de lado uma vez, se couber */
 function ajustaLegenda(){
   if(ajustaLegenda.busy) return; const l=$("map").querySelector(".legenda .lgs"); if(!l) return;
-  const r=l.getBoundingClientRect(), w=$("mapwrap").getBoundingClientRect(); let lado=null;
-  if(r.left<w.left+12) lado=false; else if(r.right>w.right-12) lado=true; if(lado===null||st.legForce===lado) return;
-  st.legForce=lado; ajustaLegenda.busy=true; try{ draw(); }finally{ ajustaLegenda.busy=false; }
+  const cruza=(a,b)=>a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom, cobre=q=>pontasTrecho($("map")).some(b=>[...q.querySelectorAll("text")].some(t=>cruza(t.getBoundingClientRect(),b)));
+  const r=l.getBoundingClientRect(), w=$("mapwrap").getBoundingClientRect(), fb=document.querySelector("#mapwrap .fab").getBoundingClientRect(), dir=fb.width&&r.bottom>fb.top&&r.top<fb.bottom?fb.left:w.right, F=dir===w.right?12:4; let lado=null;
+  const c=l.querySelector(".pt").getBoundingClientRect(), x=(c.left+c.right)/2, esq=(r.left+r.right)/2<x, sobre=cobre(l);
+  if(r.left<w.left+F) lado=false; else if(r.right>dir-F&&(dir===w.right||x-r.width>w.left+F)) lado=true;
+  else if(sobre&&(esq?x+r.width<dir-12:x-r.width>w.left+12)) lado=!esq;
+  if(lado!==null&&st.legForce!==lado){ st.legForce=lado; ajustaLegenda.busy=true; try{ draw(); }finally{ ajustaLegenda.busy=false; } }
+  /* não coube de nenhum lado: neste passo vale mais ver o trecho do que o nome */
+  if(st.step!=null){ const q=$("map").querySelector(".legenda .lgs"); if(q&&cobre(q)) q.style.display="none"; }
 }
 /* andar na tela, descontando os controles: planta desenhada e 3D inteiros; esquemático largo mostra o começo (topo à esquerda) em tamanho legível */
 function fit(full){ const g=G[st.g]; if(!g) return; const b=st.v3 ? V().bounds : MM.bounds(g);
@@ -579,18 +595,21 @@ function fitRoute(){
 /* enquadra só o trecho do passo atual */
 function fitTrecho(t){
   if(!t||t.g!==st.g) return fitRoute(); const f=p=>st.v3?V().P(p.x,p.y,0):p, pts=t.pts.map(f);
-  fitPts(pts,{foco:pts[pts.length-1]});
+  fitPts(pts,{inteiro:true});
 }
 /* enquadra pontos do mapa fora da área dos controles: botões à direita, "Marcar onde estou" embaixo e o aviso de posição em cima (15) */
 function fitPts(pts,op){
   op=op||{}; let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity; pts.forEach(p=>{ x0=Math.min(x0,p.x); y0=Math.min(y0,p.y); x1=Math.max(x1,p.x); y1=Math.max(y1,p.y); });
+  const some=q=>{ const e=document.querySelector(q); return !e||!e.offsetWidth; }; /* controles escondidos (totem, apresentação) não tomam lugar */
   /* L e T: margem para as placas de tamanho fixo (entrada, selo de andar) e para o aviso de posição */
-  const nb=$("map").querySelectorAll(".bdg").length, bdg=nb>0, W=$("mapwrap").clientWidth||360, H=$("mapwrap").clientHeight||400, R=72, B=64, L=44, T=($("locb").style.display==="flex"?50:0)+(bdg?58+26*Math.max(0,nb-1):30);
+  const nb=$("map").querySelectorAll(".bdg").length, bdg=nb>0, W=$("mapwrap").clientWidth||360, H=$("mapwrap").clientHeight||400, R=some("#mapwrap .fab")?28:72, B=some("#mark")?24:64, L=44, T=($("locb").style.display==="flex"?50:0)+(bdg?58+26*Math.max(0,nb-1):op.inteiro?46:30);
   const pad=op.pad!=null?op.pad:50, minW=op.livre?40:400, minH=op.livre?40:300;
   const uw=Math.max(120,W-R-L), uh=Math.max(120,H-B-T), sw=Math.max(minW,x1-x0+pad*2), sh=Math.max(minH,y1-y0+pad*2);
   let u=Math.max(sw/uw, sh/uh), cx=(x0+x1)/2, cy=(y0+y1)/2;
   /* rota longa: não afasta além do nível em que a legenda e os rótulos ainda aparecem; centra no destino */
-  const umax=1/0.42; if(!op.livre && u>umax){ u=umax; if(op.foco){ cx=op.foco.x; cy=op.foco.y; } }
+  /* passo da rota: o trecho inteiro, do começo ao fim, com folga em pixels; afasta o quanto for preciso */
+  if(op.inteiro) u=Math.max(minW/uw, minH/uh, (x1-x0)/Math.max(60,uw-36), (y1-y0)/Math.max(60,uh-36));
+  const umax=1/0.42; if(!op.livre && !op.inteiro && u>umax){ u=umax; if(op.foco){ cx=op.foco.x; cy=op.foco.y; } }
   pz.fit({x:cx-(L+uw/2)*u, y:cy-(T+uh/2)*u, w:W*u, h:H*u},Infinity); relod();
 }
 $("zin").onclick=()=>pz.zoom(1.4); $("zout").onclick=()=>pz.zoom(1/1.4); $("zfit").onclick=()=>fit(true);
@@ -654,7 +673,7 @@ $("bar").onclick=e=>{ const b=e.target.closest("button[data-v]"); if(!b) return;
   if(v==="list"&&st.list.length){ const o=ensureOrder(); if(o.length&&!o.some(s=>s.g===st.g)) showGroup(o[0].g,false); fitRoute(); } };
 /* arrastar a gaveta: para cima abre, para baixo fecha (cartão de loja, rota, painel) */
 function dismiss(){
-  if(st.view==="store"){ backFromStore(); return true; }
+  if(st.view==="store"){ voltaUma(); return true; }
   if(st.view==="fac"){ closeFac(); return true; }
   if(st.view==="share"){ fechaShare(); return true; }
   if(st.sheet==="full"){ setSheet("mid"); return true; }
@@ -779,7 +798,7 @@ function showGroup(k,doFit){ prepBg(G[k]); st.g=k; renderTabs(); draw(); if(doFi
 function selectStore(id,center,notrack){
   const s=STORES[id]; if(st.view!=="store") st.back=st.view;
   if(!notrack) guardaRec(st.back==="results"?st.q:"",s.s);
-  st.sel=id; st.view="store"; st.fac=null; st.legForce=null; st.guia=false; st.step=null; st.rec=false;
+  st.sel=id; st.view="store"; st.fac=null; st.legForce=null; st.guia=false; st.deGuia=false; st.step=null; st.rec=false;
   st.card=!lado(); /* no computador o painel lateral já abre com o passo a passo */
   if (st.g!==s.g) showGroup(s.g,false);
   if (st.sheet==="peek"||st.sheet==="full") setSheet("mid"); else markBar();
@@ -797,21 +816,29 @@ function vaiPasso(i,foco){
   $("sr").textContent=`Passo ${st.step+1} de ${n}. ${semTag(lg.steps[st.step])}`;
   const b=st.guia?$(foco):$("sb").querySelector(`[data-step="${st.step}"]`); if(b) (b.disabled?$("pnext"):b).focus({preventScroll:true});
 }
-function todosPassos(){ st.guia=false; setSheet("mid"); renderSheet(); draw(); foco($("sb").querySelector(".stb[aria-current]")||$("back")); }
+function todosPassos(){ st.deGuia=st.guia; st.guia=false; setSheet("mid"); renderSheet(); draw(); foco($("sb").querySelector(".stb[aria-current]")||$("back")); }
 /* a pessoa confirma a chegada: a posição passa a ser a porta da loja, e a loja conta como visitada na lista */
 function cheguei(){ const s=STORES[st.sel]; if(st.list.includes(s.s)){ st.visited.add(s.s); saveVis(); st.okey=""; } st.me={g:s.g,x:s.door.x,y:s.door.y,how:"loja"}; saveMe(); if(st.g!==s.g) showGroup(s.g,false); backFromStore(); centerOn(s.door.x,s.door.y); toast("Você chegou: "+s.n,2500); }
 function viewPasso(){
   const lg=rotaLoja(), n=lg.steps.length, i=st.step=Math.min(st.step||0,n-1), fim=i===n-1, falta=stepsM(lg.steps.slice(i),0);
   $("st").textContent=""; $("sm").innerHTML="";
-  $("sb").innerHTML=`<div class="passo"><div class="pstop"><span class="pk">Passo ${i+1} de ${n}</span><span class="pvd">${falta?`${ic("walk")}faltam ${mTxt(falta)}`:""}</span><button class="pvx" id="gx" aria-label="Fechar a rota">${ic("x")}</button></div>
+  $("sb").innerHTML=`<div class="passo"><div class="pstop"><span class="pk">Passo ${i+1} de ${n}</span><span class="pvd">${falta?`${ic("walk")}faltam ${mTxt(falta)}`:""}</span><button class="pvx" id="gx" aria-label="Fechar a rota e voltar para a loja">${ic("x")}</button></div>
     <div class="pbar" aria-hidden="true">${lg.steps.map((_,k)=>`<i${k<=i?' class="f"':""}></i>`).join("")}</div>
     <p class="pt">${lg.steps[i]}</p>${i===0&&lg.warn?`<div class="note" style="margin-top:4px">A rota sai da entrada. Para sair de onde você está, toque em “Marcar onde estou”.</div>`:""}
     <div class="pv3"><button class="btn sec" id="pprev" ${i?"":"disabled"}>${ic("back")}Voltar</button><button class="btn pri" id="pnext">${fim?ic("check")+"Cheguei":"Próximo passo"}</button></div>
-    ${levaHTML(STORES[st.sel])}<div class="pmais"><button class="btn sm" id="ptodos">Todos os passos</button><button class="btn sm" id="pcam">${ic("compass")}Usar a bússola</button></div></div>`;
-  $("gx").onclick=backFromStore; $("pprev").onclick=()=>vaiPasso(i-1,"pprev"); $("pnext").onclick=()=>vaiPasso(i+1,"pnext");
+    ${levaHTML(STORES[st.sel])}<div class="pmais"><button class="btn sm" id="ptodos">Todos os passos</button><button class="btn sm" id="pcam">${ic("compass")}Navegar</button></div></div>`;
+  $("gx").onclick=voltaUma; $("pprev").onclick=()=>vaiPasso(i-1,"pprev"); $("pnext").onclick=()=>vaiPasso(i+1,"pnext");
   $("ptodos").onclick=todosPassos; $("pcam").onclick=()=>openCam(STORES[st.sel],false);
 }
-function backFromStore(){ st.sel=null; st.card=false; st.guia=false; st.step=null; st.legForce=null; st.view=st.back==="store"?"home":st.back; if(st.view==="home"&&filtering()) st.view="results"; refresh();
+/* volta uma tela: todos os passos -> passo atual (ou ficha) -> ficha -> de onde a pessoa veio.
+   No computador a ficha já é a lista de passos, então volta direto para a tela anterior. */
+function voltaUma(){
+  if(lado()||st.card) return backFromStore();
+  if(!st.guia&&st.deGuia){ st.deGuia=false; st.guia=true; if(st.step==null) st.step=0; const t=rotaLoja().geo[st.step]; if(t&&t.g!==st.g) showGroup(t.g,false); setSheet("mid"); renderSheet(); draw(); fitTrecho(t); return foco($("ptodos")); }
+  const s=STORES[st.sel]; st.guia=false; st.deGuia=false; st.step=null; st.card=true; st.legForce=null; if(st.g!==s.g) showGroup(s.g,false);
+  setSheet("mid"); renderSheet(); draw(); centerOn(s.door.x,s.door.y,340); foco($("pvgo"));
+}
+function backFromStore(){ st.deGuia=false; st.sel=null; st.card=false; st.guia=false; st.step=null; st.legForce=null; st.view=st.back==="store"?"home":st.back; if(st.view==="home"&&filtering()) st.view="results"; refresh();
   try{ const t=$("st"); t.setAttribute("tabindex","-1"); t.focus({preventScroll:true}); }catch(e){} }
 /* a tela é redesenhada a cada ação: devolve o foco ao controle equivalente */
 const foco = el => { if(el) try{ el.focus({preventScroll:true}); }catch(e){} };
@@ -849,7 +876,7 @@ function openCam(s, fromList){
 $("navb").onclick=()=>{
   if(st.sel!=null&&STORES[st.sel]) return openCam(STORES[st.sel],false);
   if(st.list.length){ const o=ensureOrder(); if(o.length) return openCam(o[0],true); }
-  toast("Escolha uma loja (ou monte a lista) e toque aqui para navegar com a bússola do celular.",3400);
+  toast("Escolha uma loja (ou monte a lista) e toque de novo em Navegar.",3400);
 };
 
 /* ---------- telas do painel ---------- */
@@ -937,7 +964,7 @@ function viewHome(){
   $("st").textContent="O que você procura?"; $("sm").textContent=`${STORES.filter(s=>!s.vaga).length} lojas`;
   const c={}; STORES.forEach(s=>s.cats.forEach(x=>c[x]=(c[x]||0)+1));
   const D=allDist(), near=STORES.filter(s=>s.cats.some(x=>x!=="Serviços")).sort((a,b)=>D.get(a.id)-D.get(b.id)).slice(0,5);
-  const intro = lsGet("gallo_intro",false) ? "" : `<div class="intro"><b>Como usar</b><ol><li>Busque pelo nome, por um produto ou pelo número do box.</li><li>Toque em <b>+</b> para juntar várias lojas na <b>Minha lista</b>.</li><li>Siga a linha no mapa, ou use a câmera.</li></ol><button class="btn sm" id="introok">Entendi</button></div>`;
+  const intro = lsGet("gallo_intro",false) ? "" : `<div class="intro"><b>Como usar</b><ol><li>Busque pelo nome, por um produto ou pelo número do box.</li><li>Toque em <b>+</b> para juntar várias lojas na <b>Minha lista</b>.</li><li>Siga a linha no mapa ou toque em <b>Navegar</b>.</li></ol><button class="btn sm" id="introok">Entendi</button></div>`;
   $("sb").innerHTML = recHTML(D) + atalhoParei() + intro + destHTML(D) + `<h3>Tipos de loja</h3><div class="cart">${SEGS.filter(([x])=>c[x]).map(([x])=>`<button data-cat="${esc(x)}"><i class="sw" style="--c:${MM.SEGCOLOR[x]}"></i>${esc(x)}<span class="c">${c[x]}</span></button>`).join("")}</div>`
     + `<h3>Mais perto ${fromPos()?"de você":"da entrada deste piso"}</h3>${near.map(s=>itemHTML(s,D.get(s.id))).join("")}`
     + (fromPos()?"":`<div class="warn">${ic("pin")}<span>Marque onde você está (botão no mapa ou aba “Onde estou”) para a lista mostrar o que está realmente perto de você.</span></div>`) + foot();
@@ -1002,7 +1029,7 @@ function viewStore(){
   const ri=$("rint"); if(ri) ri.onclick=()=>{ st.step=null; renderSheet(); draw(); fitRoute(); };
   const ls=$("lease"); if(ls) ls.onclick=()=>MM.track("locacao",{loja:s.s});
   const w=$("wa"); if(w) w.onclick=()=>MM.track("whats",{loja:s.s});
-  $("back").onclick=backFromStore;
+  $("back").onclick=voltaUma;
 }
 function viewList(){
   const order=ensureOrder(), n=order.length;
@@ -1143,7 +1170,7 @@ if ("serviceWorker" in navigator && location.protocol==="https:" && window.top==
 let booted=false;
 function boot(data){
   const keep = st.sel!=null && STORES[st.sel] ? STORES[st.sel].s : null;
-  const was = booted ? {view:st.view, g:st.g, card:st.card, guia:st.guia, step:st.step, share:st.share, fac:st.fac, nota:document.activeElement&&document.activeElement===$("pnota")} : null; booted=true;
+  const was = booted ? {view:st.view, g:st.g, card:st.card, guia:st.guia, deGuia:st.deGuia, step:st.step, share:st.share, fac:st.fac, nota:document.activeElement&&document.activeElement===$("pnota")} : null; booted=true;
   INFO={src:data.src,date:data.date};
   if (data.layouts && data.layouts.predios) for(const k in data.layouts.predios) if(BUILD[k] && !BUILD[k].cal) Object.assign(BUILD[k],data.layouts.predios[k]);
   const b=MM.build(data.stores,data.layouts); STORES=b.stores; G=b.G;
@@ -1157,7 +1184,7 @@ function boot(data){
     /* recarga dos dados: volta à tela que a pessoa estava usando */
     if(!was) return;
     const loja=was.view==="store"||(was.view==="share"&&was.share&&was.share.back==="store");
-    if(keep&&loja&&!was.card&&st.sel!=null){ st.card=false; st.guia=was.guia; st.step=was.step; renderSheet(); draw(); fitRoute(); }
+    if(keep&&loja&&!was.card&&st.sel!=null){ st.card=false; st.guia=was.guia; st.deGuia=was.deGuia; st.step=was.step; renderSheet(); draw(); fitRoute(); }
     if(was.view==="share"&&was.share&&(was.share.tipo==="lista"||st.sel!=null)){ st.share=was.share; if(was.share.tipo!=="lista") st.share.id=st.sel; st.view="share"; renderSheet(); markBar(); }
     if(was.view==="fac"&&was.fac&&G[was.fac.g]){ st.fac=was.fac; st.view="fac"; refresh(); fitRoute(); }
     if(was.nota&&$("pnota")){ const n=$("pnota"); n.focus({preventScroll:true}); n.setSelectionRange(n.value.length,n.value.length); } });

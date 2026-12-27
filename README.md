@@ -10,7 +10,7 @@ posição por QR Code, GPS por prédio, painel de lojistas, estatísticas e edit
 | `index.html` | App do cliente (PWA instalável) |
 | `admin.html` | Painel: lojistas, estatísticas, editor de planta, QR Codes |
 | `core.js` | Núcleo compartilhado (planta, rotas, QR, dados) |
-| `camera.js` | Modo câmera: seta no chão guiada pela bússola, passos e QR |
+| `camera.js` | Navegar (mapa que gira ou câmera): seta no chão guiada pela bússola, passos e QR |
 | `config.js` | **Você edita**: URL e chave pública do Supabase |
 | `lojas-data.js` | Lojas embutidas (reserva offline) — gerado por `build.py` |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | PWA (instalar / abrir sem internet) |
@@ -54,7 +54,7 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 
 ## Novidades
 - Mapa em 3D (botão 3D/2D, girar ⟲ ⟳)
-- Minha lista: várias lojas, ordem da mais perto à mais longe, rota única e câmera por parada
+- Minha lista: várias lojas, ordem da mais perto à mais longe, rota única e Navegar por parada
 - Ícones por tipo de loja e nova interface (busca, categorias, barra inferior)
 
 - Busca tolerante a erros de digitação (Fuse.js, `fuse.min.js` local) e link direto por loja: `index.html?loja=slug`

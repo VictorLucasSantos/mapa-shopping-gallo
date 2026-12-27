@@ -41,7 +41,7 @@ const CSS = `
 function ui() {
   if (el) return el;
   const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
-  el = document.createElement("div"); el.id = "cam"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Navegação até a loja");
+  el = document.createElement("div"); el.id = "cam"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Navegar");
   el.innerHTML = `<video playsinline autoplay muted></video>
     <div class="ctop"><div id="cins" aria-live="polite"></div><div id="csub"></div><div id="cbar"><i></i></div></div>
     <svg id="carrow" viewBox="-50 -50 100 100"><path d="M0 -44 L28 0 H11 V42 H-11 V0 H-28 Z"/></svg>

@@ -372,7 +372,7 @@ async function loadStats() {
   el.innerHTML = `<div class="kpis">
       <div class="kpi"><b>${d.visitantes}</b><span>visitantes</span></div><div class="kpi"><b>${t.abrir || 0}</b><span>aberturas do app</span></div>
       <div class="kpi"><b>${t.busca || 0}</b><span>buscas</span></div><div class="kpi"><b>${t.loja || 0}</b><span>lojas abertas</span></div>
-      <div class="kpi"><b>${t.qr || 0}</b><span>QR Codes lidos</span></div><div class="kpi"><b>${t.whats || 0}</b><span>cliques no WhatsApp</span></div><div class="kpi"><b>${t.cam || 0}</b><span>rotas na câmera</span></div>
+      <div class="kpi"><b>${t.qr || 0}</b><span>QR Codes lidos</span></div><div class="kpi"><b>${t.whats || 0}</b><span>cliques no WhatsApp</span></div><div class="kpi"><b>${t.cam || 0}</b><span>usos do Navegar</span></div>
       <div class="kpi"><b>${t.link || 0}</b><span>aberturas por link direto</span></div><div class="kpi"><b>${t.locacao || 0}</b><span>interesses em boxes vagos</span></div></div>
     <h3>Visitantes por dia</h3><div class="bars">${d.por_dia.map(x => `<div title="${x.dia}: ${x.n}" style="height:${Math.round(x.n / max * 100)}%"></div>`).join("") || '<span class="mut">Sem dados ainda.</span>'}</div>
     <div class="cols">${rank("Lojas mais procuradas", d.top_lojas, "Sem dados.")}${rank("O que mais buscam", d.top_buscas, "Sem dados.")}
