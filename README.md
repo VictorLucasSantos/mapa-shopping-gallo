@@ -71,5 +71,5 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 - Passo a passo com lojas de referência ("Perto da loja X, vire à direita"), tirado do cadastro de lojas.
 - Um passo por vez no celular, com o trecho destacado no mapa (2D e 3D). No computador, toque num passo da lista.
 - Enviar loja, rota ou lista por link e QR Code: `?loja=slug`, `?loja=slug&rota=1` e `?lista=slug,slug`. O gerador é o `qr.js`, sem biblioteca externa.
-- "Onde parei" (tela Onde estou) e buscas recentes: ficam só no aparelho (`mm_parei` e `mm_rec` no localStorage).
+- "Onde parei" (tela Onde estou) e buscas recentes: ficam só no aparelho (`gallo_parei` e `gallo_rec` no localStorage).
 - `.github/workflows/manter-supabase.yml` consulta o banco a cada 3 dias para o plano gratuito não pausar o projeto. Se ele já estiver pausado, a tarefa falha até alguém reativar.

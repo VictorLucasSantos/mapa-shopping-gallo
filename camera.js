@@ -145,7 +145,7 @@ function align() {
 }
 function setNorth(n) {
   S.north = n; S.al = [];
-  try { const o = JSON.parse(localStorage.getItem("mm_north") || "{}"); o[S.g.key] = n; localStorage.setItem("mm_north", JSON.stringify(o)); } catch (e) {}
+  try { const o = JSON.parse(localStorage.getItem("gallo_north") || "{}"); o[S.g.key] = n; localStorage.setItem("gallo_north", JSON.stringify(o)); } catch (e) {}
 }
 /* sem alinhar: depois de ~6 passos com a bússola firme, assume que a pessoa anda no sentido do trecho e alinha sozinha */
 function autoAlign() {
@@ -158,7 +158,7 @@ function autoAlign() {
 }
 /* modo Mapa (estilo Maps): ponto azul fixo no centro, cone da direção, mapa gira para a frente ficar para cima */
 function setMode(map) {
-  S.mapMode = !!map; try { localStorage.setItem("mm_cammode", map ? "map" : "cam"); } catch (e) {}
+  S.mapMode = !!map; try { localStorage.setItem("gallo_cammode", map ? "map" : "cam"); } catch (e) {}
   el.classList.toggle("mapmode", S.mapMode); $("cmode").innerHTML = S.mapMode ? ci("cam") + "Câmera" : ci("map") + "Mapa";
   if (!S.mapMode && !S.stream) startCam();
   paint(); mapSpin();
@@ -233,7 +233,7 @@ async function open(o) {
   ui(); if (S) close();
   const prev = document.activeElement;
   S = { g: o.g, store: o.store, cb: o, heading: null, compass: null, north: null, done: false, prevFocus: prev };
-  try { const n = JSON.parse(localStorage.getItem("mm_north") || "{}"); if (typeof n[o.g.key] === "number") S.north = n[o.g.key]; } catch (e) {}
+  try { const n = JSON.parse(localStorage.getItem("gallo_north") || "{}"); if (typeof n[o.g.key] === "number") S.north = n[o.g.key]; } catch (e) {}
   if (S.north == null && typeof o.g.north === "number") S.north = o.g.north;
   plan(o.from); el.style.display = "block"; $("cmsg").style.display = "none";
   // permissões de sensores no iOS precisam vir direto do toque
@@ -243,7 +243,7 @@ async function open(o) {
   S.oev = "ondeviceorientationabsolute" in W ? "deviceorientationabsolute" : "deviceorientation";
   W.addEventListener(S.oev, onOrient); W.addEventListener("devicemotion", onMotion);
   setTimeout(() => { if (S && S.compass == null) { S.compass = false; if (!S.done) paint(); } }, 2500);
-  S.mapMode = (() => { try { return localStorage.getItem("mm_cammode") !== "cam"; } catch (e) { return true; } })();
+  S.mapMode = (() => { try { return localStorage.getItem("gallo_cammode") !== "cam"; } catch (e) { return true; } })();
   el.classList.toggle("mapmode", S.mapMode); $("cmode").innerHTML = S.mapMode ? ci("cam") + "Câmera" : ci("map") + "Mapa";
   paint(); try { $("cnext").focus({ preventScroll: true }); } catch (e) {}
   if (o.note) { note(o.note, 9000); S.noteUntil = Date.now() + 9000; }

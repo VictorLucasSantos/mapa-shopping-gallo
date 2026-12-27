@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#3a0f19">
-<script>try{var t=JSON.parse(localStorage.getItem("mm_theme")||"null");if(!t)t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=JSON.parse(localStorage.getItem("gallo_theme")||"null");if(!t)t="light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Mapa Shopping Gallo · Região da 44</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -142,7 +142,8 @@ h3{font-size:16px;margin:20px 0 6px;color:var(--ink);font-weight:850;font-stretc
 .pvd{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:var(--ink)}.pvd .i{width:17px;height:17px;color:var(--acc2)}
 .bdg{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800}
 .bdg:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.bdg.open{color:var(--ok)}.bdg.soon{color:#b45309}.bdg.shut{color:#b4232b}
+.bdg.open{color:var(--ok)}:root{--soon:#b45309;--shut:#b4232b}[data-theme=dark]{--soon:#ffb15c;--shut:#ff9d9d}
+.bdg.soon{color:var(--soon)}.bdg.shut{color:var(--shut)}
 .pv3{display:flex;gap:8px;margin-top:14px}
 .pv3 .btn{min-height:50px;font-size:15.5px}
 .pv3 .pri{flex:1.4}.pv3 .sec{flex:1;white-space:nowrap}
@@ -163,7 +164,7 @@ h3{font-size:16px;margin:20px 0 6px;color:var(--ink);font-weight:850;font-stretc
 [data-theme=dark] .btn.b{background:var(--acc2);border-color:var(--acc2);color:#1a0d11}
 .btn.g.in,.btn.sec.in{background:var(--chip);border-color:var(--chip);color:var(--ink)}
 .btn.sec{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
-.btn.w{background:#128a45;border-color:#128a45;color:#fff}
+.btn.w{background:#0f8241;border-color:#0f8241;color:#fff}
 .btn.sm{min-height:40px;font-size:13.5px;padding:6px 12px;border-radius:10px}
 .dsum{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:12px 0 2px}
 .dsum .i{width:19px;height:19px;color:var(--acc2)}
@@ -209,11 +210,11 @@ ol.steps li.at{background:var(--chip);box-shadow:0 0 0 6px var(--chip);border-ra
 .stop{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .num{width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--acc-ink);font-weight:850;display:grid;place-items:center;flex:none;font-size:15px;font-stretch:var(--cond)}
 .stop .mid{flex:1;min-width:0;cursor:pointer}
-.stop.feito .mid{opacity:.55}.stop.feito .num{background:var(--chip);color:var(--mut)}.stop.feito .num .i{width:16px;height:16px}
+.stop.feito .n{color:var(--mut)}.stop.feito .num{background:var(--chip);color:var(--mut)}.stop.feito .num .i{width:16px;height:16px}
 .stop .n{font-weight:750;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.stop .l{font-size:13px;color:var(--mut);line-height:1.35;margin-top:2px}
 .mini{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:0;color:var(--ink);display:grid;place-items:center}.mini:disabled{opacity:.35}
 .mini .i{width:16px;height:16px}
-details.sp{margin:0 0 4px 40px}details.sp summary{font-size:13.5px;font-weight:750;color:var(--acc);cursor:pointer;padding:6px 0}
+details.sp{margin:0 0 4px 40px}details.sp summary{font-size:13.5px;font-weight:750;color:var(--acc);cursor:pointer;padding:11px 0}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .gpsrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .gpsrow .mid{flex:1;min-width:0}.gpsrow .n{font-weight:750}.gpsrow .l{font-size:13px;color:var(--mut)}
@@ -276,7 +277,8 @@ footer#bar{display:flex;background:var(--panel);border-top:1px solid var(--line)
 @keyframes pulse3{0%{opacity:.4}100%{opacity:0}}
 .route{animation:dash .8s linear infinite}.pulse{animation:pulse 1.6s ease-out infinite}.pulse3{animation:pulse3 1.6s ease-out infinite}
 @media(prefers-reduced-motion:reduce){.route,.pulse,.pulse3,#map .legenda{animation:none}}
-@media(min-width:900px){
+/* computador e celular deitado: painel ao lado do mapa */
+@media(min-width:900px),(min-width:640px) and (max-height:500px){
   body{display:grid;grid-template-columns:420px 1fr;grid-template-rows:auto auto 1fr auto}
   header{grid-column:1/-1;display:grid;grid-template-columns:1fr minmax(320px,560px);align-items:center;column-gap:24px}
   header .top{grid-column:1/-1;grid-row:1}
@@ -289,6 +291,7 @@ footer#bar{display:flex;background:var(--panel);border-top:1px solid var(--line)
   footer#bar{grid-column:1;grid-row:4;border-right:1px solid var(--line)}
   #bar [data-v=map]{display:none}
 }
+@media(min-width:640px) and (max-width:899px) and (max-height:500px){body{grid-template-columns:minmax(300px,44%) 1fr}header{padding:6px 12px}#bar button{min-height:44px}}
 </style>
 </head>
 <body>
@@ -341,14 +344,15 @@ footer#bar{display:flex;background:var(--panel);border-top:1px solid var(--line)
 "use strict";
 const {BUILD,BORDER,FLOORS,SEGS,SEGCOLOR,esc} = MM;
 const $ = id => document.getElementById(id);
+const lado = () => matchMedia("(min-width:900px),(min-width:640px) and (max-height:500px)").matches; /* painel ao lado do mapa */
 let STORES = [], G = {}, INFO = {src:"embutido",date:""};
 const st = {g:null,q:"",seg:null,sel:null,me:null,marking:false,gps:null,gpsB:null,gpsMsg:"",auto:false,
   view:"home",back:"home",sheet:"mid",visited:new Set(),card:false,fac:null,v3:false,rot:-30,list:[],manual:false,okey:"",more:60,guia:false,step:null,rec:false,share:null,receb:null,parei:null,pnota:""};
 const lsGet=(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } };
 const lsSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
 if (window.innerWidth<600 && !/[?&]loja=/.test(location.search)) st.sheet="peek";
-st.me = lsGet("mm_me",null); if(!(st.me&&st.me.x!=null)) st.me=null;
-st.v3 = lsGet("mm_v3",false); st.rot = lsGet("mm_rot",-30); st.list = lsGet("mm_list",[]); st.manual = lsGet("mm_manual",false); st.parei = lsGet("mm_parei",null);
+st.me = lsGet("gallo_me",null); if(!(st.me&&st.me.x!=null)) st.me=null;
+st.v3 = lsGet("gallo_v3",false); st.rot = lsGet("gallo_rot",-30); st.list = lsGet("gallo_list",[]); st.manual = lsGet("gallo_manual",false); st.parei = lsGet("gallo_parei",null);
 let match = () => true;
 const filtering = () => !!(st.seg || st.q.trim());
 
@@ -386,6 +390,10 @@ function stepsHTML(steps,at){
   const ms=steps.map(t=>{ const m=/~(\d+)\s*m\b/.exec(String(t).replace(/<[^>]+>/g,"")); return m?+m[1]:0; }), mx=Math.max(1,...ms);
   return `<ol class="steps">${steps.map((t,i)=>`<li${at===i?' class="at"':""}>${at==null?`<span>${t}</span>`:`<button class="stb" data-step="${i}"${at===i?' aria-current="step"':""}>${t}</button>`}${ms[i]?`<span class="mtr" aria-hidden="true"><i style="--w:${Math.max(4,Math.round(ms[i]/mx*100))}%"></i></span>`:""}</li>`).join("")}</ol>`;
 }
+/* lojas visitadas valem para o dia de hoje: recarregar a página não perde o progresso */
+const hoje = () => new Date().toLocaleDateString("pt-BR");
+{ const v=lsGet("gallo_vis",null); if(v&&v.d===hoje()&&Array.isArray(v.l)) st.visited=new Set(v.l); }
+const saveVis = () => lsSet("gallo_vis",{d:hoje(),l:[...st.visited]});
 /* true depois que a carga do servidor terminou (com ou sem sucesso): aí um link para loja ausente já pode avisar */
 let dadosFinais=false;
 let dcache = {S:null,key:"",map:null};
@@ -402,7 +410,7 @@ function ensureOrder(){
     /* paradas já visitadas (nesta visita) vão para o fim; a ordem mais curta vale para as que faltam */
     if (st.okey!==key+"|"+[...st.visited].join(",")){ const all=listStores(), todo=all.filter(s=>!st.visited.has(s.s)), feito=all.filter(s=>st.visited.has(s.s));
       const o=MM.orderRoute(G,r,todo).concat(feito); /* lojas que só existem no banco ficam guardadas até os dados chegarem */
-      st.list=o.map(s=>s.s).concat(dadosFinais?[]:st.list.filter(sl=>!all.some(s=>s.s===sl))); st.okey=key+"|"+[...st.visited].join(","); lsSet("mm_list",st.list); }
+      st.list=o.map(s=>s.s).concat(dadosFinais?[]:st.list.filter(sl=>!all.some(s=>s.s===sl))); st.okey=key+"|"+[...st.visited].join(","); lsSet("gallo_list",st.list); }
   }
   return listStores();
 }
@@ -439,6 +447,10 @@ function clampPlaca(m){
   if(r.left<w.left+M) dx=w.left+M-r.left; else if(r.right>w.right-M) dx=w.right-M-r.right;
   if(r.top<w.top+M) dy=w.top+M-r.top; else if(r.bottom>w.bottom-M) dy=w.bottom-M-r.bottom;
   if(dx||dy) g.setAttribute("transform",`translate(${ex+dx*u} ${ey+dy*u})`);
+  /* o anel ou a seta do passo atual fica à vista: a placa sobe ou, sem espaço, desce */
+  const t=st.step!=null&&m.querySelector(".trecho .pin"); if(!t) return;
+  const a=g.querySelector(".lgs").getBoundingClientRect(), b=t.getBoundingClientRect(); if(a.right<b.left||a.left>b.right||a.bottom<b.top||a.top>b.bottom) return;
+  const sobe=a.bottom-b.top+4, my=a.top-sobe>=w.top+M?-sobe:b.bottom-a.top+4; g.setAttribute("transform",`translate(${ex+dx*u} ${ey+(dy+my)*u})`);
 }
 /* 3D: nomes de corredor e rótulos de loja não ficam sob a placa, os selos, a legenda nem os controles; a loja da frente ganha o lugar (7) */
 function declutter3d(m){
@@ -551,7 +563,7 @@ function fitPts(pts,op){
 }
 $("zin").onclick=()=>pz.zoom(1.4); $("zout").onclick=()=>pz.zoom(1/1.4); $("zfit").onclick=()=>fit(true);
 function setV3(on){
-  st.v3=on; lsSet("mm_v3",on); $("v3").classList.toggle("on",on); $("v3").textContent=on?"2D":"3D"; $("mapwrap").classList.toggle("v3",on);
+  st.v3=on; lsSet("gallo_v3",on); $("v3").classList.toggle("on",on); $("v3").textContent=on?"2D":"3D"; $("mapwrap").classList.toggle("v3",on);
   draw();
   /* 3D/2D mantém o que está aberto: rota da loja, da lista ou do banheiro; loja só selecionada fica centrada */
   if(st.view==="store"&&st.sel!=null&&st.step) fitTrecho(rotaLoja().geo[st.step]);
@@ -561,13 +573,13 @@ function setV3(on){
 $("v3").onclick=()=>setV3(!st.v3);
 function rotate(d){
   const g=G[st.g], vb=pz.vb(), c=V().inv(vb.x+vb.w/2, vb.y+vb.h/2);
-  st.rot=(st.rot+d)%360; lsSet("mm_rot",st.rot); draw();
+  st.rot=(st.rot+d)%360; lsSet("gallo_rot",st.rot); draw();
   const p=MM.proj3(g,st.rot).P(c.x,c.y,0); pz.center(p.x,p.y,vb.w);
 }
 $("rl").onclick=()=>rotate(-30); $("rr").onclick=()=>rotate(30);
 
 /* ---------- posição ---------- */
-const saveMe = () => { if(st.step!=null) st.step=0; lsSet("mm_me",st.me); };
+const saveMe = () => { if(st.step!=null) st.step=0; lsSet("gallo_me",st.me); };
 function markAt(p){ const g=G[st.g], q=MM.nearest(g,p); st.me={g:st.g,x:q.x,y:q.y,how:"mapa"}; saveMe(); setMarking(false); refresh(); centerOn(q.x,q.y); toast("Posição marcada. Distâncias atualizadas.",2200); if(navigator.vibrate) try{ navigator.vibrate(30); }catch(e){} }
 function renderLoc(){
   const b=$("locb"), m=fromPos();
@@ -581,7 +593,7 @@ document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.ta
 $("locb").onclick=()=>{ const m=fromPos(); if(!m) return; if(m.g!==st.g) showGroup(m.g,false); centerOn(m.x,m.y,360); };
 function meAtStore(id){ const s=STORES[id]; st.me={g:s.g,x:s.door.x,y:s.door.y,how:"loja"}; saveMe(); refresh(); centerOn(s.door.x,s.door.y); toast("Posição marcada em "+s.n,2500); }
 function setMarking(on){ st.marking=on; $("mark").classList.toggle("on",on); $("mark").innerHTML=on?ic("x")+"Cancelar":ic("pin")+"Marcar onde estou"; $("hint").classList.toggle("top",on); $("locb").style.visibility=on?"hidden":"";
-  if(on){ setSheet("peek"); toast("Toque no corredor onde você está"); if(!st.v3){ const vb=pz.vb(); if(vb.w>420) pz.center(vb.x+vb.w/2,vb.y+vb.h/2,400); relod(); } } else $("hint").style.display="none"; }
+  if(on){ st.antes=st.sheet; setSheet("peek"); toast("Toque no corredor onde você está"); if(!st.v3){ const vb=pz.vb(); if(vb.w>420) pz.center(vb.x+vb.w/2,vb.y+vb.h/2,400); relod(); } } else{ $("hint").style.display="none"; if(st.antes){ const a=st.antes; st.antes=null; setSheet(a); if(st.view!=="me") renderSheet(); } } }
 $("mark").onclick=()=>setMarking(!st.marking);
 function applyHash(){
   const h=location.hash.slice(1); if(!h.startsWith("qr-")) return;
@@ -597,11 +609,14 @@ function applySheet(){ $("sheet").className=st.sheet+(st.view==="store"&&(st.car
 function setAvail(){ const h=document.querySelector("header").offsetHeight+$("tabs").offsetHeight+$("bar").offsetHeight; document.documentElement.style.setProperty("--avail",Math.max(200,window.innerHeight-h)+"px"); document.documentElement.style.setProperty("--maptop",$("mapwrap").getBoundingClientRect().top+"px"); }
 function setSheet(s){ st.sheet=s; applySheet(); markBar(); }
 function markBar(){
+  /* gaveta recolhida com uma rota aberta: o título diz o que continua aberto */
+  if(st.sheet==="peek"){ const s=st.view==="store"&&STORES[st.sel];
+    if(s) $("st").textContent=st.guia?`Passo ${(st.step||0)+1} · ${s.n}`:s.n; else if(st.view==="fac"&&st.fac) $("st").textContent=st.fac.nome||MM.MT[st.fac.t][1]; }
   const v = st.view==="list"||st.view==="receb"||(st.view==="share"&&st.share.tipo==="lista") ? "list" : st.view==="me" ? "me" : (st.sheet==="peek" && (st.view==="home"||st.view==="results")) ? "map" : "home";
   document.querySelectorAll("#bar button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
   const n=listStores().length; $("bd").style.display=n?"block":"none"; $("bd").textContent=n; const lb=document.querySelector("#bar [data-v=list]"); if(lb) lb.setAttribute("aria-label",n?`Minha lista, ${n} loja${n>1?"s":""}`:"Minha lista");
 }
-$("bar").onclick=e=>{ const b=e.target.closest("button[data-v]"); if(!b) return; const v=b.dataset.v; setMarking(false); st.rec=false;
+$("bar").onclick=e=>{ const b=e.target.closest("button[data-v]"); if(!b) return; const v=b.dataset.v==="list"&&st.receb?"receb":b.dataset.v; setMarking(false); st.rec=false;
   if(v==="map"){ setSheet("peek"); return; }
   st.sel=null; st.view = v==="home" ? (filtering()?"results":"home") : v; setSheet(st.sheet==="peek"?"mid":st.sheet); refresh(); $("sb").scrollTop=0; if(v==="home") $("q").focus({preventScroll:true});
   if(v==="list"&&st.list.length){ const o=ensureOrder(); if(o.length&&!o.some(s=>s.g===st.g)) showGroup(o[0].g,false); fitRoute(); } };
@@ -615,6 +630,7 @@ function dismiss(){
   return false;
 }
 function expandUp(){
+  if(st.sheet==="peek"){ setSheet("mid"); renderSheet(); return; }
   if(st.view==="store"&&st.card){ st.card=false; renderSheet(); draw(); fitRoute(); return; }
   if(st.view==="store"&&st.guia){ todosPassos(); return; }
   const o=["peek","mid","full"], i=o.indexOf(st.sheet); setSheet(o[Math.min(2,i+1)]);
@@ -622,7 +638,7 @@ function expandUp(){
 { const gr=$("grab"); let y0=null, moved=false;
   gr.addEventListener("pointerdown",e=>{ if(e.target.closest("button,a")){ y0=null; return; } y0=e.clientY; moved=false; gr.setPointerCapture(e.pointerId); });
   gr.addEventListener("pointermove",e=>{ if(y0==null||moved) return; const d=e.clientY-y0; if(Math.abs(d)>28){ moved=true; if(d<0) expandUp(); else dismiss(); } });
-  gr.addEventListener("pointerup",()=>{ if(y0!=null&&!moved){ if(st.view==="store"&&(st.card||st.guia)) expandUp(); else setSheet(st.sheet==="peek"?"mid":"peek"); } y0=null; });
+  gr.addEventListener("pointerup",()=>{ if(y0!=null&&!moved){ if(st.sheet==="peek"||(st.view==="store"&&(st.card||st.guia))) expandUp(); else setSheet(st.sheet==="peek"?"mid":"peek"); } y0=null; });
   /* deslizar para baixo em qualquer parte do cartão/painel (quando a lista está no topo) */
   const sh=$("sheet"), sb=$("sb"); let ty=null, tx=null;
   sh.addEventListener("touchstart",e=>{ if(e.target.closest(".grab,.sq")){ ty=null; return; } ty=e.touches[0].clientY; tx=e.touches[0].clientX; },{passive:true});
@@ -677,7 +693,7 @@ function goFac(t){
 /* ---------- onde parei (só neste aparelho) ---------- */
 function guardaParei(p){
   const nota=(st.pnota||"").trim().slice(0,80), gp=st.gps&&st.gps.acc<=50?{lat:st.gps.lat,lng:st.gps.lng}:{};
-  st.parei=Object.assign({g:p.g,x:p.x,y:p.y,nota,quando:Date.now()},gp); st.pnota=""; lsSet("mm_parei",st.parei); refresh(); toast("Guardado. Para voltar, toque em “Onde parei” na tela Buscar.",3200);
+  st.parei=Object.assign({g:p.g,x:p.x,y:p.y,nota,quando:Date.now()},gp); st.pnota=""; lsSet("gallo_parei",st.parei); refresh(); toast("Guardado. Para voltar, toque em “Onde parei” na tela Buscar.",3200);
 }
 function goParei(){
   const p=st.parei, g=p&&G[p.g]; if(!g) return;
@@ -699,7 +715,7 @@ function pareiLiga(){
   const i=$("pnota"); if(i) i.oninput=()=>{ st.pnota=i.value; };
   const m=fromPos(), b=G[m?m.g:st.g].b, on=(id,f)=>{ const x=$(id); if(x) x.onclick=f; };
   on("paqui",()=>guardaParei(m)); on("pent",()=>{ const g=G[b+"|T"]||G[st.g]; guardaParei({g:g.key,x:g.entry.x,y:g.entry.y}); });
-  on("pvai",goParei); on("pdel",()=>{ st.parei=null; try{ localStorage.removeItem("mm_parei"); }catch(e){} refresh(); toast("Apagado",1500); });
+  on("pvai",goParei); on("pdel",()=>{ st.parei=null; try{ localStorage.removeItem("gallo_parei"); }catch(e){} refresh(); toast("Apagado",1500); });
 }
 function closeFac(){ st.fac=null; st.view=filtering()?"results":"home"; refresh(); }
 function viewFac(){
@@ -722,15 +738,16 @@ function selectStore(id,center,notrack){
   const s=STORES[id]; if(st.view!=="store") st.back=st.view;
   if(!notrack) guardaRec(st.back==="results"?st.q:"",s.s);
   st.sel=id; st.view="store"; st.fac=null; st.legForce=null; st.guia=false; st.step=null; st.rec=false;
-  st.card=!matchMedia("(min-width:900px)").matches; /* no computador o painel lateral já abre com o passo a passo */
+  st.card=!lado(); /* no computador o painel lateral já abre com o passo a passo */
   if (st.g!==s.g) showGroup(s.g,false);
   if (st.sheet==="peek"||st.sheet==="full") setSheet("mid"); else markBar();
-  draw(); renderSheet(); if(center!==false){ if(st.card) centerOn(s.door.x,s.door.y,340); else fitRoute(); } if(!notrack) MM.track("loja",{loja:s.s});
+  draw(); renderSheet(); if(center!==false){ if(st.card) centerOn(s.door.x,s.door.y,340); else fitRoute(); } if(!notrack){ MM.track("loja",{loja:s.s}); foco($("pvgo")||$("back")); }
 }
 /* ---------- um passo por vez ---------- */
 const rotaLoja = () => MM.leg(G,fromPos(),STORES[st.sel],"De onde você está,");
 const semTag = t => { const d=document.createElement("div"); d.innerHTML=t; return d.textContent; };
-function iniciaGuia(){ st.card=false; st.step=0; st.guia=true; const t=rotaLoja().geo[0]; if(t&&t.g!==st.g) showGroup(t.g,false); setSheet("mid"); renderSheet(); draw(); fitRoute(); }
+function iniciaGuia(){ st.card=false; st.step=0; st.guia=true; const t=rotaLoja().geo[0]; if(t&&t.g!==st.g) showGroup(t.g,false); setSheet("mid"); renderSheet(); draw(); fitRoute();
+  const l=rotaLoja(); $("sr").textContent=`Passo 1 de ${l.steps.length}. ${semTag(l.steps[0])}`; foco($("pnext")); }
 function vaiPasso(i,foco){
   const lg=rotaLoja(), n=lg.steps.length; if(i>=n) return cheguei(); st.step=Math.max(0,i);
   const t=lg.geo[st.step]; if(t&&t.g!==st.g) showGroup(t.g,false);
@@ -738,15 +755,15 @@ function vaiPasso(i,foco){
   $("sr").textContent=`Passo ${st.step+1} de ${n}. ${semTag(lg.steps[st.step])}`;
   const b=st.guia?$(foco):$("sb").querySelector(`[data-step="${st.step}"]`); if(b) (b.disabled?$("pnext"):b).focus({preventScroll:true});
 }
-function todosPassos(){ st.guia=false; setSheet("mid"); renderSheet(); draw(); }
+function todosPassos(){ st.guia=false; setSheet("mid"); renderSheet(); draw(); foco($("sb").querySelector(".stb[aria-current]")||$("back")); }
 /* a pessoa confirma a chegada: a posição passa a ser a porta da loja, e a loja conta como visitada na lista */
-function cheguei(){ const s=STORES[st.sel]; if(st.list.includes(s.s)){ st.visited.add(s.s); st.okey=""; } st.me={g:s.g,x:s.door.x,y:s.door.y,how:"loja"}; saveMe(); if(st.g!==s.g) showGroup(s.g,false); backFromStore(); centerOn(s.door.x,s.door.y); toast("Você chegou: "+s.n,2500); }
+function cheguei(){ const s=STORES[st.sel]; if(st.list.includes(s.s)){ st.visited.add(s.s); saveVis(); st.okey=""; } st.me={g:s.g,x:s.door.x,y:s.door.y,how:"loja"}; saveMe(); if(st.g!==s.g) showGroup(s.g,false); backFromStore(); centerOn(s.door.x,s.door.y); toast("Você chegou: "+s.n,2500); }
 function viewPasso(){
-  const lg=rotaLoja(), n=lg.steps.length, i=st.step=Math.min(st.step||0,n-1), fim=i===n-1, M=stepsM(lg.steps,lg.m);
+  const lg=rotaLoja(), n=lg.steps.length, i=st.step=Math.min(st.step||0,n-1), fim=i===n-1, falta=stepsM(lg.steps.slice(i),0);
   $("st").textContent=""; $("sm").innerHTML="";
-  $("sb").innerHTML=`<div class="passo"><div class="pstop"><span class="pk">Passo ${i+1} de ${n}</span><span class="pvd">${ic("walk")}${mTxt(M)}</span><button class="pvx" id="gx" aria-label="Fechar a rota">${ic("x")}</button></div>
+  $("sb").innerHTML=`<div class="passo"><div class="pstop"><span class="pk">Passo ${i+1} de ${n}</span><span class="pvd">${falta?`${ic("walk")}faltam ${mTxt(falta)}`:""}</span><button class="pvx" id="gx" aria-label="Fechar a rota">${ic("x")}</button></div>
     <div class="pbar" aria-hidden="true">${lg.steps.map((_,k)=>`<i${k<=i?' class="f"':""}></i>`).join("")}</div>
-    <p class="pt">${lg.steps[i]}</p>
+    <p class="pt">${lg.steps[i]}</p>${i===0&&lg.warn?`<div class="note" style="margin-top:4px">A rota sai da entrada. Para sair de onde você está, toque em “Marcar onde estou”.</div>`:""}
     <div class="pv3"><button class="btn sec" id="pprev" ${i?"":"disabled"}>${ic("back")}Voltar</button><button class="btn pri" id="pnext">${fim?ic("check")+"Cheguei":"Próximo passo"}</button></div>
     <div class="pmais"><button class="btn sm" id="ptodos">Todos os passos</button><button class="btn sm" id="pcam">${ic("compass")}Usar a bússola</button></div></div>`;
   $("gx").onclick=backFromStore; $("pprev").onclick=()=>vaiPasso(i-1,"pprev"); $("pnext").onclick=()=>vaiPasso(i+1,"pnext");
@@ -754,13 +771,17 @@ function viewPasso(){
 }
 function backFromStore(){ st.sel=null; st.card=false; st.guia=false; st.step=null; st.legForce=null; st.view=st.back==="store"?"home":st.back; if(st.view==="home"&&filtering()) st.view="results"; refresh();
   try{ const t=$("st"); t.setAttribute("tabindex","-1"); t.focus({preventScroll:true}); }catch(e){} }
+/* a tela é redesenhada a cada ação: devolve o foco ao controle equivalente */
+const foco = el => { if(el) try{ el.focus({preventScroll:true}); }catch(e){} };
 function toggleList(id){
   const s=STORES[id], i=st.list.indexOf(s.s);
   if (i>=0){ st.list.splice(i,1); toast("Removida da lista",1500); } else { st.list.push(s.s); toast(`Adicionada à lista (${st.list.length}). Veja em “Minha lista”.`,2200); }
-  st.okey=""; lsSet("mm_list",st.list); ensureOrder(); markBar();
+  st.okey=""; lsSet("gallo_list",st.list); ensureOrder(); markBar();
   const sc=$("sb").scrollTop; draw(); renderSheet(); $("sb").scrollTop=sc;
+  foco($("sb").querySelector(`[data-add="${id}"]`)||$("pvsave")||$("addb"));
 }
-function moveStop(i,d){ const j=i+d; if(j<0||j>=st.list.length) return; [st.list[i],st.list[j]]=[st.list[j],st.list[i]]; st.manual=true; lsSet("mm_manual",true); lsSet("mm_list",st.list); draw(); renderSheet(); }
+function moveStop(i,d){ const j=i+d; if(j<0||j>=st.list.length) return; [st.list[i],st.list[j]]=[st.list[j],st.list[i]]; st.manual=true; lsSet("gallo_manual",true); lsSet("gallo_list",st.list); draw(); renderSheet();
+  const q=k=>$("sb").querySelector(`[data-mv="${j}|${k}"]:not(:disabled)`); foco(q(d)||q(-d)); }
 
 /* ---------- câmera ---------- */
 function openCam(s, fromList){
@@ -772,7 +793,7 @@ function openCam(s, fromList){
   const more = () => fromList && idx>=0 && idx<order.length-1;
   const arr=same?null:((MM.leg(G,me,s,"").vert||[]).find(v=>v.g===s.g)||g.entry);
   MM.cam.open({ g, store:s, from: same ? me : arr,
-    move(p,key,why,store){ if(!why) return; st.me={g:key||g.key,x:p.x,y:p.y,how:why==="qr"?"qr":"cam"}; saveMe(); if(why==="chegou"&&fromList&&store){ st.visited.add(store.s); st.okey=""; } },
+    move(p,key,why,store){ if(!why) return; st.me={g:key||g.key,x:p.x,y:p.y,how:why==="qr"?"qr":"cam"}; saveMe(); if(why==="chegou"&&fromList&&store){ st.visited.add(store.s); saveVis(); st.okey=""; } },
     qr(code,gg){ const r=MM.resolveQR(code,G); if(!r||r.g!==gg.key) return null; MM.track("qr",{ponto:code}); return {x:r.x,y:r.y}; },
     tag(){ return fromList&&idx>=0 ? `Parada ${idx+1} de ${order.length}` : ""; },
     hasNext: more,
@@ -794,8 +815,8 @@ const leaseLink = s => { const n=(window.MM_CONFIG&&MM_CONFIG.whatsLocacao)||"";
 const storeURL = s => location.origin+location.pathname+"?loja="+encodeURIComponent(s.s);
 const listaURL = () => location.origin+location.pathname+"?lista="+listStores().map(s=>encodeURIComponent(s.s)).join(",");
 /* ---------- compartilhar: loja, rota ou lista, por link e QR Code ---------- */
-function abreShare(o){ st.share=Object.assign({back:st.view,sel:st.sel,step:st.step,guia:st.guia},o); st.view="share"; if(st.sheet==="peek") setSheet("mid"); renderSheet(); markBar(); $("sb").scrollTop=0; }
-function fechaShare(){ const o=st.share; st.share=null; st.view=o.back==="share"?"home":o.back; renderSheet(); markBar(); }
+function abreShare(o){ st.share=Object.assign({back:st.view,sel:st.sel,step:st.step,guia:st.guia},o); st.view="share"; if(st.sheet==="peek") setSheet("mid"); renderSheet(); markBar(); $("sb").scrollTop=0; foco($("shx")); }
+function fechaShare(){ const o=st.share; st.share=null; st.view=o.back==="share"?"home":o.back; renderSheet(); markBar(); foco($("pvsh")||$("share")||$("lenv")); }
 function viewShare(){
   const o=st.share, s=o.tipo==="lista"?null:STORES[o.id], L=s?null:listStores(), url=s?storeURL(s)+(o.tipo==="rota"?"&rota=1":""):listaURL();
   const tit=s?s.n:`Lista com ${L.length} loja${L.length>1?"s":""}`, txt=s?`${o.tipo==="rota"?"Como chegar: ":""}${s.n} — ${semTag(locTxt(s))}`:`Lojas para visitar no Shopping Gallo: ${L.slice(0,12).map(x=>x.n).join(", ")}${L.length>12?" e mais "+(L.length-12):""}`;
@@ -803,8 +824,8 @@ function viewShare(){
   $("st").textContent=s?"Compartilhar":"Enviar a lista"; $("sm").innerHTML=`<button class="btn sm" id="shx">${ic("back")}Voltar</button>`;
   $("sb").innerHTML=`${s?`<div class="quebra" role="group" aria-label="O que enviar">${[["loja","A loja"],["rota","A rota até ela"]].map(([k,t])=>`<button class="chip ${o.tipo===k?"on":""}" aria-pressed="${o.tipo===k}" data-sht="${k}">${t}</button>`).join("")}</div>`:""}
     <div class="dsum">${esc(tit)}</div><div class="note" style="margin-top:2px">${o.tipo==="loja"?"O link abre a ficha da loja no mapa.":o.tipo==="rota"?"O link abre o passo a passo. A rota sai de onde a pessoa estiver ou, sem posição marcada, da entrada.":"Quem abrir o link recebe as mesmas lojas, na ordem mais curta a partir de onde estiver."}</div>
-    ${qr?`<div class="qrbox">${qr}</div><div class="note" style="margin:0;text-align:center">Outro celular pode apontar a câmera para este código.</div>`:`<div class="warn">${ic("alert")}<span>Lista longa demais para um QR Code. Envie pelo link.</span></div>`}
-    <div class="btns">${navigator.share?`<button class="btn g" id="shgo">${ic("share")}Enviar</button>`:""}<a class="btn w" id="shwa" style="flex:1 1 150px" href="https://wa.me/?text=${encodeURIComponent(txt+"\n"+url)}" target="_blank" rel="noopener">WhatsApp ${ic("ext")}</a><button class="btn" id="shcp" style="flex:1 1 150px">Copiar link</button></div>`;
+    <div class="btns">${navigator.share?`<button class="btn g" id="shgo">${ic("share")}Enviar</button>`:""}<a class="btn w" id="shwa" style="flex:1 1 150px" href="https://wa.me/?text=${encodeURIComponent(txt+"\n"+url)}" target="_blank" rel="noopener">WhatsApp ${ic("ext")}</a><button class="btn" id="shcp" style="flex:1 1 150px">Copiar link</button></div>
+    ${qr?`<div class="qrbox">${qr}</div><div class="note" style="margin:0;text-align:center">Outro celular pode apontar a câmera para este código.</div>`:`<div class="warn">${ic("alert")}<span>Lista longa demais para um QR Code. Envie pelo link.</span></div>`}`;
   $("shx").onclick=fechaShare;
   $("sb").querySelectorAll("[data-sht]").forEach(b=>b.onclick=()=>{ o.tipo=b.dataset.sht; viewShare(); const n=$("sb").querySelector(`[data-sht="${o.tipo}"]`); if(n) n.focus(); });
   if($("shgo")) $("shgo").onclick=async()=>{ try{ await navigator.share({title:tit+" · Shopping Gallo",text:txt,url}); }catch(e){ if(!e||e.name!=="AbortError") copiaLink(url); } };
@@ -813,17 +834,18 @@ function viewShare(){
 async function copiaLink(url){ try{ await navigator.clipboard.writeText(url); toast("Link copiado. Cole no WhatsApp ou no Instagram.",2500); }catch(e){ prompt("Copie o link:",url); } }
 /* link ?lista=a,b,c: com a lista vazia, entra direto; se já houver outra, a pessoa escolhe */
 let listaLink=(()=>{ try{ const v=new URLSearchParams(location.search).get("lista"); return v?[...new Set(v.split(",").map(x=>x.trim()).filter(Boolean))].slice(0,60):null; }catch(e){ return null; } })();
+const limpaLink = () => { try{ history.replaceState(null,"",location.pathname+location.hash); }catch(e){} };
 function aplicaLista(){
   if(!listaLink) return; const l=listaLink, ok=l.filter(sl=>STORES.some(s=>s.s===sl));
   if(ok.length<l.length&&!dadosFinais&&MM.online()) return;
-  listaLink=null; try{ history.replaceState(null,"",location.pathname+location.hash); }catch(e){}
-  if(!ok.length){ toast("As lojas desta lista não estão mais no mapa.",3500); return; }
+  listaLink=null; /* o endereço só é limpo depois da escolha: recarregar não perde a lista recebida */
+  if(!ok.length){ limpaLink(); toast("As lojas desta lista não estão mais no mapa.",3500); return; }
   const falta=l.length-ok.length, minha=listStores();
   if(!minha.length||(minha.length===ok.length&&ok.every(sl=>st.list.includes(sl)))) return usaLista(ok,falta);
   st.receb={ok,falta}; st.sel=null; st.view="receb"; setSheet("mid"); refresh();
 }
 function usaLista(l,falta,junta){
-  st.list=l; st.manual=false; st.okey=""; st.receb=null; lsSet("mm_manual",false); lsSet("mm_list",l); st.sel=null; st.view="list";
+  limpaLink();  st.list=l; st.manual=false; st.okey=""; st.receb=null; lsSet("gallo_manual",false); lsSet("gallo_list",l); st.sel=null; st.view="list";
   const o=ensureOrder(); if(o.length&&!o.some(s=>s.g===st.g)) showGroup(o[0].g,false); setSheet("mid"); refresh(); fitRoute();
   toast(`${junta?"Sua lista agora tem":"Lista recebida:"} ${l.length} loja${l.length>1?"s":""}${falta?`. ${falta} não está${falta>1?"o":""} mais no mapa`:""}.`,3200);
 }
@@ -833,15 +855,15 @@ function viewReceb(){
   $("sb").innerHTML=`<div class="note" style="margin-top:0">Você já tem uma lista com ${n} loja${n>1?"s":""}. O que fazer com a que chegou?</div>
     <div class="btns col"><button class="btn g" id="rj">${ic("plus")}Juntar à minha lista</button><button class="btn" id="rt">Trocar a minha pela recebida</button><button class="btn" id="rn">Ficar só com a minha</button></div>
     ${L.map(s=>`<div class="stop">${refHTML(s)}<div class="mid" style="cursor:default"><div class="n">${esc(s.n)}</div><div class="l">${locTxt(s)}</div></div></div>`).join("")}`;
-  $("rj").onclick=()=>usaLista([...new Set(st.list.concat(r.ok))],r.falta,true); $("rt").onclick=()=>{ st.visited.clear(); usaLista(r.ok,r.falta); }; $("rn").onclick=()=>{ st.receb=null; st.view="list"; refresh(); };
+  $("rj").onclick=()=>usaLista([...new Set(st.list.concat(r.ok))],r.falta,true); $("rt").onclick=()=>{ if(!confirm(`Trocar a sua lista (${n} loja${n>1?"s":""}) pela recebida? A sua será apagada.`)) return; st.visited.clear(); saveVis(); usaLista(r.ok,r.falta); }; $("rn").onclick=()=>{ limpaLink(); st.receb=null; st.view="list"; refresh(); };
 }
 /* ---------- buscas e lojas recentes (só neste aparelho) ---------- */
-const recentes = () => { const r=lsGet("mm_rec",null); return r&&Array.isArray(r.q)&&Array.isArray(r.s)?r:{q:[],s:[]}; };
+const recentes = () => { const r=lsGet("gallo_rec",null); return r&&Array.isArray(r.q)&&Array.isArray(r.s)?r:{q:[],s:[]}; };
 function guardaRec(q,slug){
   const r=recentes(), t=(q||"").trim(), N=MM.norm(t);
   if(t.length>=2) r.q=[t].concat(r.q.filter(x=>{ const m=MM.norm(x); return m!==N&&!N.startsWith(m); })).slice(0,5);
   if(slug) r.s=[slug].concat(r.s.filter(x=>x!==slug)).slice(0,4);
-  lsSet("mm_rec",r);
+  lsSet("gallo_rec",r);
 }
 function recHTML(D){
   const r=recentes(), L=r.s.map(sl=>STORES.find(s=>s.s===sl)).filter(Boolean); if(!st.rec||(!r.q.length&&!L.length)) return "";
@@ -865,12 +887,12 @@ function viewHome(){
   $("st").textContent="O que você procura?"; $("sm").textContent=`${STORES.length} lojas`;
   const c={}; STORES.forEach(s=>s.cats.forEach(x=>c[x]=(c[x]||0)+1));
   const D=allDist(), near=STORES.filter(s=>s.cats.some(x=>x!=="Serviços")).sort((a,b)=>D.get(a.id)-D.get(b.id)).slice(0,5);
-  const intro = lsGet("mm_intro",false) ? "" : `<div class="intro"><b>Como usar</b><ol><li>Busque pelo nome, por um produto ou pelo número do box.</li><li>Toque em <b>+</b> para juntar várias lojas na <b>Minha lista</b>.</li><li>Siga a linha no mapa, ou use a câmera.</li></ol><button class="btn sm" id="introok">Entendi</button></div>`;
+  const intro = lsGet("gallo_intro",false) ? "" : `<div class="intro"><b>Como usar</b><ol><li>Busque pelo nome, por um produto ou pelo número do box.</li><li>Toque em <b>+</b> para juntar várias lojas na <b>Minha lista</b>.</li><li>Siga a linha no mapa, ou use a câmera.</li></ol><button class="btn sm" id="introok">Entendi</button></div>`;
   $("sb").innerHTML = recHTML(D) + intro + `<h3>Tipos de loja</h3><div class="cart">${SEGS.filter(([x])=>c[x]).map(([x])=>`<button data-cat="${esc(x)}"><i class="sw" style="--c:${MM.SEGCOLOR[x]}"></i>${esc(x)}<span class="c">${c[x]}</span></button>`).join("")}</div>`
     + `<h3>Mais perto ${fromPos()?"de você":"da entrada deste piso"}</h3>${near.map(s=>itemHTML(s,D.get(s.id))).join("")}`
     + (fromPos()?"":`<div class="warn">${ic("pin")}<span>Marque onde você está (botão no mapa ou aba “Onde estou”) para a lista mostrar o que está realmente perto de você.</span></div>`) + foot();
-  const ok=$("introok"); if(ok) ok.onclick=()=>{ lsSet("mm_intro",true); renderSheet(); };
-  const rx=$("recx"); if(rx) rx.onclick=()=>{ try{ localStorage.removeItem("mm_rec"); }catch(e){} st.rec=false; renderSheet(); };
+  const ok=$("introok"); if(ok) ok.onclick=()=>{ lsSet("gallo_intro",true); renderSheet(); };
+  const rx=$("recx"); if(rx) rx.onclick=()=>{ try{ localStorage.removeItem("gallo_rec"); }catch(e){} st.rec=false; renderSheet(); };
 }
 function viewResults(){
   const D=allDist(), all=STORES.filter(match).sort((a,b)=>(D.get(a.id)-(a.dest?25:0))-(D.get(b.id)-(b.dest?25:0)));
@@ -893,10 +915,13 @@ function viewCard(){
     <div class="pvm"><h2>${s.dest?'<span class="star" role="img" aria-label="destaque">'+ic("star")+'</span> ':""}${esc(s.n)}</h2><div class="pvbox">${esc(BUILD[s.b].short)} · ${esc(FLOORS[s.f].split(" ·")[0])} · ${esc(s.cor)}</div></div><button class="pvx" id="pvx" aria-label="Fechar">${ic("x")}</button></div>
     <div class="pv2">${badgeHTML()}<span class="segs">${s.cats.map(c=>`<span><i class="sw" style="--c:${SEGCOLOR[c]||"#999"}"></i>${esc(c)}</span>`).join("")}</span><span class="pvd">${ic("walk")}${mTxt(stepsM(MM.leg(G,fromPos(),s,"De onde você está,").steps,lg.m))}</span></div>
     ${s.promo?`<div class="promo">${ic("tag")}<span>${esc(s.promo)}</span></div>`:""}
-    <div class="pv3"><button class="btn pri" id="pvgo">${ic("route")}Traçar rota</button><button class="btn sec ${inl?"in":""}" id="pvsave">${ic(inl?"check":"plus")}${inl?"Na lista":"Adicionar à lista"}</button></div></div>`;
+    <div class="pv3"><button class="btn pri" id="pvgo">${ic("route")}Traçar rota</button><button class="btn sec ${inl?"in":""}" id="pvsave">${ic(inl?"check":"plus")}${inl?"Na lista":"Adicionar à lista"}</button></div>
+    <div class="pmais"><button class="btn sm" id="pvsh">${ic("share")}Compartilhar</button>${s.whats?`<a class="btn sm w" id="pvwa" href="${wa(s.whats)}" target="_blank" rel="noopener">WhatsApp ${ic("ext")}</a>`:""}${s.vaga&&leaseLink(s)?`<a class="btn sm w" id="pvle" href="${leaseLink(s)}" target="_blank" rel="noopener">Tenho interesse ${ic("ext")}</a>`:""}</div></div>`;
   $("pvx").onclick=backFromStore;
   $("pvgo").onclick=iniciaGuia;
   $("pvsave").onclick=()=>toggleList(s.id);
+  $("pvsh").onclick=()=>abreShare({tipo:"loja",id:s.id});
+  const pw=$("pvwa"), pl=$("pvle"); if(pw) pw.onclick=()=>MM.track("whats",{loja:s.s}); if(pl) pl.onclick=()=>MM.track("locacao",{loja:s.s});
 }
 function viewStore(){
   const s=STORES[st.sel], B=BUILD[s.b], lg=rotaLoja(), inl=st.list.includes(s.s);
@@ -937,12 +962,12 @@ function viewList(){
     <div class="btns"><button class="btn b" id="lcam">${ic("compass")}Navegar pela lista</button><button class="btn sm" id="lopt" ${st.manual?"":"disabled"} title="${st.manual?"Voltar à ordem mais curta":"A lista já está na ordem mais curta"}">${ic("bolt")}Otimizar rota</button><button class="btn sm" id="lenv">${ic("share")}Enviar</button><button class="btn sm" id="lclr">${ic("trash")}Limpar</button></div>`
     + order.map((s,i)=>`<div class="stop${st.visited.has(s.s)?" feito":""}"><span class="num">${st.visited.has(s.s)?ic("check"):todo.indexOf(s)+1}</span><div class="mid" data-id="${s.id}" role="button" tabindex="0"><div class="n">${esc(s.n)}</div><div class="l">${s.num?`Box ${esc(s.num)} · `:""}${esc(FLOORS[s.f].split(" ·")[0])} · ${esc(s.cor)} · <span class="mtr">${st.visited.has(s.s)?"visitada":mTxt((legBy[s.s]||{}).m)+(todo.indexOf(s)>0?" da anterior":"")}</span></div></div>
         <button class="mini" data-mv="${i}|-1" aria-label="Subir ${esc(s.n)} na lista" ${i?"":"disabled"}>${ic("up")}</button><button class="mini" data-mv="${i}|1" aria-label="Descer ${esc(s.n)} na lista" ${i<n-1?"":"disabled"}>${ic("down")}</button><button class="mini" data-rm="${s.id}" aria-label="Remover ${esc(s.n)} da lista">${ic("x")}</button></div>
-        <details class="sp"><summary>Como chegar</summary>${legBy[s.s]?stepsHTML(legBy[s.s].steps):`<p class="note">Você já passou por esta loja.</p>`}</details>`).join("")
+        <details class="sp"><summary>Como chegar</summary>${legBy[s.s]?stepsHTML(legBy[s.s].steps):`<p class="note">Você já passou por esta loja.</p><button class="btn sm" data-desv="${esc(s.s)}">Ainda não visitei</button>`}</details>`).join("")
     + (legs[0]&&legs[0].warn?`<div class="warn">${ic("alert")}<span>${legs[0].warn}</span></div>`:"") + `<div class="btns"><button class="btn sm" id="lfit">${ic("map")}Ver no mapa</button></div>`;
   $("lcam").onclick=()=>openCam(todo[0]||order[0],true);
-  $("lopt").onclick=()=>{ st.manual=false; lsSet("mm_manual",false); st.okey=""; refresh(); toast("Rota otimizada por andar e corredor",2200); };
+  $("lopt").onclick=()=>{ st.manual=false; lsSet("gallo_manual",false); st.okey=""; refresh(); toast("Rota otimizada por andar e corredor",2200); };
   $("lenv").onclick=()=>abreShare({tipo:"lista"});
-  $("lclr").onclick=()=>{ st.list=[]; st.visited.clear(); st.manual=false; lsSet("mm_list",[]); lsSet("mm_manual",false); st.okey=""; refresh(); };
+  $("lclr").onclick=()=>{ if(!confirm(n>1?`Apagar as ${n} lojas da sua lista?`:"Apagar a loja da sua lista?")) return; st.list=[]; st.visited.clear(); saveVis(); st.manual=false; lsSet("gallo_list",[]); lsSet("gallo_manual",false); st.okey=""; refresh(); };
   $("lfit").onclick=()=>{ setSheet("peek"); const f=order.find(s=>s.g===st.g)||order[0]; if(f.g!==st.g) showGroup(f.g,false); fit(); };
 }
 function viewMe(){
@@ -979,11 +1004,12 @@ function renderSheet(){
 }
 $("sb").onclick=e=>{
   if(e.target.closest("a.nl")) e.preventDefault(); /* o nome é link (teclado e "abrir em nova aba"), mas no toque abre a ficha aqui */
-  const sp=e.target.closest("[data-step]"); if(sp){ if(window.innerWidth<900) st.guia=true; vaiPasso(+sp.dataset.step,"pnext"); return; }
+  const sp=e.target.closest("[data-step]"); if(sp){ if(!lado()) st.guia=true; vaiPasso(+sp.dataset.step,"pnext"); return; }
   const rq=e.target.closest("[data-rq]"); if(rq){ $("q").value=rq.dataset.rq; buscar(rq.dataset.rq); return; }
   const a=e.target.closest("[data-add]"); if(a){ e.stopPropagation(); toggleList(+a.dataset.add); return; }
   const mv=e.target.closest("[data-mv]"); if(mv){ const [i,d]=mv.dataset.mv.split("|").map(Number); moveStop(i,d); return; }
-  const rm=e.target.closest("[data-rm]"); if(rm){ const s=STORES[+rm.dataset.rm]; const i=st.list.indexOf(s.s); if(i>=0){ st.list.splice(i,1); st.okey=""; lsSet("mm_list",st.list); } markBar(); draw(); renderSheet(); return; }
+  const dv=e.target.closest("[data-desv]"); if(dv){ st.visited.delete(dv.dataset.desv); saveVis(); st.okey=""; refresh(); foco($("lcam")); return; }
+  const rm=e.target.closest("[data-rm]"); if(rm){ const k=[...$("sb").querySelectorAll("[data-rm]")].indexOf(rm), s=STORES[+rm.dataset.rm]; const i=st.list.indexOf(s.s); if(i>=0){ st.list.splice(i,1); st.okey=""; lsSet("gallo_list",st.list); } markBar(); draw(); renderSheet(); const q=$("sb").querySelectorAll("[data-rm]"); foco(q[Math.min(k,q.length-1)]||$("go")); return; }
   const c=e.target.closest("[data-cat]"); if(c){ st.seg=c.dataset.cat; st.sel=null; st.view="results"; st.more=60; refresh(true); $("sb").scrollTop=0; return; }
   const it=e.target.closest("[data-id]"); if(it) selectStore(+it.dataset.id);
 };
@@ -994,13 +1020,14 @@ let qt,tt; $("q").oninput=e=>{ clearTimeout(qt); clearTimeout(tt); const v=e.tar
 $("q").addEventListener("focus",()=>{ const r=recentes(); if($("q").value.trim()||st.view!=="home"||!(r.q.length||r.s.length)) return; st.rec=true; if(st.sheet==="peek") setSheet("mid"); renderSheet(); $("sb").scrollTop=0; });
 function refresh(jump){
   match = MM.matcher(STORES, st.q, st.seg);
+  if(st.view==="fac"&&st.fac&&st.fac.ps) st.fac.lg=MM.leg(G,fromPos(),st.fac.ps,"De onde você está,");
   renderFilter(); renderTabs(); renderLoc();
   if (jump && filtering() && !G[st.g].stores.some(match)){ const f=STORES.find(match); if(f) showGroup(f.g,true); }
   draw(); renderSheet(); markBar();
 }
 
 /* ---------- GPS ---------- */
-try{ const c=lsGet("mm_cal",{}); for(const k in c) if(BUILD[k]) Object.assign(BUILD[k],c[k],{cal:true}); }catch(e){}
+try{ const c=lsGet("gallo_cal",{}); for(const k in c) if(BUILD[k]) Object.assign(BUILD[k],c[k],{cal:true}); }catch(e){}
 function startGPS(silent){
   silent = silent===true;
   if (!silent){ st.view="me"; if(st.sheet==="peek") setSheet("mid"); }
@@ -1026,13 +1053,13 @@ $("gps").onclick=()=>{
 };
 function calibrate(){
   const g=G[st.g], k=g.b; Object.assign(BUILD[k],{lat:st.gps.lat,lng:st.gps.lng,cal:true});
-  const c=lsGet("mm_cal",{}); c[k]={lat:st.gps.lat,lng:st.gps.lng}; lsSet("mm_cal",c);
+  const c=lsGet("gallo_cal",{}); c[k]={lat:st.gps.lat,lng:st.gps.lng}; lsSet("gallo_cal",c);
   const t=G[k+"|T"]||g; st.me={g:t.key,x:t.entry.x,y:t.entry.y,how:"entrada"}; saveMe(); refresh();
 }
 
 /* ---------- tema claro / escuro ---------- */
 function applyTheme(t,redraw){
-  document.documentElement.dataset.theme=t; MM.dark=(t==="dark"); lsSet("mm_theme",t);
+  document.documentElement.dataset.theme=t; MM.dark=(t==="dark"); lsSet("gallo_theme",t);
   const m=document.querySelector('meta[name=theme-color]'); if(m) m.content="#3a0f19";
   if(redraw && G[st.g]) draw();
 }
@@ -1040,9 +1067,9 @@ MM.dark = document.documentElement.dataset.theme==="dark";
 $("th").onclick=()=>applyTheme(MM.dark?"light":"dark",true);
 
 /* ---------- alto contraste (sol forte) ---------- */
-function applyHC(on){ document.documentElement.toggleAttribute("data-hc",on); $("hc").classList.toggle("on",on); $("hc").setAttribute("aria-pressed",on); lsSet("mm_hc",on); }
+function applyHC(on){ document.documentElement.toggleAttribute("data-hc",on); $("hc").classList.toggle("on",on); $("hc").setAttribute("aria-pressed",on); lsSet("gallo_hc",on); }
 $("hc").onclick=()=>applyHC(!document.documentElement.hasAttribute("data-hc"));
-applyHC(!!lsGet("mm_hc",false));
+applyHC(!!lsGet("gallo_hc",false));
 
 /* ---------- girar o mapa 3D com dois dedos (sem botões na tela) ---------- */
 { const m=$("map"), P=new Map(); let a0=null, acc=0;
@@ -1064,19 +1091,24 @@ if ("serviceWorker" in navigator && location.protocol==="https:" && window.top==
 let booted=false;
 function boot(data){
   const keep = st.sel!=null && STORES[st.sel] ? STORES[st.sel].s : null;
-  const was = booted ? {view:st.view, g:st.g, card:st.card, guia:st.guia, step:st.step} : null; booted=true;
+  const was = booted ? {view:st.view, g:st.g, card:st.card, guia:st.guia, step:st.step, share:st.share, fac:st.fac, nota:document.activeElement&&document.activeElement===$("pnota")} : null; booted=true;
   INFO={src:data.src,date:data.date};
   if (data.layouts && data.layouts.predios) for(const k in data.layouts.predios) if(BUILD[k] && !BUILD[k].cal) Object.assign(BUILD[k],data.layouts.predios[k]);
   const b=MM.build(data.stores,data.layouts); STORES=b.stores; G=b.G;
   if (st.me && !G[st.me.g]) st.me=null;
   if(dadosFinais) st.list=st.list.filter(sl=>STORES.some(s=>s.s===sl)); st.okey="";
-  st.sel=null; st.fac=null; st.view = was && (was.view==="list"||was.view==="me"||(was.view==="receb"&&st.receb)) ? was.view : "home";
+  st.sel=null; st.fac=null; st.view = was && (was.view==="list"||was.view==="me"||(was.view==="receb"&&st.receb)) ? was.view : filtering() ? "results" : "home";
   st.g = was && G[was.g] ? was.g : st.me ? st.me.g : (G["shopping|T"]?"shopping|T":MM.groupOrder(G)[0]);
   match=MM.matcher(STORES,st.q,st.seg);
   $("v3").classList.toggle("on",st.v3); $("v3").textContent=st.v3?"2D":"3D"; $("mapwrap").classList.toggle("v3",st.v3);
   showGroup(st.g,false); refresh(); requestAnimationFrame(()=>{ if(!was) initialView(); else relod(); applyHash(); applyLink(keep); aplicaLista();
-    /* recarga dos dados com a rota aberta: volta ao mesmo passo */
-    if(keep&&was&&was.view==="store"&&!was.card&&st.sel!=null){ st.card=false; st.guia=was.guia; st.step=was.step; renderSheet(); draw(); fitRoute(); } });
+    /* recarga dos dados: volta à tela que a pessoa estava usando */
+    if(!was) return;
+    const loja=was.view==="store"||(was.view==="share"&&was.share&&was.share.back==="store");
+    if(keep&&loja&&!was.card&&st.sel!=null){ st.card=false; st.guia=was.guia; st.step=was.step; renderSheet(); draw(); fitRoute(); }
+    if(was.view==="share"&&was.share&&(was.share.tipo==="lista"||st.sel!=null)){ st.share=was.share; if(was.share.tipo!=="lista") st.share.id=st.sel; st.view="share"; renderSheet(); markBar(); }
+    if(was.view==="fac"&&was.fac&&G[was.fac.g]){ st.fac=was.fac; st.view="fac"; refresh(); fitRoute(); }
+    if(was.nota&&$("pnota")){ const n=$("pnota"); n.focus({preventScroll:true}); n.setSelectionRange(n.value.length,n.value.length); } });
 }
 /* visão inicial: perto do usuário ou da entrada, já legível (o botão ⤢ mostra o andar inteiro) */
 function initialView(){

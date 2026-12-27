@@ -785,7 +785,7 @@ async function detectShapes() {
 $("detect").onclick = () => detectShapes().catch(e => msg($("pmsg"), "Não consegui analisar: " + e.message));
 async function persist(key, dados) {
   if (sb) { const r = dados == null ? await sb.from("layout").delete().eq("chave", key) : await sb.from("layout").upsert({ chave: key, dados, atualizado_em: new Date().toISOString() }); if (r.error) throw r.error; }
-  else { try { localStorage.setItem("mm_layouts", JSON.stringify(LAY)); } catch (e) { throw new Error("Sem espaço no navegador para guardar a imagem; use “Exportar layout.json”."); } }
+  else { try { localStorage.setItem("gallo_layouts", JSON.stringify(LAY)); } catch (e) { throw new Error("Sem espaço no navegador para guardar a imagem; use “Exportar layout.json”."); } }
 }
 $("psave").onclick = async () => {
   LAY[ed.key] = JSON.parse(JSON.stringify(ed.lay));

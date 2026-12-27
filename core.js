@@ -75,7 +75,7 @@ MM.rest = async function (path, opt) {
   return r.json().catch(() => null);
 };
 let SID = "";
-try { SID = localStorage.getItem("mm_sid") || ""; if (!SID) { SID = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("mm_sid", SID); } } catch (e) { SID = "anon"; }
+try { SID = localStorage.getItem("gallo_sid") || ""; if (!SID) { SID = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("gallo_sid", SID); } } catch (e) { SID = "anon"; }
 MM.track = function (tipo, d) {
   if (!MM.online()) return;
   d = d || {};
@@ -90,7 +90,7 @@ MM.rowToStore = r => ({ n: r.nome, s: r.slug, c: r.categorias || [], l: r.locali
 MM.embedded = () => (W.MM_RAW || []).map(l => { const p = l.split("|"); return { n: p[0], s: p[1], c: p[2] ? p[2].split(",") : [], l: p[3] || "" }; });
 MM.load = async function () {
   let stores = MM.embedded(), layouts = {}, src = "embutido", date = W.MM_DATE || "";
-  try { const l = JSON.parse(localStorage.getItem("mm_layouts") || "null"); if (l) layouts = l; } catch (e) {}
+  try { const l = JSON.parse(localStorage.getItem("gallo_layouts") || "null"); if (l) layouts = l; } catch (e) {}
   if (HTTP) {
     if (MM.online()) {
       try {
@@ -101,10 +101,10 @@ MM.load = async function () {
         ]);
         if (a && a.length) { stores = a.map(MM.rowToStore); src = "online"; }
         if (b) { layouts = {}; b.forEach(r => layouts[r.chave] = r.dados); }
-        try { localStorage.setItem("mm_cache", JSON.stringify({ v: 2, stores, layouts })); }
-        catch (e) { try { localStorage.setItem("mm_cache", JSON.stringify({ v: 2, stores, layouts: {} })); } catch (e2) {} }
+        try { localStorage.setItem("gallo_cache", JSON.stringify({ v: 2, stores, layouts })); }
+        catch (e) { try { localStorage.setItem("gallo_cache", JSON.stringify({ v: 2, stores, layouts: {} })); } catch (e2) {} }
       } catch (e) {
-        try { const c = JSON.parse(localStorage.getItem("mm_cache") || "null"); if (c && c.stores && c.v === 2) { stores = c.stores; layouts = c.layouts || {}; src = "offline"; } } catch (e2) {}
+        try { const c = JSON.parse(localStorage.getItem("gallo_cache") || "null"); if (c && c.stores && c.v === 2) { stores = c.stores; layouts = c.layouts || {}; src = "offline"; } } catch (e2) {}
       }
     } else {
       try { const r = await fetch("lojas.json", { cache: "no-store" }); if (r.ok) { const j = await r.json(); if (j.lojas && j.lojas.length) { stores = j.lojas.map(x => ({ n: x.n, s: x.s, c: x.c || [], l: x.l })); date = j.data || date; src = "lojas.json"; } } } catch (e) {}
