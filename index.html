@@ -198,6 +198,10 @@ ol.steps li.at{background:var(--chip);box-shadow:0 0 0 6px var(--chip);border-ra
 .qrbox{width:min(216px,60vw);margin:12px auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}.qrbox svg{display:block;width:100%;height:auto}
 .lbl{display:block;font-size:13.5px;font-weight:700;margin:10px 0 4px}
 .cmp{width:100%;height:46px;font:inherit;font-size:16px;padding:0 12px;border-radius:var(--r);border:1px solid var(--mut);background:var(--panel);color:var(--ink)}
+/* na tela inicial aberta, a linha de atalho já basta: o botão da faixa aparece com a gaveta recolhida */
+#sheet[data-v=home]:not(.peek) [data-parei],#sheet[data-v=home]:not(.peek)~* [data-parei]{display:none}
+.atalho{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:4px 0 8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.atalho>.i{flex:none;width:22px;height:22px;color:var(--acc2)}.atalho span{flex:1;min-width:0}.atalho b{display:block;font-size:15px;font-weight:800}.atalho small{display:block;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .quebra{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
 .h3l{display:flex;align-items:center;justify-content:space-between;gap:10px}.h3l .lk{border:0;background:none;color:var(--acc);font-size:13.5px;font-weight:750;min-height:40px;padding:0 4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -670,10 +674,10 @@ function renderFilter(){
   const fac=k=>`<button class="chip fac ${st.view==="fac"&&st.fac&&st.fac.t===k?"on":""}" data-fac="${k}">${ic(k)}${FAC.find(a=>a[0]===k)[1]}</button>`;
   const seg=k=>`<button class="chip ${st.seg===k?"on":""}" data-cat="${esc(k)}"><i class="sw" style="--c:${SEGCOLOR[k]||"#999"}"></i>${esc(k)}</button>`;
   const has=t=>Object.keys(MM.MARCOS||{}).some(k=>G[k]&&(MM.MARCOS[k]||[]).some(m=>m.t===t)), fa=t=>has(t)?fac(t):"";
-  $("chips").innerHTML=(st.parei&&G[st.parei.g]?`<button class="chip fac ${st.view==="fac"&&st.fac&&st.fac.t==="parei"?"on":""}" data-parei>${ic("car")}Onde parei</button>`:"")+fa("wc")+(c["Alimentação"]?seg("Alimentação"):"")+fa("caixa")+fa("estac")+rest.map(seg).join("");
+  $("chips").innerHTML=(`<button class="chip fac ${st.view==="fac"&&st.fac&&st.fac.t==="parei"?"on":""}" data-parei>${ic("car")}Onde parei</button>`)+fa("wc")+(c["Alimentação"]?seg("Alimentação"):"")+fa("caixa")+fa("estac")+rest.map(seg).join("");
 }
 $("chips").onclick=e=>{
-  if(e.target.closest("[data-parei]")){ goParei(); return; }
+  if(e.target.closest("[data-parei]")){ abreAtalhoParei(); return; }
   const f=e.target.closest("[data-fac]"); if(f){ goFac(f.dataset.fac); return; }
   const c=e.target.closest("[data-cat]"); if(!c) return;
   const k=c.dataset.cat; st.seg = st.seg===k ? null : k; st.sel=null; st.fac=null; st.view=filtering()?"results":"home"; st.more=60; if(st.sheet==="peek") setSheet("mid"); refresh(true); fitResults(); $("sb").scrollTop=0;
@@ -699,7 +703,7 @@ function goParei(){
   const p=st.parei, g=p&&G[p.g]; if(!g) return;
   const ps={id:-1,g:p.g,b:g.b,f:g.f,n:"o ponto que você guardou",cor:"",door:{x:p.x,y:p.y}};
   st.fac={t:"parei",nome:"Onde parei",g:p.g,x:p.x,y:p.y,lg:MM.leg(G,fromPos(),ps,"De onde você está,"),ps}; st.sel=null; st.view="fac"; st.seg=null; $("q").value=""; st.q="";
-  if(st.g!==p.g) showGroup(p.g,false); setSheet("mid"); refresh(); fitRoute();
+  if(st.g!==p.g) showGroup(p.g,false); setSheet("mid"); refresh(); $("sb").scrollTop=0; fitRoute();
 }
 const pareiMapa = p => p.lat!=null ? `<a class="btn sm" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${p.lat.toFixed(6)},${p.lng.toFixed(6)}" target="_blank" rel="noopener">Abrir no Google Maps ${ic("ext")}</a>` : "";
 const pareiOnde = p => { const g=G[p.g], l=MM.laneAt(g,p); return `${BUILD[g.b].short} · ${FLOORS[g.f].split(" ·")[0]}${Math.hypot(p.x-g.entry.x,p.y-g.entry.y)<30?" · entrada":l?" · "+esc(l):""}`; };
@@ -707,9 +711,17 @@ function pareiHTML(){
   const p=st.parei, m=fromPos(), b=G[m?m.g:st.g].b;
   if(p&&G[p.g]) return `<h3>Onde parei</h3>${p.nota?`<div class="dsum">${ic("car")}<span>${esc(p.nota)}</span></div>`:""}<div class="note" style="margin-top:2px">${pareiOnde(p)} · guardado ${new Date(p.quando).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</div>
     <div class="btns"><button class="btn b" id="pvai">${ic("route")}Voltar para lá</button>${pareiMapa(p)}<button class="btn sm" id="pdel">${ic("trash")}Apagar</button></div>`;
-  return `<h3>Onde parei o carro ou o ônibus</h3><div class="note" style="margin-top:2px">Guarde a entrada que você usou e a vaga. Fica só neste celular.</div>
+  return `<h3 id="hpar" tabindex="-1">Onde parei o carro ou o ônibus</h3><div class="note" style="margin-top:2px">Guarde a entrada que você usou e a vaga. Fica só neste celular.</div>
     <label class="lbl" for="pnota">Anotação (opcional)</label><input class="cmp" id="pnota" maxlength="80" autocomplete="off" placeholder="Ex.: vaga B12, ônibus azul" value="${esc(st.pnota)}">
     <div class="btns col">${m?`<button class="btn" id="paqui">${ic("pin")}Guardar onde estou agora</button>`:""}<button class="btn" id="pent">${ic("car")}Guardar na entrada do ${BUILD[b].short}</button></div>`;
+}
+/* atalho da tela inicial: com o ponto guardado, traça a volta; sem ele, abre a parte de guardar */
+const atalhoParei = () => { const p=st.parei, ok=p&&G[p.g];
+  return `<button class="atalho" id="hparei">${ic("car")}<span><b>${ok?"Voltar para onde parei":"Guardar onde parei"}</b><small>${ok?(p.nota?esc(p.nota)+" · ":"")+pareiOnde(p):"Carro ou ônibus, para achar na volta"}</small></span>${ic(ok?"route":"plus")}</button>`; };
+function abreAtalhoParei(){
+  if(st.parei&&G[st.parei.g]){ goParei(); foco($("facx")); return; }
+  st.sel=null; st.rec=false; st.view="me"; if(st.sheet==="peek") setSheet("mid"); refresh();
+  const h=$("hpar"); if(h){ $("sb").scrollTop+=h.getBoundingClientRect().top-$("sb").getBoundingClientRect().top-8; foco(h); }
 }
 function pareiLiga(){
   const i=$("pnota"); if(i) i.oninput=()=>{ st.pnota=i.value; };
@@ -888,9 +900,10 @@ function viewHome(){
   const c={}; STORES.forEach(s=>s.cats.forEach(x=>c[x]=(c[x]||0)+1));
   const D=allDist(), near=STORES.filter(s=>s.cats.some(x=>x!=="Serviços")).sort((a,b)=>D.get(a.id)-D.get(b.id)).slice(0,5);
   const intro = lsGet("gallo_intro",false) ? "" : `<div class="intro"><b>Como usar</b><ol><li>Busque pelo nome, por um produto ou pelo número do box.</li><li>Toque em <b>+</b> para juntar várias lojas na <b>Minha lista</b>.</li><li>Siga a linha no mapa, ou use a câmera.</li></ol><button class="btn sm" id="introok">Entendi</button></div>`;
-  $("sb").innerHTML = recHTML(D) + intro + `<h3>Tipos de loja</h3><div class="cart">${SEGS.filter(([x])=>c[x]).map(([x])=>`<button data-cat="${esc(x)}"><i class="sw" style="--c:${MM.SEGCOLOR[x]}"></i>${esc(x)}<span class="c">${c[x]}</span></button>`).join("")}</div>`
+  $("sb").innerHTML = recHTML(D) + atalhoParei() + intro + `<h3>Tipos de loja</h3><div class="cart">${SEGS.filter(([x])=>c[x]).map(([x])=>`<button data-cat="${esc(x)}"><i class="sw" style="--c:${MM.SEGCOLOR[x]}"></i>${esc(x)}<span class="c">${c[x]}</span></button>`).join("")}</div>`
     + `<h3>Mais perto ${fromPos()?"de você":"da entrada deste piso"}</h3>${near.map(s=>itemHTML(s,D.get(s.id))).join("")}`
     + (fromPos()?"":`<div class="warn">${ic("pin")}<span>Marque onde você está (botão no mapa ou aba “Onde estou”) para a lista mostrar o que está realmente perto de você.</span></div>`) + foot();
+  $("hparei").onclick=abreAtalhoParei;
   const ok=$("introok"); if(ok) ok.onclick=()=>{ lsSet("gallo_intro",true); renderSheet(); };
   const rx=$("recx"); if(rx) rx.onclick=()=>{ try{ localStorage.removeItem("gallo_rec"); }catch(e){} st.rec=false; renderSheet(); };
 }
