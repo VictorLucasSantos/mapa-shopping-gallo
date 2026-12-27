@@ -61,6 +61,15 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 - Boxes vagos: status "vaga" em `lojas` (dourado no mapa, botão "Tenho interesse" via `whatsLocacao` em `config.js`)
 - Painel: marcar vago/ocupado, criar box vago e importar CSV. **Rode o `supabase.sql` de novo** (é idempotente) para criar as colunas `status`/`locacao_info`, os tipos de evento `link`/`locacao` e a visão `metricas_busca`.
 
-- Identidade visual do Mega Moda (azul-marinho, rosa e dourado, Roboto), tema claro/escuro (segue o sistema; botão no topo), ícones em SVG e textos sem corte. O ícone da marca é carregado de megamoda.com.br; se estiver fora do ar, aparece o selo "44".
+- Identidade visual do Shopping Gallo (vinho, vermelho e dourado; fonte Archivo servida do próprio site), temas claro, escuro e alto contraste, ícones em SVG. O logo é carregado de regiaoda44.com; se estiver fora do ar, aparece o selo "G".
 - Marcos de referência (banheiro, escada rolante, elevador, entrada, informações, alimentação, caixa eletrônico): no painel, aba Planta → "Marcos de referência". Salvos na hora e exibidos em 2D e 3D.
 - Painel, aba Lojas: botão "Carregar lojas de exemplo da Shopping Gallo" (não altera lojas já existentes).
+
+### Dezembro de 2026 (v10)
+
+- Visual e correções do Mega Moda Mapa trazidos para cá, com as cores do Gallo.
+- Passo a passo com lojas de referência ("Perto da loja X, vire à direita"), tirado do cadastro de lojas.
+- Um passo por vez no celular, com o trecho destacado no mapa (2D e 3D). No computador, toque num passo da lista.
+- Enviar loja, rota ou lista por link e QR Code: `?loja=slug`, `?loja=slug&rota=1` e `?lista=slug,slug`. O gerador é o `qr.js`, sem biblioteca externa.
+- "Onde parei" (tela Onde estou) e buscas recentes: ficam só no aparelho (`mm_parei` e `mm_rec` no localStorage).
+- `.github/workflows/manter-supabase.yml` consulta o banco a cada 3 dias para o plano gratuito não pausar o projeto. Se ele já estiver pausado, a tarefa falha até alguém reativar.

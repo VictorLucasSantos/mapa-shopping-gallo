@@ -12,7 +12,7 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,sans-serif}
 header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(135deg,#6b1c2b,#3a0f19);color:#fff;border-bottom:3px solid #ff8a1e}header .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
 .logo{width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
-h1{font-size:15px;margin:0;font-weight:900;text-transform:uppercase}h1 small{display:block;font-size:11.5px;color:#d6d4f5;font-weight:500;text-transform:none}
+h1{font-size:15px;margin:0;font-weight:900;text-transform:uppercase}h1 small{display:block;font-size:11.5px;color:#f3d6da;font-weight:500;text-transform:none}
 header .r{margin-left:auto;display:flex;gap:6px;align-items:center}
 nav{display:flex;gap:6px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
 .tab{flex:none;font-size:13px;font-weight:700;padding:7px 11px;border-radius:8px;cursor:pointer;color:var(--mut);border:1px solid transparent}
@@ -550,7 +550,7 @@ $("mlist").onclick = e => {
 };
 function delMarco(id) { const all = Object.assign({}, LAY.marcos || {}); all[ed.key] = (all[ed.key] || []).filter(m => m.id !== id); if (ed.sel === "M:" + id) ed.sel = null; saveMarcos(all); }
 const KN = { loja: "Loja", area: "Corredor / área comum", praca: "Praça / alimentação", bloco: "Bloco (sem loja)" };
-function storesHere() { return (built.G[ed.key] || { stores: [] }).stores; }
+function storesHere() { const g = built.G[ed.key] || { stores: [] }; return g.all || g.stores; }
 function shapePanel(sh) {
   const el = $("segp"), st = sh.s ? storesHere().find(x => x.s === sh.s) : null, inf = MM.polyInfo(sh.pts);
   el.innerHTML = `<b style="color:var(--ink)">${KN[sh.k] || "Forma"}${st ? " · " + esc(st.n) : sh.t ? " · " + esc(sh.t) : ""}</b> — ${sh.pts.length} cantos · ~${Math.round(inf.w * ed.lay.mpu)}×${Math.round(inf.h * ed.lay.mpu)} m.
@@ -773,8 +773,8 @@ async function detectShapes() {
   snap(); ed.lay.shapes = shapes;
   if (links.length) {
     ed.lay.links = links;
-    /* corredores "de cadastro" (nome do corredor de cada loja) vão para baixo da planta, como área de espera das lojas ainda sem forma */
-    let i = 0; for (const k in ed.lay.lanes) { const q = ed.lay.lanes[k], len = Math.max(120, Math.hypot(q.x2 - q.x1, q.y2 - q.y1)); const y = bg.h + 120 + i++ * 110; ed.lay.lanes[k] = { x1: 40, y1: y, x2: 40 + len, y2: y }; }
+    /* corredores "de cadastro" saem do mapa: na planta desenhada só aparece o que está no desenho (lojas sem forma ficam na lista "sem forma") */
+    ed.lay.lanes = {};
     let be = null, bd = Infinity; for (const l of links) for (const [x, y] of [[l.x1, l.y1], [l.x2, l.y2]]) { const d = Math.hypot(x - bg.w / 2, y - bg.h); if (d < bd) { bd = d; be = { x, y }; } }
     if (be) ed.lay.entry = be;
   }
