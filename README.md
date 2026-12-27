@@ -73,3 +73,12 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 - Enviar loja, rota ou lista por link e QR Code: `?loja=slug`, `?loja=slug&rota=1` e `?lista=slug,slug`. O gerador é o `qr.js`, sem biblioteca externa.
 - "Onde parei" (tela Onde estou, com atalho na tela inicial) e buscas recentes: ficam só no aparelho (`gallo_parei` e `gallo_rec` no localStorage).
 - `.github/workflows/manter-supabase.yml` consulta o banco a cada 3 dias para o plano gratuito não pausar o projeto. Se ele já estiver pausado, a tarefa falha até alguém reativar.
+
+## Apresentar e usar em totem
+
+- **Apresentação:** `?apresentar=1` mostra sozinha busca, rota, 3D, lista, "Onde parei" e painel. Setas do teclado ou do passador avançam; tocar no mapa pausa. Não grava nada no aparelho nem conta nas estatísticas. Os passos de boxes disponíveis e de destaques só entram se houver algum cadastrado.
+- **Totem:** `?totem=1#qr-<código>` numa tela no local, com o código da etiqueta daquele ponto (painel, aba QR Codes); sem código, as rotas saem da entrada. Volta ao início após 60 s parado (`&espera=90` muda o tempo). A rota passa para o celular por QR Code e já sai do ponto do totem. Abra em tela cheia (F11 ou modo quiosque do navegador) e confira se o teclado na tela aparece ao tocar na busca.
+- **Boxes disponíveis:** o filtro aparece quando há loja com status "vaga".
+- **Destaques e promoções:** o bloco da tela inicial aparece quando há loja marcada como destaque ou com promoção.
+- **Prévia do link:** imagem `previa.jpg` (1200 × 630) e etiquetas `og:` no `index.html`. O WhatsApp guarda a prévia antiga por um tempo.
+- Os dois modos ficam em `extras.js`, baixado só quando são usados.

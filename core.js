@@ -186,12 +186,12 @@ MM.matcher = function (stores, q, seg) {
   const nEx = q ? stores.filter(exact).length : 0;
   if (q && !corMode && nEx < 5) fz = fuzzyIds(stores, toks, nEx > 0); /* nada exato: busca aproximada completa; pouco exato: só tipos de loja parecidos */
   const f = function (s) {
-    if (seg && !s.cats.includes(seg)) return false;
+    if (seg && !(seg === "_vaga" ? s.vaga : seg === "_dest" ? !s.vaga && (s.dest || s.promo) : s.cats.includes(seg))) return false;
     if (!q) return true;
     if (corMode) return norm(s.cor) === q;
     return fz ? (fz.has(s.id) || exact(s)) : exact(s);
   };
-  f.fuzzy = !!(fz && fz.size);
+  f.fuzzy = !!(fz && fz.size && !nEx); /* só avisa "resultados parecidos" quando nada bateu */
   return f;
 };
 

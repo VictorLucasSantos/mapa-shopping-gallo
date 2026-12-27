@@ -1,6 +1,6 @@
 /* Service worker: rede primeiro, cache como reserva (o app abre sem internet dentro do shopping). */
-const CACHE = "gallomapa-v13";
-const ASSETS = ["./", "index.html", "core.js", "camera.js", "qr.js", "fuse.min.js", "config.js", "lojas-data.js", "fonts/archivo-latin.woff2", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const CACHE = "gallomapa-v14";
+const ASSETS = ["./", "index.html", "core.js", "camera.js", "qr.js", "extras.js", "fuse.min.js", "config.js", "lojas-data.js", "fonts/archivo-latin.woff2", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {})); self.skipWaiting(); });
 /* os dois mapas moram no mesmo endereço (github.io): só apaga versões antigas deste */
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("gallomapa-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
