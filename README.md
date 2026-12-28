@@ -73,6 +73,10 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 - Voltar do celular (botão ou gesto) fecha uma tela por vez e só sai do app quando resta o mapa.
 - Enviar loja, rota ou lista por link e QR Code: `?loja=slug`, `?loja=slug&rota=1` e `?lista=slug,slug`. O gerador é o `qr.js`, sem biblioteca externa.
 - "Onde parei" (tela Onde estou, com atalho na tela inicial) e buscas recentes: ficam só no aparelho (`gallo_parei` e `gallo_rec` no localStorage).
+- "Me encontre aqui" (tela Onde estou): link e QR Code com a posição marcada, `#encontro-<prédio>~<andar>~x~y`. O trecho depois do `#` não vai ao servidor; nada é gravado no banco nem nas estatísticas.
+- Lojas favoritas: coração na ficha, com atalho na tela inicial. Separadas da Minha lista e só no aparelho (`gallo_fav`).
+- Instruções faladas: botão de som no passo a passo, desligado por padrão (`gallo_voz`). Usa a voz em português do aparelho; sem ela, o botão não aparece.
+- Ofertas no caminho: cada passo avisa das lojas com promoção cadastrada que ficam naquele trecho. Sem promoção, nada aparece.
 - `.github/workflows/manter-supabase.yml` consulta o banco a cada 3 dias para o plano gratuito não pausar o projeto. Se ele já estiver pausado, a tarefa falha até alguém reativar.
 
 ## Apresentar e usar em totem

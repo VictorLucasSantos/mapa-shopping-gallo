@@ -11,7 +11,7 @@
   /* volta tudo ao começo, sem recarregar a página */
   function zera() {
     if (st.marking) { st.antes = null; setMarking(false); }
-    Object.assign(st, { sel: null, card: false, guia: false, step: null, share: null, receb: null, fac: null, q: "", seg: null, list: [], manual: false, okey: "", parei: null, pnota: "", rec: false, more: 60, view: "home", back: "home", legForce: null, me: inicio });
+    Object.assign(st, { sel: null, card: false, guia: false, step: null, share: null, receb: null, fac: null, q: "", seg: null, list: [], manual: false, okey: "", parei: null, pnota: "", fav: [], enc: null, voz: false, rec: false, more: 60, view: "home", back: "home", legForce: null, me: inicio });
     st.visited.clear(); $("q").value = ""; try { document.activeElement.blur(); } catch (e) {}
     st.rot = -30; if (st.v3) setV3(false);
     setSheet("mid"); const k = inicio ? inicio.g : piso; if (st.g !== k) showGroup(k, false);

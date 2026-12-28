@@ -186,7 +186,7 @@ MM.matcher = function (stores, q, seg) {
   const nEx = q ? stores.filter(exact).length : 0;
   if (q && !corMode && nEx < 5) fz = fuzzyIds(stores, toks, nEx > 0); /* nada exato: busca aproximada completa; pouco exato: só tipos de loja parecidos */
   const f = function (s) {
-    if (seg && !(seg === "_vaga" ? s.vaga : seg === "_dest" ? !s.vaga && (s.dest || s.promo) : s.cats.includes(seg))) return false;
+    if (seg && !(seg === "_vaga" ? s.vaga : seg === "_fav" ? MM.fav && MM.fav(s) : seg === "_dest" ? !s.vaga && (s.dest || s.promo) : s.cats.includes(seg))) return false;
     if (!q) return true;
     if (corMode) return norm(s.cor) === q;
     return fz ? (fz.has(s.id) || exact(s)) : exact(s);
@@ -613,7 +613,8 @@ function trechoSvg(pts) {
 }
 /* "Onde parei": pino abaixo do ponto (a placa da entrada e os selos de andar ficam acima), em tamanho fixo de tela */
 MM.CARRO = "M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v3M17 16v3M7.5 14h.01M16.5 14h.01";
-const pareiSvg = p => `<g class="parei" pointer-events="none" transform="translate(${r1(p.x)} ${r1(p.y)})"><g class="lgs"><path d="M0 14L7 23H-7Z" fill="var(--acc2,#6b1c2b)"/><circle cy="35" r="15" fill="var(--acc2,#6b1c2b)" stroke="var(--halo,#fff)" stroke-width="2"/><g transform="translate(-9.6 25.4) scale(.8)"><path d="${MM.CARRO}" fill="none" stroke="var(--panel,#fff)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`;
+MM.PESSOA = "M12 11.5a4 4 0 100-8 4 4 0 000 8zM4.5 20.5c.4-3.8 3.4-6 7.5-6s7.1 2.2 7.5 6";
+const pareiSvg = (p, ico) => `<g class="parei" pointer-events="none" transform="translate(${r1(p.x)} ${r1(p.y)})"><g class="lgs"><path d="M0 14L7 23H-7Z" fill="var(--acc2,#6b1c2b)"/><circle cy="35" r="15" fill="var(--acc2,#6b1c2b)" stroke="var(--halo,#fff)" stroke-width="2"/><g transform="translate(-9.6 25.4) scale(.8)"><path d="${ico || MM.CARRO}" fill="none" stroke="var(--panel,#fff)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`;
 function routeSvg(paths) {
   let h = "";
   paths.forEach((path, k) => {
@@ -717,6 +718,7 @@ MM.draw = function (g, o) {
   if (o.stops) for (const s of g.stores) { const n = o.stops[s.id]; if (n) h += `<g class="stp" transform="translate(${r1(s.door.x)} ${r1(s.door.y)})" pointer-events="none"><g class="pin"><path d="M0 0C-3-8-11-12-11-20a11 11 0 0122 0C11-12 3-8 0 0z" fill="var(--lst)" stroke="#fff" stroke-width="2.4"/><text y="-16.5" font-size="11" font-weight="900" fill="var(--lst-ink,#fff)" text-anchor="middle">${n}</text></g></g>`; }
   if (o.me) h += `<g transform="translate(${o.me.x} ${o.me.y})" pointer-events="none"><g class="pin"><circle class="pulse" r="8" fill="var(--me)"/><circle r="9" fill="var(--me)" stroke="#fff" stroke-width="3"/><circle r="3" fill="#fff"/></g></g>`;
   if (o.parei) h += pareiSvg(o.parei);
+  if (o.enc) h += pareiSvg(o.enc, MM.PESSOA);
   /* placa da entrada em tamanho fixo de tela, acima dos rótulos das lojas e da rota */
   if (!o.edit) { const EX = g.entry.x, EY = g.entry.y; h += `<g class="ent" data-x="${r1(EX)}" data-y="${r1(EY)}" pointer-events="none" transform="translate(${r1(EX)} ${r1(EY)})"><g class="lgs"><rect x="-56" y="-12" width="112" height="24" rx="6" fill="var(--ent-bg,#6b1c2b)" stroke="var(--halo)" stroke-width="1.5"/><text y="4.5" font-size="12" font-weight="800" fill="var(--ent-ink,#fff)" text-anchor="middle">Entrada/Escadas</text></g></g>`; }
   for (const m of (MM.MARCOS[g.key] || [])) { const t = MM.MT[m.t]; if (t) h += `<g ${o.edit ? `data-h="M:${m.id}|m" style="cursor:move"` : 'pointer-events="none"'}><circle cx="${r1(m.x)}" cy="${r1(m.y)}" r="${o.edit ? 13 : 9.5}" fill="var(--panel,#fff)" stroke="${o.selSeg === "M:" + m.id ? "#e65100" : "var(--acc2,#6b1c2b)"}" stroke-width="${o.selSeg === "M:" + m.id ? 3.2 : 1.8}"/>${MM.mtSvg(m.t, m.x, m.y, 12, "var(--acc2,#6b1c2b)")}</g>`; }
@@ -829,6 +831,7 @@ MM.draw3d = function (g, o) {
   lift.forEach(pa => { if (pa.length < 2) return; const pts = pa.map(pt).join(" "); h += `<polyline points="${pts}" fill="none" stroke="${D ? "#1f0f14" : "#fff"}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/><polyline class="route" points="${pts}" fill="none" stroke="var(--me)" stroke-width="4" stroke-dasharray="8 4" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`; });
   if (o.trecho) h += trechoSvg(o.trecho.map(p => P(p.x, p.y, 1.5)));
   if (o.parei) h += pareiSvg(P(o.parei.x, o.parei.y, 0));
+  if (o.enc) h += pareiSvg(P(o.enc.x, o.enc.y, 0), MM.PESSOA);
   const pin = (p, fill, label) => `<g pointer-events="none" style="--pin-ink:${fill === "var(--lst)" ? "var(--lst-ink,#fff)" : "#fff"}"><line x1="${r1(p.x)}" y1="${r1(p.y)}" x2="${r1(p.x)}" y2="${r1(p.y - 15)}" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="${r1(p.x)}" cy="${r1(p.y - 20)}" r="8.5" fill="${fill}" stroke="#fff" stroke-width="2.2"/>${label != null ? `<text x="${r1(p.x)}" y="${r1(p.y - 16.8)}" font-size="9.5" font-weight="800" fill="var(--pin-ink,#fff)" text-anchor="middle">${label}</text>` : ""}</g>`;
   { const seen = {}; (o.badges || []).forEach(bd => { const p = P(bd.x, bd.y, 0), kk = Math.round(bd.x / 20) + "," + Math.round(bd.y / 20), k = seen[kk] = (seen[kk] == null ? 0 : seen[kk] + 1); h += MM.badgeSvg(p.x, p.y, bd.text, D, Math.hypot(bd.x - g.entry.x, bd.y - g.entry.y) < 40, bd.dir, k); }); }
   if (o.feitos) for (const s of g.stores) if (o.feitos.includes(s.id)) h += pin(P(s.door.x, s.door.y, 0), "var(--mut)", null);
