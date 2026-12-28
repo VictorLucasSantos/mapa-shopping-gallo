@@ -415,11 +415,13 @@ MM.vizinha = function (g, s) {
     if (d < bd) { bd = d; b = o; } }
   return b;
 };
+/* loja sem corredor cadastrado cai em "Outros", nome que não existe nas placas: o passo a passo não o cita */
+const semNome = n => !n || n === "Outros";
 /* passo a passo dentro de um piso: de `from` até a porta da loja `s`. geo[i] = pontos do mapa percorridos no passo i */
 MM.walk = function (g, from, s, label) {
   const r = MM.route(g, from, s.door), steps = [], geo = [], viz = MM.vizinha(g, s);
   const arrive = side => `Chegou: <b>${esc(s.n)}</b>${s.num ? ` — box <b>${esc(s.num)}</b>` : ""}${side ? ", " + side : ""}${viz ? `, ao lado da loja <b>${esc(viz.n)}</b>` : ""}.`;
-  if (!r) { steps.push(`${label} vá até a <b>${esc(s.lane.name)}</b>.`); steps.push(arrive("")); return { pts: [from, s.door], steps, geo: [[from, s.door], [s.door]] }; }
+  if (!r) { steps.push(`${label} vá até ${semNome(s.lane.name) ? "a loja" : `a <b>${esc(s.lane.name)}</b>`}.`); steps.push(arrive("")); return { pts: [from, s.door], steps, geo: [[from, s.door], [s.door]] }; }
   /* trechos curtos (ziguezague da rede desenhada) entram no trecho anterior; a curva é medida pela direção geral de cada trecho */
   const legs = [];
   for (const l0 of r.legs) { const l = Object.assign({}, l0), p = legs[legs.length - 1];
@@ -428,7 +430,7 @@ MM.walk = function (g, from, s, label) {
     legs.push(l); }
   legs.forEach(l => { if (l.p0 && l.p1) { const dx = l.p1.x - l.p0.x, dy = l.p1.y - l.p0.y, n = Math.hypot(dx, dy) || 1; l.d0 = l.d1 = [dx / n, dy / n]; } });
   if (legs.length && legs[0].len * g.mpu < 1.5) legs.shift();
-  const via = l => l.seg.kind === "lane" ? `pela <b>${esc(l.seg.name)}</b>` : (/^corredor|^passarela|^escada|^hall/i.test(l.seg.name) ? "pelo" : "por") + ` <b>${esc(l.seg.name)}</b>`;
+  const via = l => semNome(l.seg.name) ? "em frente" : l.seg.kind === "lane" ? `pela <b>${esc(l.seg.name)}</b>` : (/^corredor|^passarela|^escada|^hall/i.test(l.seg.name) ? "pelo" : "por") + ` <b>${esc(l.seg.name)}</b>`;
   legs.forEach((l, i) => {
     const m = MM.meters(l.len, g), i0 = r.pts.indexOf(l.p0), i1 = r.pts.indexOf(l.p1);
     geo.push((i === 0 ? [from] : []).concat(i0 >= 0 && i1 > i0 ? r.pts.slice(i0, i1 + 1) : [l.p0, l.p1]));
@@ -438,10 +440,11 @@ MM.walk = function (g, from, s, label) {
       /* a curva é reconhecida pela vitrine que fica nela, não só pelos metros */
       const rf = turn || l.seg.kind === "lane" ? MM.refLoja(g, l.p0, s.id) : null, perto = rf ? `Perto da loja <b>${esc(rf.n)}</b>, ` : "";
       if (rf) turn = turn.replace("Vire", "vire");
-      if (l.seg.kind === "lane") steps.push(`${perto}${turn ? turn + ", entre" : rf ? "entre" : "Entre"} na <b>${esc(l.seg.name)}</b> e ande ~${m} m.`);
+      if (l.seg.kind === "lane" && semNome(l.seg.name)) steps.push(`${perto}${turn ? turn + " e siga" : rf ? "siga" : "Siga"} em frente por ~${m} m.`);
+      else if (l.seg.kind === "lane") steps.push(`${perto}${turn ? turn + ", entre" : rf ? "entre" : "Entre"} na <b>${esc(l.seg.name)}</b> e ande ~${m} m.`);
       else steps.push(turn ? `${perto}${turn} e siga ${via(l)} por ~${m} m.` : `Continue ${via(l)} por ~${m} m.`); }
   });
-  if (!legs.length) steps.push(`${label} ${s.lane ? `a loja está a poucos passos, na <b>${esc(s.lane.name)}</b>` : "é a poucos passos"}.`), geo.push([from].concat(r.pts));
+  if (!legs.length) steps.push(`${label} ${s.lane ? `a loja está a poucos passos${semNome(s.lane.name) ? "" : `, na <b>${esc(s.lane.name)}</b>`}` : "é a poucos passos"}.`), geo.push([from].concat(r.pts));
   let side = "";
   const n = r.pts.length;
   if (n >= 2 && s.cx != null) { /* banheiro, escada e "onde parei" são pontos, sem lado */
