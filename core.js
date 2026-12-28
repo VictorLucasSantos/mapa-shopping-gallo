@@ -672,10 +672,10 @@ MM.draw = function (g, o) {
   /* rótulos numa camada própria, acima de todas as lojas: a caixa da loja vizinha nunca corta a pílula */
   let mks = "";
   for (const s of g.stores) {
-    const on = !o.filter || o.filter(s), sel = o.sel === s.id, col = MM.SEGCOLOR[s.prim] || "#999";
+    const on = !o.filter || o.filter(s), fora = o.foco && !o.foco.has(s.id) ? " fora" : "", sel = o.sel === s.id, col = MM.SEGCOLOR[s.prim] || "#999";
     if (s.poly && o.edit) continue;
     const k = s.poly ? Math.max(0.7, Math.min(1.9, Math.min(s.bw / 46, s.bh / 34))) : Math.min(1, s.bw / 40, s.bh / 30), ls = lines(s.n);
-    h += `<g data-id="${s.id}" class="${s.dest || s.prim === "Alimentação" || s.big > 90 ? "anc" : ""}" opacity="${on ? 1 : 0.2}" style="cursor:pointer" transform="translate(${r1(s.cx)} ${r1(s.cy)}) rotate(${r1(s.ang)})">` +
+    h += `<g data-id="${s.id}" class="${s.dest || s.prim === "Alimentação" || s.big > 90 ? "anc" : ""}${fora}" opacity="${on ? 1 : 0.2}" style="cursor:pointer" transform="translate(${r1(s.cx)} ${r1(s.cy)}) rotate(${r1(s.ang)})">` +
       (s.poly ? `<polygon points="${ptsS(s.poly)}" fill="${sel ? "var(--sel,#fff4d6)" : s.vaga ? "var(--vaga,#fff1c2)" : s.dest ? "var(--dest,#fffaf0)" : "var(--store)"}" stroke="${sel ? "var(--acc)" : s.vaga ? "#c98a00" : s.dest ? "#e2a400" : "var(--line,#d8cfc2)"}" stroke-width="${sel ? 2.6 : s.dest || s.vaga ? 1.8 : 1.2}" stroke-linejoin="round"${s.vaga ? ' stroke-dasharray="4 2"' : ""}${img ? ` fill-opacity="${sel ? 0.35 : 0.01}" stroke-opacity="${sel ? 1 : 0}"` : ""}/>` +
         `<polygon class="tint" points="${ptsS(s.poly)}" fill="${col}" pointer-events="none"${img ? ' fill-opacity=".12"' : ""}/>`
       : `<rect x="${-s.bw / 2}" y="${-s.bh / 2}" width="${s.bw}" height="${s.bh}" rx="6" fill="${sel ? "var(--sel,#fff4d6)" : s.vaga ? "var(--vaga,#fff1c2)" : s.dest ? "var(--dest,#fffaf0)" : "var(--store)"}" stroke="${sel ? "var(--acc)" : s.vaga ? "#c98a00" : s.dest ? "#e2a400" : col}" stroke-width="${sel ? 2.4 : s.dest || s.vaga ? 1.8 : 1}"${s.vaga ? ' stroke-dasharray="4 2"' : ""}/>` +
@@ -692,7 +692,7 @@ MM.draw = function (g, o) {
       /* selo desenhado: destaque (estrela), vago (chave), promoção (etiqueta) */
       const BDG = { "★": "M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z", "🔑": "M15 13a4 4 0 100-8 4 4 0 000 8zM12.2 11.8L4 20M7 17l2.5 2.5", "%": "M3 12V4h8l10 10-8 8zM7.5 8.5h.01" };
       const bd = (x, y) => badge ? `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="${col2}" stroke-width="1.3"/><g transform="translate(${r1(x - 4)} ${r1(y - 4)}) scale(.333)"><path d="${BDG[badge]}" fill="${badge === "★" ? col2 : "none"}" stroke="${col2}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>` : "";
-      mks += `<g data-id="${s.id}" opacity="${on ? 1 : 0.2}" style="cursor:pointer" transform="translate(${r1(s.cx)} ${r1(s.cy)}) rotate(${r1(s.ang)})"><g class="mk${sel ? " sel" : ""}" data-s="${s.id}" transform="rotate(${r1(-s.ang)})">${sel ? `<circle class="pulse" r="10" fill="${col2}" pointer-events="none"/>` : ""}<g class="pin">` +
+      mks += `<g data-id="${s.id}" opacity="${on ? 1 : 0.2}" style="cursor:pointer" transform="translate(${r1(s.cx)} ${r1(s.cy)}) rotate(${r1(s.ang)})"><g class="mk${sel ? " sel" : ""}${fora}" data-s="${s.id}" transform="rotate(${r1(-s.ang)})">${sel ? `<circle class="pulse" r="10" fill="${col2}" pointer-events="none"/>` : ""}<g class="pin">` +
         `<g class="cm"><circle r="11" fill="${col2}" stroke="#fff" stroke-width="2" style="${fl}"/>${MM.icoSvg(s.ik, 0, 0, 12.5, "#fff")}${bd(8.5, -8.5)}</g>` +
         `<g class="pl"><rect x="${hx}" y="-12.5" width="${w}" height="25" rx="12.5" fill="var(--glass)" stroke="${col2}" stroke-width="1.6" style="${fl}"/><circle cx="${hx + 12.5}" r="10" fill="${col2}" stroke="#fff" stroke-width="1.8"/>${MM.icoSvg(s.ik, hx + 12.5, 0, 11.5, "#fff")}<text x="${hx + 27}" y="3.7" font-size="10.5" font-weight="800" fill="var(--ink)">${esc(txt)}</text>${bd(hx + w - 4, -10)}</g>` +
         (sel ? `<g class="stip"><rect x="${r1(-(s.n.length * 3.1 + 9))}" y="-44" width="${r1(s.n.length * 6.2 + 18)}" height="17" rx="8.5" fill="var(--acc2,#6b1c2b)" stroke="#fff" stroke-width="1.5"/><text y="-32.2" font-size="9.5" font-weight="800" text-anchor="middle" fill="#fff">${esc(s.n)}</text></g>` : "") +
@@ -818,7 +818,7 @@ MM.draw3d = function (g, o) {
     const H = !on ? 3 : sel ? 18 : s.dest ? 12 : 9, /* baixo o bastante para a rua de trás continuar à vista */ k = Math.min(1, s.bw / 40), wall = D ? "#6d414d" : "#d8d0c2";
     const bx = box(s.cx, s.cy, s.ang, s.bw, s.bh, s.poly ? Math.min(H, 8 + (sel ? 10 : 0)) : H, sel ? (D ? "#7a3348" : "#ffe3e3") : s.vaga ? (D ? "#5a4a12" : "#ffe69a") : s.dest ? (D ? "#4a2f38" : "#fffaf0") : (D ? hexMix(col, 22, 0.7) : hexMix(col, 255, 0.78)), sel ? col : wall, sel ? "var(--acc)" : s.vaga ? "#c98a00" : s.dest ? "#e2a400" : "rgba(0,0,0,.25)", sel ? 2 : s.dest ? 1.6 : 0.6, s.poly);
     tops[s.id] = bx.top;
-    h += `<g data-id="${s.id}" opacity="${on ? 1 : 0.35}" style="cursor:pointer">${bx.h}`;
+    h += `<g data-id="${s.id}"${o.foco && !o.foco.has(s.id) ? ` class="fora"` : ""} opacity="${on ? 1 : 0.35}" style="cursor:pointer"><g class="bx">${bx.h}</g>`;
     if (on) {
       { const col2 = s.vaga ? "#c98a00" : col, rr = Math.max(8, 10.5 * k);
         h += `<g class="m3"><circle cx="${r1(bx.top.x)}" cy="${r1(bx.top.y - 2)}" r="${r1(rr)}" fill="${col2}" stroke="#fff" stroke-width="2" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))"/>${MM.icoSvg(s.ik, bx.top.x, bx.top.y - 2, rr * 1.15, "#fff")}</g>`; }

@@ -77,6 +77,8 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 - Lojas favoritas: coração na ficha, com atalho na tela inicial. Separadas da Minha lista e só no aparelho (`gallo_fav`).
 - Instruções faladas: botão de som no passo a passo, desligado por padrão (`gallo_voz`). Usa a voz em português do aparelho; sem ela, o botão não aparece.
 - Ofertas no caminho: cada passo avisa das lojas com promoção cadastrada que ficam naquele trecho. Sem promoção, nada aparece.
+- Foco na rota: as outras lojas recuam no mapa; ficam acesas a de destino e as citadas no passo. O primeiro passo enquadra a rota inteira, e a chegada aproxima da loja.
+- Busca: as palavras procuradas aparecem marcadas no nome e no tipo da loja.
 - `.github/workflows/manter-supabase.yml` consulta o banco a cada 3 dias para o plano gratuito não pausar o projeto. Se ele já estiver pausado, a tarefa falha até alguém reativar.
 
 ## Apresentar e usar em totem

@@ -303,6 +303,21 @@ footer#bar{display:flex;background:var(--panel);border-top:1px solid var(--line)
 #map.zf .legenda{display:none}
 /* corredor longo visto de longe: a linha do passo mantém a espessura, a loja de destino continua nomeada e as bolhas de contagem saem da frente */
 #map.zf .trecho polyline{vector-effect:non-scaling-stroke}#map.zf:has(.trecho) .clu{display:none}#map.zf:has(.trecho) .legenda{display:block}
+/* foco na rota: as outras lojas recuam (só a cor; os nomes seguem legíveis) e ficam acesas a loja de destino e as citadas no passo */
+#map .fora>rect,#map .fora>polygon,#map .fora .bx{opacity:.4}#map .fora>.tint{opacity:.05}#map .fora .zi,#map .fora .m3{opacity:.4}
+#map .mk.fora .cm{opacity:0}#map.zm .mk.fora .cm,#map.zn2 .mk.fora.co .cm{opacity:.45}
+[data-hc] #map .fora>rect,[data-hc] #map .fora>polygon,[data-hc] #map .fora .bx,[data-hc] #map .fora .m3{opacity:.6}[data-hc] #map.zm .mk.fora .cm,[data-hc] #map.zn2 .mk.fora.co .cm{opacity:.65}
+#map.zf[data-foco] .clu{display:none}#map.zf[data-foco] .legenda{display:block}#map.zf[data-foco] :is(.route,.trecho polyline){vector-effect:non-scaling-stroke}
+/* no passo, o painel já tem "Navegar": o botão repetido sai do mapa */
+body:has(#sheet:not(.peek) .passo) #navb{display:none}
+/* celular baixo: no passo, o mapa ganha a altura do aviso e dos botões que a pinça substitui */
+@media(max-height:700px) and (max-width:639px){body:has(#sheet:not(.peek) .passo) :is(#zin,#zout){display:none}body:has(#sheet:not(.peek) .passo) #mark{width:44px;padding:0;justify-content:center;gap:0;font-size:0}.passo .note{display:none}}
+/* trecho do nome ou do tipo que bateu com a busca */
+.item mark{background:var(--warn-bg);color:inherit;border-radius:3px;box-shadow:0 1.5px 0 var(--gold-ink)}
+/* retorno ao toque */
+.item:active,.atalho:active,.cart button:active,.chip:active,.fab button:active,.pvx:active{background:var(--chip)}
+.pv3 .ico{flex:none;width:50px;height:50px;align-self:auto;border-radius:12px}.pv3 .ico .i{width:21px;height:21px}
+@media(max-width:430px){.card.pv .pv3 .btn{padding-left:10px;padding-right:12px}}
 /* alto contraste (sol forte) */
 [data-hc]{--lst:#9a3412;--lst-ink:#fff;--ent-bg:#4a0010;--ent-ink:#fff;--bdg-bg:#4a0010;--bdg-ink:#fff;--ink:#000;--mut:#33252a;--line:#7d6a6f;--bg:#fff;--panel:#fff;--panel2:#fff;--corr:#cdbab5;--store:#fff;--acc:#a30021;--acc2:#4a0010;--chip:#ece0dc;--halo:#fff;--glass:#fff;--gold-ink:#5c3d00}
 [data-hc][data-theme=dark]{--lst:#ffb15c;--lst-ink:#000;--ent-bg:#fff;--ent-ink:#000;--bdg-bg:#ffd25e;--bdg-ink:#000;--chip:#2a1a20;--acc:#ff8fa0;--acc-ink:#1a0d11;--acc2:#f3c9d0;--ink:#fff;--mut:#e8d8dc;--line:#b49aa1;--bg:#000;--panel:#120a0d;--panel2:#120a0d;--corr:#4d3a40;--store:#1d1216;--halo:#000;--glass:#120a0d;--gold-ink:#ffd25e}
@@ -497,7 +512,7 @@ function clampPlaca(m){
   if(r.top<w.top+M) dy=w.top+M-r.top; else if(r.bottom>w.bottom-M) dy=w.bottom-M-r.bottom;
   if(dx||dy) g.setAttribute("transform",`translate(${ex+dx*u} ${ey+dy*u})`);
   /* passo atual: a placa desvia do começo do trecho e da seta (ou anel) do fim, de preferência para cima */
-  const livres=pontasTrecho(m); if(!livres.length) return;
+  const livres=pontasTrecho(m).concat([...m.querySelectorAll(".legenda text")].map(e=>e.getBoundingClientRect()).filter(b=>b.width)); if(!livres.length) return; /* nem o nome da loja */
   const a=g.querySelector(".lgs").getBoundingClientRect(), bate=(x,y)=>livres.some(b=>a.right+x>b.left&&a.left+x<b.right&&a.bottom+y>b.top&&a.top+y<b.bottom);
   if(!bate(0,0)) return;
   const op=livres.flatMap(b=>[[0,b.top-a.bottom-4],[0,b.bottom-a.top+4],[b.left-a.right-4,0],[b.right-a.left+4,0]]).filter(([x,y])=>!bate(x,y)&&a.left+x>=w.left+2&&a.right+x<=w.right-2&&a.top+y>=w.top+2&&a.bottom+y<=w.bottom-2).sort((p,q)=>(q[1]<0)-(p[1]<0)||Math.hypot(...p)-Math.hypot(...q))[0]; /* de preferência para cima, fora da linha */
@@ -512,6 +527,7 @@ function declutter3d(m){
   m.querySelectorAll("text.cor3").forEach(t=>{ t.style.visibility=""; if(!t.getBoundingClientRect().width) return; /* o texto é inclinado: testa pontos ao longo dele, não a caixa inteira */
     const b=t.getBBox(), M=t.getScreenCTM(); if(b.height*Math.hypot(M.a,M.b)<9){ t.style.visibility="hidden"; return; } for(let i=0;i<=8;i++){ const q=new DOMPoint(b.x+b.width*i/8,b.y+b.height/2).matrixTransform(M); if(hit({left:q.x-3,right:q.x+3,top:q.y-3,bottom:q.y+3})){ t.style.visibility="hidden"; return; } } });
   const gs=[...m.querySelectorAll("g[data-id]")].reverse(), sel=st.sel!=null?gs.find(g=>+g.dataset.id===st.sel):null; if(sel){ gs.splice(gs.indexOf(sel),1); gs.unshift(sel); }
+  if(emFoco) gs.sort((a,b)=>emFoco.has(+b.dataset.id)-emFoco.has(+a.dataset.id)||(b===sel)-(a===sel)); if(sel){ gs.splice(gs.indexOf(sel),1); gs.unshift(sel); }
   gs.forEach(g=>g.querySelectorAll(".m3, text.zl").forEach(e=>{ e.style.visibility=""; const r=e.getBoundingClientRect(); if(!r.width) return; if(hit(r)) e.style.visibility="hidden"; else P.push(r); }));
 }
 function declutter(){
@@ -520,7 +536,7 @@ function declutter(){
   m.querySelectorAll(".mk").forEach(mk=>{ mk.classList.remove("co","hid"); const cm=mk.querySelector(".cm circle"); if(!cm) return;
     const c=cm.getBoundingClientRect(), pl=mk.querySelector(".pl rect"), p=pl?pl.getBoundingClientRect():c, s=STORES[+mk.dataset.s];
     const out=r=>r.right<box.left||r.left>box.right||r.bottom<box.top||r.top>box.bottom; if(out(c)&&out(p)) return;
-    items.push({mk,c,p,pr:!s?9:(st.sel===s.id?0:st.list.includes(s.s)?1:s.dest?2:s.vaga?3:4)}); });
+    items.push({mk,c,p,pr:!s?9:(st.sel===s.id?0:emFoco&&emFoco.has(s.id)?.5:st.list.includes(s.s)?1:s.dest?2:s.vaga?3:4)}); });
   items.sort((a,b)=>a.pr-b.pr||a.c.top-b.c.top||a.c.left-b.c.left);
   /* a legenda de catálogo vem primeiro: nenhum rótulo cobre a loja escolhida */
   const placed=[], lgd=m.querySelector(".legenda .lgs"); if(lgd) placed.push(lgd.getBoundingClientRect());
@@ -564,6 +580,13 @@ function fit(full){ const g=G[st.g]; if(!g) return; const b=st.v3 ? V().bounds :
   if(full||g.plan||st.v3||b.w<=900) return fitPts([{x:b.x,y:b.y},{x:b.x+b.w,y:b.y+b.h}],{pad:12,livre:true});
   const W=$("mapwrap").clientWidth||360, H=$("mapwrap").clientHeight||400, w=900, h=w*(H-94)/Math.max(120,W-116);
   fitPts([{x:b.x,y:b.y},{x:b.x+w,y:b.y+Math.min(b.h,h)}],{pad:12,livre:true}); }
+/* lojas citadas nos passos ("Perto da loja X", "ao lado da loja Y"): seguem acesas e com o nome no mapa */
+function citadas(lg,i){
+  const l=[]; lg.steps.forEach((t,k)=>{ if(i!=null&&k!==i) return; const q=lg.geo[k], g=q&&G[q.g], p=q&&(/^Chegou/.test(t)?q.pts[q.pts.length-1]:q.pts[0]); if(!g||!p) return;
+    for(const m of String(t).matchAll(/loja <b>([^<]+)<\/b>/g)){ let b=null, d=1e9; for(const s of g.stores) if(s.door&&esc(s.n)===m[1]){ const e=Math.hypot(s.door.x-p.x,s.door.y-p.y); if(e<d){ d=e; b=s.id; } } if(b!=null) l.push(b); } });
+  return l;
+}
+let emFoco=null;
 function draw(){
   const g=G[st.g]; if(!g) return;
   let paths=null, badges=[], trecho=null; const s = st.sel!=null ? STORES[st.sel] : null;
@@ -572,8 +595,10 @@ function draw(){
     if(st.step!=null){ const t=lg.geo[Math.min(st.step,lg.geo.length-1)]; if(t&&t.g===st.g) trecho=t.pts; } }
   else if (fac){ paths = fac.lg.parts.filter(p=>p.g===st.g).map(p=>p.pts); badges=fac.lg.vert.filter(v=>v.g===st.g); }
   else if (st.view==="list" && st.list.length){ paths=[]; planList().forEach(l=>{ l.parts.forEach(p=>{ if(p.g===st.g) paths.push(p.pts); }); (l.vert||[]).forEach(v=>{ if(v.g===st.g) badges.push(v); }); }); }
+  emFoco=null; if(st.view==="store"&&s&&!st.card) emFoco=new Set([s.id,...citadas(rotaLoja(),st.step)]); else if(fac) emFoco=new Set(citadas(fac.lg)); else if(st.view==="list"&&st.list.length) emFoco=new Set(listStores().map(x=>x.id));
+  $("map").toggleAttribute("data-foco",!!emFoco);
   const stops={}, feitos=[]; todoList().forEach((x,i)=>stops[x.id]=i+1); if(st.view==="list") ensureOrder().forEach(x=>{ if(st.visited.has(x.s)) feitos.push(x.id); });
-  const o={feitos:feitos.length?feitos:null, legLeft:st.legForce!=null?st.legForce:($("mapwrap").clientWidth||999)<600, fac:!!fac, filter:filtering()?match:null, sel:st.sel, paths, badges, trecho, parei:st.parei&&st.parei.g===st.g?st.parei:null, enc:st.enc&&st.enc.g===st.g?st.enc:null, me:st.me&&st.me.g===st.g?st.me:null, stops:Object.keys(stops).length?stops:null};
+  const o={feitos:feitos.length?feitos:null, legLeft:st.legForce!=null?st.legForce:($("mapwrap").clientWidth||999)<600, fac:!!fac, filter:filtering()&&!emFoco?match:null, foco:emFoco, sel:st.sel, paths, badges, trecho, parei:st.parei&&st.parei.g===st.g?st.parei:null, enc:st.enc&&st.enc.g===st.g?st.enc:null, me:st.me&&st.me.g===st.g?st.me:null, stops:Object.keys(stops).length?stops:null};
   $("map").innerHTML = st.v3 ? MM.draw3d(g,Object.assign(o,{V:V()})) : MM.draw(g,o);
   $("map").setAttribute("aria-label",`Mapa: ${BUILD[g.b].name}, ${FLOORS[g.f]}${s&&s.g===g.key?`, loja ${s.n} destacada`:""}`);
   try{ lod(pz.vb()); }catch(e){}
@@ -598,11 +623,15 @@ function fitRoute(){
   const last=paths.length?paths[paths.length-1]:null, first=paths.length?paths[0]:null;
   let foco=st.view==="list" ? (first&&first.length?first[0]:null) : (last&&last.length?last[last.length-1]:null);
   if(st.view==="list"&&foco){ const nx=todoList().find(s=>s.g===st.g); if(nx) foco={x:(foco.x+nx.door.x)/2,y:(foco.y+nx.door.y)/2}; }
+  /* rota até uma loja: começo e fim sempre à vista; a lista, que pode ser longa, segue centrada na próxima parada */
+  if(st.view!=="list") return fitPts(pts,{inteiro:true});
   fitPts(pts,{foco:foco?(st.v3?V().P(foco.x,foco.y,0):foco):null});
 }
 /* enquadra só o trecho do passo atual */
 function fitTrecho(t){
-  if(!t||t.g!==st.g) return fitRoute(); const f=p=>st.v3?V().P(p.x,p.y,0):p, pts=t.pts.map(f);
+  if(!t||t.g!==st.g) return fitRoute();
+  if(t.pts.length<2&&st.step){ const p=t.pts[0]; return centerOn(p.x,p.y,lado()?520:360); } /* chegada, escada: de perto */
+  const f=p=>st.v3?V().P(p.x,p.y,0):p, pts=t.pts.map(f);
   fitPts(pts,{inteiro:true});
 }
 /* enquadra pontos do mapa fora da área dos controles: botões à direita, "Marcar onde estou" embaixo e o aviso de posição em cima (15) */
@@ -610,9 +639,9 @@ function fitPts(pts,op){
   op=op||{}; let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity; pts.forEach(p=>{ x0=Math.min(x0,p.x); y0=Math.min(y0,p.y); x1=Math.max(x1,p.x); y1=Math.max(y1,p.y); });
   const some=q=>{ const e=document.querySelector(q); return !e||!e.offsetWidth; }; /* controles escondidos (totem, apresentação) não tomam lugar */
   /* L e T: margem para as placas de tamanho fixo (entrada, selo de andar) e para o aviso de posição */
-  const nb=$("map").querySelectorAll(".bdg").length, bdg=nb>0, W=$("mapwrap").clientWidth||360, H=$("mapwrap").clientHeight||400, R=some("#mapwrap .fab")?28:72, B=some("#mark")?24:64, L=44, T=($("locb").style.display==="flex"?50:0)+(bdg?58+26*Math.max(0,nb-1):op.inteiro?46:30);
+  const nb=$("map").querySelectorAll(".bdg").length, bdg=nb>0, W=$("mapwrap").clientWidth||360, H=$("mapwrap").clientHeight||400, R=some("#mapwrap .fab")?28:72, B=some("#mark")||$("mark").offsetWidth<60?24:64, L=44, T=($("locb").style.display==="flex"?50:0)+(bdg?58+26*Math.max(0,nb-1):op.inteiro?46:30);
   const pad=op.pad!=null?op.pad:50, minW=op.livre?40:400, minH=op.livre?40:300;
-  const uw=Math.max(120,W-R-L), uh=Math.max(120,H-B-T), sw=Math.max(minW,x1-x0+pad*2), sh=Math.max(minH,y1-y0+pad*2);
+  const uw=Math.max(120,W-R-L), uh=Math.max(H<240?56:120,H-B-T), sw=Math.max(minW,x1-x0+pad*2), sh=Math.max(minH,y1-y0+pad*2);
   let u=Math.max(sw/uw, sh/uh), cx=(x0+x1)/2, cy=(y0+y1)/2;
   /* rota longa: não afasta além do nível em que a legenda e os rótulos ainda aparecem; centra no destino */
   /* passo da rota: o trecho inteiro, do começo ao fim, com folga em pixels; afasta o quanto for preciso */
@@ -817,10 +846,18 @@ const rotaLoja = () => MM.leg(G,fromPos(),STORES[st.sel],"De onde você está,")
 const semTag = t => { const d=document.createElement("div"); d.innerHTML=t; return d.textContent; };
 function iniciaGuia(){ st.card=false; st.step=0; st.guia=true; const t=rotaLoja().geo[0]; if(t&&t.g!==st.g) showGroup(t.g,false); setSheet("mid"); renderSheet(); draw(); fitRoute();
   dizPasso(0); foco($("pnext")); }
+/* a linha do passo se desenha do começo para o fim: mostra o sentido sem precisar ler */
+function desenhaTrecho(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const m=$("map"), l=[...m.querySelectorAll(".trecho polyline")], seta=m.querySelector(".trecho g"); if(!l.length||!l[0].animate) return;
+  const k=getComputedStyle(l[0]).vectorEffect==="non-scaling-stroke"?l[0].getScreenCTM().a:1, L=l[0].getTotalLength()*Math.abs(k||1)*1.02;
+  l.forEach(e=>e.animate([{strokeDasharray:`${L} ${L}`,strokeDashoffset:L},{strokeDasharray:`${L} ${L}`,strokeDashoffset:0}],{duration:420,easing:"cubic-bezier(.3,.7,.3,1)"}));
+  if(seta) seta.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],{duration:460});
+}
 function vaiPasso(i,foco){
   const lg=rotaLoja(), n=lg.steps.length; if(i>=n) return cheguei(); st.step=Math.max(0,i);
   const t=lg.geo[st.step]; if(t&&t.g!==st.g) showGroup(t.g,false);
-  const sc=$("sb").scrollTop; renderSheet(); $("sb").scrollTop=sc; draw(); fitTrecho(t);
+  const sc=$("sb").scrollTop; renderSheet(); $("sb").scrollTop=sc; draw(); fitTrecho(t); desenhaTrecho();
   dizPasso(st.step);
   const b=st.guia?$(foco):$("sb").querySelector(`[data-step="${st.step}"]`); if(b) (b.disabled?$("pnext"):b).focus({preventScroll:true});
 }
@@ -830,7 +867,7 @@ function cheguei(){ const s=STORES[st.sel]; if(st.list.includes(s.s)){ st.visite
 function viewPasso(){
   const lg=rotaLoja(), n=lg.steps.length, i=st.step=Math.min(st.step||0,n-1), fim=i===n-1, falta=stepsM(lg.steps.slice(i),0);
   $("st").textContent=""; $("sm").innerHTML="";
-  $("sb").innerHTML=`<div class="passo"><div class="pstop"><span class="pk">Passo ${i+1} de ${n}</span><span class="pvd">${falta?`${ic("walk")}faltam ${mTxt(falta)}`:""}</span>${vozBtn()}<button class="pvx" id="gx" aria-label="Fechar a rota e voltar para a loja">${ic("x")}</button></div>
+  $("sb").innerHTML=`<div class="passo"><div class="pstop"><span class="pk">Passo ${i+1} de ${n}</span><span class="pvd">${falta?`${ic("walk")}<span class="sr">Faltam</span>${mTxt(falta)} · ${minTxt(falta).replace(" a pé","")}`:""}</span>${vozBtn()}<button class="pvx" id="gx" aria-label="Fechar a rota e voltar para a loja">${ic("x")}</button></div>
     <div class="pbar" aria-hidden="true">${lg.steps.map((_,k)=>`<i${k<=i?' class="f"':""}></i>`).join("")}</div>
     <p class="pt">${lg.steps[i]}</p>${ofHTML(ofertas(lg,st.sel)[i])}${i===0&&lg.warn?`<div class="note" style="margin-top:4px">A rota sai da entrada. Para sair de onde você está, toque em “Marcar onde estou”.</div>`:""}
     <div class="pv3"><button class="btn sec" id="pprev" ${i?"":"disabled"}>${ic("back")}Voltar</button><button class="btn pri" id="pnext">${fim?ic("check")+"Cheguei":"Próximo passo"}</button></div>
@@ -954,10 +991,18 @@ function buscar(v){ st.q=v; st.sel=null; st.rec=false; st.view=filtering()?"resu
 const gmaps = a => "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(a);
 const wa = n => { let d=String(n).replace(/\D/g,""); if(d.length<=11) d="55"+d; return "https://wa.me/"+d; };
 const ig = v => /^https?:/.test(v) ? v : "https://www.instagram.com/"+String(v).replace(/^@/,"")+"/";
+/* destaca no texto as palavras da busca (sem acento e sem diferenciar maiúsculas) */
+function marca(t){
+  const w=MM.norm(st.q).trim().split(/\s+/).filter(x=>x.length>1), n=MM.norm(t); if(!w.length||st.view!=="results"||n.length!==t.length) return esc(t);
+  const on=new Array(t.length).fill(false); w.forEach(x=>{ for(let i=n.indexOf(x);i>=0;i=n.indexOf(x,i+1)) on.fill(true,i,i+x.length); });
+  return t.split("").reduce((a,c,i)=>{ if(on[i]!==!!on[i-1]) a+=on[i]?"<mark>":"</mark>"; return a+esc(c); },"")+(on[t.length-1]?"</mark>":"");
+}
+/* o tipo que bateu com a busca aparece no lugar do principal: explica por que a loja está na lista */
+const tipoLinha = s => { const w=st.view==="results"?MM.norm(st.q).trim():"", c=w.length>1&&s.cats.find(x=>MM.norm(x).includes(w))||s.prim; return `<span style="display:inline-flex;gap:5px;align-items:center"><i class="sw" style="--c:${SEGCOLOR[c]||"#999"}"></i><span>${marca(c)}</span></span>`; };
 function itemHTML(s,d){
   const inl=st.list.includes(s.s);
   return `<div class="item" data-id="${s.id}">${refHTML(s)}
-    <div class="mid"><div class="n">${s.dest?'<span class="star" role="img" aria-label="destaque">'+ic("star")+'</span> ':""}<a class="nl" href="?loja=${encodeURIComponent(s.s)}">${esc(s.n)}</a></div><div class="l">${segLine(s)}<span>${esc(FLOORS[s.f].split(" ·")[0])} · ${esc(s.cor)}</span>${s.vaga?'<span class="flag">para alugar</span>':""}${s.promo?'<span class="flag">promoção</span>':""}${s.dest?'<span class="selo">Destaque</span>':""}</div></div>
+    <div class="mid"><div class="n">${s.dest?'<span class="star" role="img" aria-label="destaque">'+ic("star")+'</span> ':""}<a class="nl" href="?loja=${encodeURIComponent(s.s)}">${marca(s.n)}</a></div><div class="l">${tipoLinha(s)}<span>${esc(FLOORS[s.f].split(" ·")[0])} · ${esc(s.cor)}</span>${s.vaga?'<span class="flag">para alugar</span>':""}${s.promo?'<span class="flag">promoção</span>':""}${s.dest?'<span class="selo">Destaque</span>':""}</div></div>
     <div class="rt"><span class="dist">${mTxt(d)}</span><button class="add ${inl?"in":""}" data-add="${s.id}" aria-label="${inl?"Remover "+esc(s.n)+" da lista":"Adicionar "+esc(s.n)+" à lista"}">${ic(inl?"check":"plus")}</button></div></div>`;
 }
 function foot(){
@@ -1000,11 +1045,11 @@ function viewCard(){
   const s=STORES[st.sel], lg=MM.leg(G,fromPos(),s,""), inl=st.list.includes(s.s);
   $("st").textContent=""; $("sm").innerHTML="";
   $("sb").innerHTML=`<div class="card pv"><div class="pv1">${refHTML(s,true)}
-    <div class="pvm"><h2>${s.dest?'<span class="star" role="img" aria-label="destaque">'+ic("star")+'</span> ':""}${esc(s.n)}</h2><div class="pvbox">${esc(BUILD[s.b].short)} · ${esc(FLOORS[s.f].split(" ·")[0])} · ${esc(s.cor)}</div></div>${favBtn(s)}<button class="pvx" id="pvx" aria-label="Fechar">${ic("x")}</button></div>
-    <div class="pv2">${badgeHTML()}<span class="segs">${s.cats.map(c=>`<span><i class="sw" style="--c:${SEGCOLOR[c]||"#999"}"></i>${esc(c)}</span>`).join("")}</span><span class="pvd">${ic("walk")}${mTxt(stepsM(MM.leg(G,fromPos(),s,"De onde você está,").steps,lg.m))}</span></div>
+    <div class="pvm"><h2>${s.dest?'<span class="star" role="img" aria-label="destaque">'+ic("star")+'</span> ':""}${esc(s.n)}</h2><div class="pvbox">${esc(BUILD[s.b].short)} · ${esc(FLOORS[s.f].split(" ·")[0])} · ${esc(s.cor)}</div></div><button class="pvx" id="pvx" aria-label="Fechar">${ic("x")}</button></div>
+    <div class="pv2"><span class="pvd">${ic("walk")}${mTxt(stepsM(MM.leg(G,fromPos(),s,"De onde você está,").steps,lg.m))} · ${minTxt(stepsM(MM.leg(G,fromPos(),s,"De onde você está,").steps,lg.m)).replace(" a pé","")}</span>${badgeHTML()}<span class="segs">${s.cats.map(c=>`<span><i class="sw" style="--c:${SEGCOLOR[c]||"#999"}"></i>${esc(c)}</span>`).join("")}</span></div>
     ${s.promo?`<div class="promo">${ic("tag")}<span>${esc(s.promo)}</span></div>`:""}
-    <div class="pv3"><button class="btn pri" id="pvgo">${ic("route")}Traçar rota</button><button class="btn sec ${inl?"in":""}" id="pvsave">${ic(inl?"check":"plus")}${inl?"Na lista":"Adicionar à lista"}</button></div>
-    <div class="pmais"><button class="btn sm" id="pvsh">${ic("share")}Compartilhar</button>${s.whats?`<a class="btn sm w" id="pvwa" href="${wa(s.whats)}" target="_blank" rel="noopener">WhatsApp ${ic("ext")}</a>`:""}${s.vaga&&leaseLink(s)?`<a class="btn sm w" id="pvle" href="${leaseLink(s)}" target="_blank" rel="noopener">Tenho interesse ${ic("ext")}</a>`:""}</div></div>`;
+    <div class="pv3"><button class="btn pri" id="pvgo">${ic("route")}Traçar rota</button><button class="btn sec ${inl?"in":""}" id="pvsave" aria-label="${inl?"Na lista: remover":"Adicionar à lista"}">${ic(inl?"check":"plus")}${inl?"Na lista":"Lista"}</button>${favBtn(s).replace("pvx fav","pvx fav ico")}<button class="pvx ico" id="pvsh" aria-label="Compartilhar" title="Compartilhar">${ic("share")}</button></div>
+    <div class="pmais">${s.whats?`<a class="btn sm w" id="pvwa" href="${wa(s.whats)}" target="_blank" rel="noopener">WhatsApp ${ic("ext")}</a>`:""}${s.vaga&&leaseLink(s)?`<a class="btn sm w" id="pvle" href="${leaseLink(s)}" target="_blank" rel="noopener">Tenho interesse ${ic("ext")}</a>`:""}</div></div>`;
   $("pvx").onclick=backFromStore; if($("pvfav")) $("pvfav").onclick=()=>toggleFav(s.id);
   $("pvgo").onclick=iniciaGuia;
   $("pvsave").onclick=()=>toggleList(s.id);
