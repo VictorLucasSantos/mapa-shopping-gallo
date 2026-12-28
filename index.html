@@ -658,7 +658,7 @@ window.addEventListener("hashchange",applyHash);
 function applySheet(){ $("sheet").className=st.sheet+(st.view==="store"&&(st.card||st.guia)?" cm":""); $("sheet").dataset.v=st.view; setAvail(); }
 /* espaço útil da tela abaixo do cabeçalho e das abas, acima da barra inferior (para a gaveta cheia não empurrar a barra para fora) */
 function setAvail(){ const h=document.querySelector("header").offsetHeight+$("tabs").offsetHeight+$("bar").offsetHeight; document.documentElement.style.setProperty("--avail",Math.max(200,window.innerHeight-h)+"px"); document.documentElement.style.setProperty("--maptop",$("mapwrap").getBoundingClientRect().top+"px"); }
-function setSheet(s){ st.sheet=s; applySheet(); markBar(); }
+function setSheet(s){ st.sheet=s; applySheet(); markBar(); hist(); }
 function markBar(){
   /* gaveta recolhida com uma rota aberta: o título diz o que continua aberto */
   if(st.sheet==="peek"){ const s=st.view==="store"&&STORES[st.sel];
@@ -906,7 +906,7 @@ function viewShare(){
 async function copiaLink(url){ try{ await navigator.clipboard.writeText(url); toast("Link copiado. Cole no WhatsApp ou no Instagram.",2500); }catch(e){ prompt("Copie o link:",url); } }
 /* link ?lista=a,b,c: com a lista vazia, entra direto; se já houver outra, a pessoa escolhe */
 let listaLink=(()=>{ try{ const v=new URLSearchParams(location.search).get("lista"); return v?[...new Set(v.split(",").map(x=>x.trim()).filter(Boolean))].slice(0,60):null; }catch(e){ return null; } })();
-const limpaLink = () => { try{ history.replaceState(null,"",location.pathname+location.hash); }catch(e){} };
+const limpaLink = () => { hLimpo=true; hPoe("replaceState",hAtual); };
 function aplicaLista(){
   if(!listaLink) return; const l=listaLink, ok=l.filter(sl=>STORES.some(s=>s.s===sl));
   if(ok.length<l.length&&!dadosFinais&&MM.online()) return;
@@ -1071,7 +1071,7 @@ function gpsInfo(){
     <div class="note">“Estou na entrada” grava o GPS atual como a posição do prédio aberto no mapa, só neste aparelho. O administrador pode gravar para todos no painel.</div>`;
 }
 function renderSheet(){
-  applySheet();
+  applySheet(); hist();
   if (st.view==="fac" && st.fac) return viewFac();
   if (st.view==="share" && st.share) return viewShare();
   if (st.view==="receb" && st.receb) return viewReceb();
@@ -1168,6 +1168,39 @@ if ("serviceWorker" in navigator && location.protocol==="https:" && window.top==
 
 /* ---------- início ---------- */
 let booted=false;
+/* ---------- botão (ou gesto) voltar do aparelho ----------
+   Cada tela aberta por cima do mapa vale uma entrada no histórico, para o voltar fechar uma por vez e só sair do app no mapa.
+   nivel() diz quantas há; hist() acerta o histórico depois de cada mudança de tela; voltaTela() fecha a de cima. */
+let hAtual=0, hEspera=0, hT=null, hLimpo=false;
+const hPoe=(fn,n)=>{ try{ history[fn]({mm:n},"",hLimpo&&fn==="replaceState"?location.pathname+location.hash:undefined); }catch(e){} };
+function nivel(){
+  const aberta=(st.marking&&st.antes||st.sheet)!=="peek", cel=!lado()&&window.innerWidth<600?1:0, base=cel+(filtering()?1:0);
+  const de=v=>v==="home"?(aberta?cel:0):v==="results"?1+(aberta?cel:0):1+base;
+  const loja=()=>(["home","results"].includes(st.back)?base:de(st.back))+1+(lado()||st.card?0:!st.guia&&st.deGuia?2:1);
+  const v=st.view, n=v==="store"?loja():v==="share"&&st.share?1+(st.share.back==="store"?loja():de(st.share.back)):de(v);
+  return n+(st.marking?1:0)+(MM.cam&&MM.cam._state()?1:0);
+}
+function voltaTela(){
+  if(MM.cam&&MM.cam._state()) return MM.cam.close();
+  if(st.marking) return setMarking(false);
+  if(["store","fac","share"].includes(st.view)) return dismiss();
+  if(st.view==="results"){ st.seg=null; st.q=$("q").value=""; st.more=60; st.view="home"; refresh(true); $("sb").scrollTop=0; return; }
+  if(st.view!=="home"){ st.rec=false; st.view=filtering()?"results":"home"; if(st.sheet==="peek") setSheet("mid"); refresh(); $("sb").scrollTop=0; return; }
+  setSheet("peek");
+}
+function hist(){ clearTimeout(hT); hT=setTimeout(()=>{
+  if(hEspera) return; const n=nivel();
+  while(hAtual<n) hPoe("pushState",++hAtual);
+  if(hAtual>n){ hEspera=setTimeout(()=>{ hEspera=0; },800); history.go(n-hAtual); } },60); }
+window.addEventListener("popstate",e=>{
+  if(!e.state||typeof e.state.mm!=="number"){ hPoe("replaceState",hAtual); return; } /* só mudou o #qr-... */
+  const n=e.state.mm, meu=hEspera; clearTimeout(hEspera); hEspera=0;
+  if(hLimpo&&location.search) hPoe("replaceState",n); /* a lista recebida já foi resolvida: não volta para o endereço */
+  if(!meu&&n<hAtual) for(let k=0;k<9&&nivel()>n;k++) voltaTela();
+  hAtual=n; hist();
+});
+{ const s=history.state; if(s&&typeof s.mm==="number") hAtual=s.mm; else hPoe("replaceState",0); }
+document.addEventListener("click",hist);
 function boot(data){
   const keep = st.sel!=null && STORES[st.sel] ? STORES[st.sel].s : null;
   const was = booted ? {view:st.view, g:st.g, card:st.card, guia:st.guia, deGuia:st.deGuia, step:st.step, share:st.share, fac:st.fac, nota:document.activeElement&&document.activeElement===$("pnota")} : null; booted=true;
