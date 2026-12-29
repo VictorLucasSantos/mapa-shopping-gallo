@@ -13,18 +13,18 @@ const ci = k => `<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="
 const CSS = `
 #cam{position:fixed;inset:0;z-index:50;background:#111;color:#fff;display:none;font-family:inherit}
 #cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#cam .ctop{position:absolute;left:10px;right:10px;top:10px;background:rgba(58,15,25,.9);border-bottom:2px solid var(--gold,#ffc233);border-radius:12px;padding:10px 12px}
+#cam .ctop{position:absolute;left:10px;right:10px;top:10px;background:rgba(58,15,25,.9);border-radius:3px;padding:10px 12px}
 #cins{font-size:18px;font-weight:800;line-height:1.25}#csub{font-size:13px;opacity:.9;margin-top:3px;line-height:1.35}
-#cbar{height:5px;border-radius:999px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}#cbar i{display:block;height:100%;width:0;background:var(--gold,#ffc233)}
+#cbar{height:6px;border-radius:0;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}#cbar i{display:block;height:100%;width:0;background:var(--gold,#ffc233)}
 #carrow{position:absolute;left:50%;top:56%;width:210px;height:210px;margin:-105px 0 0 -105px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));transition:transform .12s linear}
 #carrow path{fill:#1a73e8;stroke:#fff;stroke-width:5;stroke-linejoin:round}
-#cmini{position:absolute;left:10px;bottom:74px;width:128px;height:128px;border-radius:12px;background:var(--bg,#f7f1ee);border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-#cmsg{position:absolute;right:10px;left:150px;bottom:78px;font-size:13px;font-weight:700;background:rgba(58,15,25,.9);border-radius:10px;padding:8px 10px;line-height:1.35;display:none}
+#cmini{position:absolute;left:10px;bottom:74px;width:128px;height:128px;border-radius:3px;background:var(--bg,#f7f1ee);border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#cmsg{position:absolute;right:10px;left:150px;bottom:78px;font-size:13px;font-weight:700;background:rgba(58,15,25,.9);border-radius:3px;padding:8px 10px;line-height:1.35;display:none}
 #cam .cbot{position:absolute;left:10px;right:10px;bottom:12px;display:flex;gap:6px}
-#cam .cbot button{flex:1;font:inherit;font-size:13px;font-weight:800;padding:12px 6px;min-height:46px;border-radius:12px;border:0;background:var(--panel,#fff);color:var(--ink,#2a1519);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#cam .cbot button{flex:1;font:inherit;font-size:13px;font-weight:800;padding:12px 6px;min-height:46px;border-radius:3px;border:0;background:var(--panel,#fff);color:var(--ink,#2a1519);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 #cam .cbot button:disabled{opacity:.45;cursor:default}
 #cam .cbot button:focus-visible{outline:2px solid var(--gold,#ffc233);outline-offset:2px}
-#cam .cbot #cnext{flex:1.6;background:var(--acc,#cc3366);color:var(--acc-ink,#fff)}#cam #cclose{position:absolute;top:8px;right:8px;width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;border:0;background:var(--panel,#fff);color:var(--ink,#2a1519);display:grid;place-items:center;cursor:pointer;z-index:4}
+#cam .cbot #cnext{flex:1.6;background:var(--acc,#cc3366);color:var(--acc-ink,#fff)}#cam #cclose{position:absolute;top:8px;right:8px;width:44px;height:44px;min-height:44px;padding:0;border-radius:3px;border:0;background:var(--panel,#fff);color:var(--ink,#2a1519);display:grid;place-items:center;cursor:pointer;z-index:4}
 #cam .ctop{padding-right:60px}
 #cam.done #carrow{display:none}
 #cam .ctop,#cam .cbot,#cmsg{z-index:3}
