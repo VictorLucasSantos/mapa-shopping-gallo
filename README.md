@@ -80,6 +80,7 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 - Foco na rota: as outras lojas recuam no mapa; ficam acesas a de destino e as citadas no passo. O primeiro passo enquadra a rota inteira, e a chegada aproxima da loja.
 - Busca: as palavras procuradas aparecem marcadas no nome e no tipo da loja.
 - Visual "Placa de sinalização": dourado marca o lugar (andar atual e box escolhido, na ficha e no mapa), a cor escura é a placa (números e comandos) e a cor de ação fica só na ação principal.
+- Rota acesa: com uma rota aberta (ou a Minha lista), o mapa perde a cor e escurece; ficam acesos o caminho, o destino e as lojas citadas nos passos. No alto contraste o fundo continua claro.
 - `.github/workflows/manter-supabase.yml` consulta o banco a cada 3 dias para o plano gratuito não pausar o projeto. Se ele já estiver pausado, a tarefa falha até alguém reativar.
 
 ## Apresentar e usar em totem

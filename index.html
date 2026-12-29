@@ -304,6 +304,15 @@ footer#bar{display:flex;background:var(--panel);border-top:1px solid var(--line)
 #map .mk.fora .cm{opacity:0}#map.zm .mk.fora .cm,#map.zn2 .mk.fora.co .cm{opacity:.45}
 [data-hc] #map .fora>rect,[data-hc] #map .fora>polygon,[data-hc] #map .fora .bx,[data-hc] #map .fora .m3{opacity:.6}[data-hc] #map.zm .mk.fora .cm,[data-hc] #map.zn2 .mk.fora.co .cm{opacity:.65}
 #map.zf[data-foco] .clu{display:none}#map.zf[data-foco] .legenda{display:block}#map.zf[data-foco] :is(.route,.trecho polyline){vector-effect:non-scaling-stroke}
+/* rota acesa: com rota aberta o mapa perde a cor e escurece (apagaMapa); acesos ficam o caminho, o destino e as lojas citadas. No alto contraste o fundo continua claro */
+#mapwrap[data-apag]{--apag:#5f585c;background:var(--apag)}[data-theme=dark] #mapwrap[data-apag]{--apag:#101019}
+#map .ap{--corr:#8b8a93;--praca:#7f7e87;--block:#6f6e77;--store:#4a4953;--line:#6a6973;--vaga:#55545d;--dest:#55545d;--panel:#3a3943;--ink:#efeef4;--mut:#d5d4dd;--acc2:#efeef4;--halo:#34333d}
+[data-theme=dark] #map .ap{--corr:#3b3a44;--praca:#33323b;--block:#2c2b34;--store:#23222b;--line:#45444e;--vaga:#2b2a33;--dest:#2b2a33;--panel:#17161d;--halo:#101019}
+#map .cor3.ap{fill:#efeef4;stroke:#34333d}#map image.ap{opacity:.34;filter:grayscale(1)}
+#map[data-apag] .ap.fora>rect,#map[data-apag] .ap.fora>polygon,#map[data-apag] .ap.fora .bx{opacity:1}#map[data-apag] .ap.fora>.tint{opacity:0}
+#map[data-apag] .legenda{--gold-ink:#ffd25e;--ink:#fff;--halo:#24232c}
+#map[data-foco] :is(.route,polyline:has(+.route),.trecho polyline){vector-effect:non-scaling-stroke}#map[data-foco] .route{stroke-width:5px;stroke-dasharray:none;animation:none}#map[data-foco] polyline:has(+.route){stroke-width:9px}#map[data-foco] g:has(>.route){opacity:1}#map[data-apag] g[data-id]:not(.ap)>polygon[fill-opacity="0.35"]{fill-opacity:.8}#map ellipse.ap{--acc2:#2f2e37}#map[data-apag] .route{stroke:#3d95ff}#map[data-apag]:has(.trecho polyline) .route{stroke:#a9cdfb}
+[data-hc] #map[data-foco]:has(.trecho polyline) .route{stroke-dasharray:7 6}
 /* no passo, o painel já tem "Navegar": o botão repetido sai do mapa */
 body:has(#sheet:not(.peek) .passo) #navb{display:none}
 /* celular baixo: no passo, o mapa ganha a altura do aviso e dos botões que a pinça substitui */
@@ -568,6 +577,9 @@ function ajustaLegenda(){
   if(r.left<w.left+F) lado=false; else if(r.right>dir-F&&(dir===w.right||x-r.width>w.left+F)) lado=true;
   else if(sobre&&(esq?x+r.width<dir-12:x-r.width>w.left+12)) lado=!esq;
   if(lado!==null&&st.legForce!==lado){ st.legForce=lado; ajustaLegenda.busy=true; try{ draw(); }finally{ ajustaLegenda.busy=false; } }
+  /* 2D: nome atrás de "Marcar onde estou" sobe para cima da loja; se ficar cortado no topo, volta */
+  if(!st.v3){ const q=$("map").querySelector(".legenda .lgs"), z=q&&q.getBoundingClientRect(), p=z&&z.width&&q.querySelector(".pt").getBoundingClientRect(), k=$("mark").getBoundingClientRect();
+    if(p){ const sobe=k.width&&cruza(z,k)&&p.top-70>w.top?true:st.legUp&&z.top<w.top+2?null:st.legUp; if(sobe!==st.legUp){ st.legUp=sobe; ajustaLegenda.busy=true; try{ draw(); }finally{ ajustaLegenda.busy=false; } } } }
   /* não coube de nenhum lado: neste passo vale mais ver o trecho do que o nome */
   if(st.step!=null){ const q=$("map").querySelector(".legenda .lgs"); if(q&&cobre(q)) q.style.display="none"; }
 }
@@ -583,6 +595,13 @@ function citadas(lg,i){
   return l;
 }
 let emFoco=null;
+/* rota acesa: as cores do que está fora da rota viram cinza no próprio desenho (sem filtro, que pesa em celular simples); as cores do tema vêm da classe .ap */
+const cinza=(()=>{ const c={}; return (h,d,f)=>c[h+d+f]||(c[h+d+f]=(()=>{ const q=h[0]==="#"?(h.length===4?h.slice(1).replace(/./g,"$&$&"):h.slice(1)).match(/../g).map(x=>parseInt(x,16)):h.match(/\d+/g).map(Number), l=(q[0]*299+q[1]*587+q[2]*114)/1000, v=Math.round(d?16+l*.42:f?28+l*.3:34+l*.46); return `rgb(${v},${v},${v+5})`; })()); })();
+function apagaMapa(m){
+  const on=!!emFoco&&!document.documentElement.hasAttribute("data-hc"), d=!!MM.dark; m.toggleAttribute("data-apag",on); $("mapwrap").toggleAttribute("data-apag",on); if(!on) return;
+  for(const e of m.children){ const f=e.matches(".fora")||!!e.querySelector(":scope>.mk.fora"); if(!f&&!e.matches("line,polygon,ellipse,rect,path,image,text,.clu")) continue; e.classList.add("ap");
+    for(const x of [e,...e.querySelectorAll("[fill^='#'],[stroke^='#'],[fill^='rgb(']")]) for(const a of ["fill","stroke"]){ const v=x.getAttribute(a); if(v&&/^(#|rgb\()/.test(v)) x.setAttribute(a,cinza(v,d,f)); } }
+}
 function draw(){
   const g=G[st.g]; if(!g) return;
   let paths=null, badges=[], trecho=null; const s = st.sel!=null ? STORES[st.sel] : null;
@@ -594,8 +613,9 @@ function draw(){
   emFoco=null; if(st.view==="store"&&s&&!st.card) emFoco=new Set([s.id,...citadas(rotaLoja(),st.step)]); else if(fac) emFoco=new Set(citadas(fac.lg)); else if(st.view==="list"&&st.list.length) emFoco=new Set(listStores().map(x=>x.id));
   $("map").toggleAttribute("data-foco",!!emFoco);
   const stops={}, feitos=[]; todoList().forEach((x,i)=>stops[x.id]=i+1); if(st.view==="list") ensureOrder().forEach(x=>{ if(st.visited.has(x.s)) feitos.push(x.id); });
-  const o={feitos:feitos.length?feitos:null, legLeft:st.legForce!=null?st.legForce:($("mapwrap").clientWidth||999)<600, fac:!!fac, filter:filtering()&&!emFoco?match:null, foco:emFoco, sel:st.sel, paths, badges, trecho, parei:st.parei&&st.parei.g===st.g?st.parei:null, enc:st.enc&&st.enc.g===st.g?st.enc:null, me:st.me&&st.me.g===st.g?st.me:null, stops:Object.keys(stops).length?stops:null};
+  const o={feitos:feitos.length?feitos:null, legLeft:st.legForce!=null?st.legForce:($("mapwrap").clientWidth||999)<600, legUp:st.legUp, fac:!!fac, filter:filtering()&&!emFoco?match:null, foco:emFoco, sel:st.sel, paths, badges, trecho, parei:st.parei&&st.parei.g===st.g?st.parei:null, enc:st.enc&&st.enc.g===st.g?st.enc:null, me:st.me&&st.me.g===st.g?st.me:null, stops:Object.keys(stops).length?stops:null};
   $("map").innerHTML = st.v3 ? MM.draw3d(g,Object.assign(o,{V:V()})) : MM.draw(g,o);
+  apagaMapa($("map"));
   $("map").setAttribute("aria-label",`Mapa: ${BUILD[g.b].name}, ${FLOORS[g.f]}${s&&s.g===g.key?`, loja ${s.n} destacada`:""}`);
   try{ lod(pz.vb()); }catch(e){}
   declutter(); /* na hora: o mapa redesenhado nunca aparece com rótulos encavalados */
@@ -831,7 +851,7 @@ function showGroup(k,doFit){ prepBg(G[k]); st.g=k; renderTabs(); draw(); if(doFi
 function selectStore(id,center,notrack){
   cala(); const s=STORES[id]; if(st.view!=="store") st.back=st.view;
   if(!notrack) guardaRec(st.back==="results"?st.q:"",s.s);
-  st.sel=id; st.view="store"; st.fac=null; st.legForce=null; st.guia=false; st.deGuia=false; st.step=null; st.rec=false;
+  st.sel=id; st.view="store"; st.fac=null; st.legForce=st.legUp=null; st.guia=false; st.deGuia=false; st.step=null; st.rec=false;
   st.card=!lado(); /* no computador o painel lateral já abre com o passo a passo */
   if (st.g!==s.g) showGroup(s.g,false);
   if (st.sheet==="peek"||st.sheet==="full") setSheet("mid"); else markBar();
@@ -876,10 +896,10 @@ function viewPasso(){
 function voltaUma(){
   if(lado()||st.card) return backFromStore();
   if(!st.guia&&st.deGuia){ st.deGuia=false; st.guia=true; if(st.step==null) st.step=0; const t=rotaLoja().geo[st.step]; if(t&&t.g!==st.g) showGroup(t.g,false); setSheet("mid"); renderSheet(); draw(); fitTrecho(t); return foco($("ptodos")); }
-  const s=STORES[st.sel]; st.guia=false; st.deGuia=false; st.step=null; st.card=true; st.legForce=null; if(st.g!==s.g) showGroup(s.g,false);
+  const s=STORES[st.sel]; st.guia=false; st.deGuia=false; st.step=null; st.card=true; st.legForce=st.legUp=null; if(st.g!==s.g) showGroup(s.g,false);
   setSheet("mid"); renderSheet(); draw(); centerOn(s.door.x,s.door.y,340); foco($("pvgo"));
 }
-function backFromStore(){ st.deGuia=false; st.sel=null; st.card=false; st.guia=false; st.step=null; st.legForce=null; st.view=st.back==="store"?"home":st.back; if(st.view==="home"&&filtering()) st.view="results"; refresh();
+function backFromStore(){ st.deGuia=false; st.sel=null; st.card=false; st.guia=false; st.step=null; st.legForce=st.legUp=null; st.view=st.back==="store"?"home":st.back; if(st.view==="home"&&filtering()) st.view="results"; refresh();
   try{ const t=$("st"); t.setAttribute("tabindex","-1"); t.focus({preventScroll:true}); }catch(e){} }
 /* a tela é redesenhada a cada ação: devolve o foco ao controle equivalente */
 const foco = el => { if(el) try{ el.focus({preventScroll:true}); }catch(e){} };
@@ -1198,7 +1218,7 @@ MM.dark = document.documentElement.dataset.theme==="dark";
 $("th").onclick=()=>applyTheme(MM.dark?"light":"dark",true);
 
 /* ---------- alto contraste (sol forte) ---------- */
-function applyHC(on){ document.documentElement.toggleAttribute("data-hc",on); $("hc").classList.toggle("on",on); $("hc").setAttribute("aria-pressed",on); lsSet("gallo_hc",on); }
+function applyHC(on){ document.documentElement.toggleAttribute("data-hc",on); $("hc").classList.toggle("on",on); $("hc").setAttribute("aria-pressed",on); lsSet("gallo_hc",on); if(emFoco) draw(); }
 $("hc").onclick=()=>applyHC(!document.documentElement.hasAttribute("data-hc"));
 applyHC(!!lsGet("gallo_hc",false));
 
