@@ -517,10 +517,13 @@ function clampPlaca(m){
   if(r.top<w.top+M) dy=w.top+M-r.top; else if(r.bottom>w.bottom-M) dy=w.bottom-M-r.bottom;
   if(dx||dy) g.setAttribute("transform",`translate(${ex+dx*u} ${ey+dy*u})`);
   /* passo atual: a placa desvia do começo do trecho e da seta (ou anel) do fim, de preferência para cima */
-  const livres=pontasTrecho(m).concat([...m.querySelectorAll(".legenda text")].map(e=>e.getBoundingClientRect()).filter(b=>b.width)); if(!livres.length) return; /* nem o nome da loja */
-  const a=g.querySelector(".lgs").getBoundingClientRect(), bate=(x,y)=>livres.some(b=>a.right+x>b.left&&a.left+x<b.right&&a.bottom+y>b.top&&a.top+y<b.bottom);
+  const livres=pontasTrecho(m).concat([...m.querySelectorAll(".legenda text")].map(e=>e.getBoundingClientRect()).filter(b=>b.width)); /* nem o nome da loja */
+  /* andar inteiro: a placa também não cobre os números de lojas; ali vale o menor desvio, sem ir para baixo dos botões */
+  const caixas=q=>[...document.querySelectorAll(q)].map(e=>e.getBoundingClientRect()).filter(b=>b.width), nums=caixas("#map .clu .pin"), bot=nums.length?caixas("#mapwrap .fab, #mapwrap .fabl button, #locb"):[];
+  livres.push(...nums); if(!livres.length) return;
+  const a=g.querySelector(".lgs").getBoundingClientRect(), bate=(x,y,l=livres)=>l.some(b=>a.right+x>b.left&&a.left+x<b.right&&a.bottom+y>b.top&&a.top+y<b.bottom);
   if(!bate(0,0)) return;
-  const op=livres.flatMap(b=>[[0,b.top-a.bottom-4],[0,b.bottom-a.top+4],[b.left-a.right-4,0],[b.right-a.left+4,0]]).filter(([x,y])=>!bate(x,y)&&a.left+x>=w.left+2&&a.right+x<=w.right-2&&a.top+y>=w.top+2&&a.bottom+y<=w.bottom-2).sort((p,q)=>(q[1]<0)-(p[1]<0)||Math.hypot(...p)-Math.hypot(...q))[0]; /* de preferência para cima, fora da linha */
+  const op=livres.flatMap(b=>[[0,b.top-a.bottom-4],[0,b.bottom-a.top+4],[b.left-a.right-4,0],[b.right-a.left+4,0]]).filter(([x,y])=>!bate(x,y)&&!bate(x,y,bot)&&a.left+x>=w.left+2&&a.right+x<=w.right-2&&a.top+y>=w.top+2&&a.bottom+y<=w.bottom-2).sort((p,q)=>(nums.length?0:(q[1]<0)-(p[1]<0))||Math.hypot(...p)-Math.hypot(...q))[0]; /* na rota, de preferência para cima, fora da linha */
   if(op) g.setAttribute("transform",`translate(${ex+(dx+op[0])*u} ${ey+(dy+op[1])*u})`);
 }
 /* 3D: nomes de corredor e rótulos de loja não ficam sob a placa, os selos, a legenda nem os controles; a loja da frente ganha o lugar (7) */
