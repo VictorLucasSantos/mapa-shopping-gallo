@@ -11,6 +11,8 @@ posição por QR Code, GPS por prédio, painel de lojistas, estatísticas e edit
 | `admin.html` | Painel: lojistas, estatísticas, editor de planta, QR Codes |
 | `core.js` | Núcleo compartilhado (planta, rotas, QR, dados) |
 | `camera.js` | Navegar (mapa que gira ou câmera): seta no chão guiada pela bússola, passos e QR |
+| `regiao.js` | Visão Região: prédios no lugar certo, ruas em volta e caminho a pé entre eles |
+| `regiao-dados.js` | Ruas, nomes e caminhos (© colaboradores do OpenStreetMap, ODbL), gerado por `gerar_regiao.py` |
 | `config.js` | **Você edita**: URL e chave pública do Supabase |
 | `lojas-data.js` | Lojas embutidas (reserva offline) — gerado por `build.py` |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | PWA (instalar / abrir sem internet) |
@@ -45,6 +47,8 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 
 ## Limites conhecidos
 
+- Região: o prédio é o que o OpenStreetMap chama de "Shopping Galo". A rua da entrada de cada prédio vem do endereço; confira no local. Se for outra, mude `rua` em `gerar_regiao.py`, rode o script e suba a versão do cache em `sw.js`.
+- O crédito "© colaboradores do OpenStreetMap" na visão Região é exigido pela licença dos dados: não remova.
 - A parte Supabase foi testada com um servidor simulado (login, leitura, edição, estatísticas, eventos); o `supabase.sql` ainda não rodou num projeto real — confira a primeira execução.
 - As coordenadas GPS dos prédios são aproximadas até você gravar a entrada de cada um (aba Planta → GPS do prédio).
 - Lojas com endereço "Rua 01–21" foram atribuídas ao Mega Moda Park e "Via Pirulito/Caramelo" ao Mini Moda por dedução; confira no local.
@@ -53,6 +57,11 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 
 
 ## Novidades
+
+### Região com as ruas (cache v23)
+
+- Aba **Região**: o shopping no lugar certo, com as ruas em volta. Tocar no prédio abre o mapa das lojas. Funciona sem internet e sem mensalidade.
+- Posição dos prédios corrigida (era usada pelo GPS e estava errada em centenas de metros).
 - Mapa em 3D (botão 3D/2D, girar ⟲ ⟳)
 - Minha lista: várias lojas, ordem da mais perto à mais longe, rota única e Navegar por parada
 - Ícones por tipo de loja e nova interface (busca, categorias, barra inferior)

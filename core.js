@@ -9,7 +9,7 @@ MM.online = () => !!(CFG.url && CFG.key) && HTTP;
 
 /* ---------- constantes ---------- */
 MM.BUILD = {
-  shopping: { name: "Shopping Gallo", short: "Gallo", addr: "R. 67-A, s/n – Setor Central, Goiânia – GO, 74055-045", lat: -16.6640, lng: -49.2600 }
+  shopping: { name: "Shopping Gallo", short: "Gallo", addr: "R. 67-A, s/n – Setor Central, Goiânia – GO, 74055-045", lat: -16.66181, lng: -49.25506 }
 };
 MM.BORDER = ["shopping"];
 MM.FLOORS = { SS: "Subsolo", T: "Térreo", P1: "Piso 1", G3: "G3 · Estacionamento" };
@@ -477,8 +477,11 @@ MM.arrival = function (g, ex) {
   let b = pool[0]; pool.forEach(m => { if (Math.hypot(m.x - ex.x, m.y - ex.y) < Math.hypot(b.x - ex.x, b.y - ex.y)) b = m; });
   return { x: b.x, y: b.y };
 };
+/* caminho a pé pela rua entre dois prédios (regiao-dados.js); null quando não há (prédio de demonstração, painel) */
+MM.rua = (a, b) => { const r = typeof window !== "undefined" && window.MM_REGIAO; return (r && r.caminhos[a + ">" + b]) || null; };
+MM.penPredio = (a, b) => { const c = MM.rua(a, b); return c ? c.m : MM.PEN.building; };
 MM.leg = function (G, from, s, label) {
-  const g = G[s.g], B = MM.BUILD[s.b], steps = [], geo = [], parts = [], vert = []; let m = 0, warn = "";
+  const g = G[s.g], B = MM.BUILD[s.b], steps = [], geo = [], parts = [], vert = [], ruas = []; let m = 0, warn = "";
   /* geo[i] = { g: piso, pts } do passo i: é o que o mapa destaca no "um passo por vez" */
   const add = (t, gk, pts) => { steps.push(t); geo.push({ g: gk, pts }); };
   const floorMove = (f0, how, gk, pt) => {
@@ -493,9 +496,15 @@ MM.leg = function (G, from, s, label) {
     add(`Comece pela entrada do <b>${B.name}</b>.`, g.key, [g.entry]); floorMove("T", null, g.key, g.entry); walkIn(g.entry, "Da entrada,");
     warn = "Marque sua posição (botão “Marcar onde estou”, QR Code do corredor ou “Estou nesta loja”) para a rota sair de onde você está.";
   } else if (fg.b !== s.b) {
-    const saida = exitTo(fg);
-    add(s.b === "real" || fg.b === "real" ? `Esta loja fica em outro shopping: o <b>${B.name}</b>. Lá, comece pela entrada.` : `Saia do <b>${MM.BUILD[fg.b].name}</b> e vá ao <b>${B.name}</b> — os prédios do complexo ficam lado a lado.`, fg.key, saida);
-    m += MM.PEN.building; floorMove("T", null, g.key, g.entry); if (s.f !== "T") m += MM.PEN.floor; walkIn(g.entry, "Da entrada,");
+    const saida = exitTo(fg), cam = MM.rua(fg.b, s.b);
+    if (cam) {
+      add(`Saia do <b>${MM.BUILD[fg.b].name}</b> para a rua.`, fg.key, saida); ruas.push([fg.b, s.b]);
+      cam.trechos.forEach(([nome, d, vira, l], i) => { const prox = cam.trechos[i + 1], pts = []; for (let k = 0; k < l.length; k += 2) pts.push({ x: l[k], y: l[k + 1] });
+        const mt = Math.max(5, Math.round(d / 5) * 5), ate = prox ? `até a <b>${prox[0]}</b>` : `até o <b>${B.name}</b>`, v = vira > 0 ? "Vire à direita" : vira < 0 ? "Vire à esquerda" : "";
+        steps.push(i === 0 ? `Siga pela <b>${nome}</b> por ~${mt} m, ${ate}.` : v ? `${v} na <b>${nome}</b> e ande ~${mt} m, ${ate}.` : `Continue pela <b>${nome}</b> por ~${mt} m, ${ate}.`);
+        geo.push({ g: "rua", rua: fg.b + ">" + s.b, nome, pts }); });
+    } else add(s.b === "real" || fg.b === "real" ? `Esta loja fica em outro shopping: o <b>${B.name}</b>. Lá, comece pela entrada.` : `Saia do <b>${MM.BUILD[fg.b].name}</b> e vá ao <b>${B.name}</b> — os prédios do complexo ficam lado a lado.`, fg.key, saida);
+    m += MM.penPredio(fg.b, s.b); floorMove("T", null, g.key, g.entry); if (s.f !== "T") m += MM.PEN.floor; walkIn(g.entry, "Da entrada,");
   } else if (from.g !== s.g) {
     const ex = MM.vert(fg, from), ar = MM.arrival(g, ex), nm = ex.t ? MM.VN[ex.t] : null;
     add(nm ? `Vá até ${nm.a} mais perto de você (marcado no mapa).` : "Vá até a escada/elevador mais próximo.", fg.key, exitTo(fg, ex));
@@ -503,7 +512,7 @@ MM.leg = function (G, from, s, label) {
     const up = MM.FLEVEL[s.f] > MM.FLEVEL[fg.f], fl = MM.FLOORS[s.f].split(" ·")[0];
     vert.push({ g: fg.key, x: ex.x, y: ex.y, text: (up ? "Suba" : "Desça") + " para o " + fl, dir: up ? "up" : "down" }, { g: g.key, x: ar.x, y: ar.y, text: "Você chega aqui" });
   } else walkIn(from, label || "De onde você está,");
-  return { steps, geo, warn, m, parts, vert };
+  return { steps, geo, warn, m, parts, vert, ruas };
 };
 /* metros (aprox.) de `from` até a porta de cada loja — usado para ordenar listas "do mais perto ao mais longe" */
 MM.distMany = function (G, from, stores) {
@@ -514,7 +523,7 @@ MM.distMany = function (G, from, stores) {
     const g = G[k], list = by[k];
     if (k === from.g) { const d = MM.routeLens(g, from, list.map(s => s.door)); list.forEach((s, i) => out.set(s.id, fin(d[i] * g.mpu))); continue; }
     if (toEntry == null) toEntry = fin(MM.routeLens(fg, from, [fg.entry])[0] * fg.mpu);
-    const pen = g.b === fg.b ? MM.PEN.floor : MM.PEN.building + (g.f === "T" ? 0 : MM.PEN.floor);
+    const pen = g.b === fg.b ? MM.PEN.floor : MM.penPredio(fg.b, g.b) + (g.f === "T" ? 0 : MM.PEN.floor);
     const d = MM.routeLens(g, g.entry, list.map(s => s.door));
     list.forEach((s, i) => out.set(s.id, toEntry + pen + fin(d[i] * g.mpu)));
   }

@@ -349,6 +349,30 @@ body:has(#sheet:not(.peek) .passo) #navb{display:none}
   #bar [data-v=map]{display:none}
 }
 @media(min-width:640px) and (max-width:899px) and (max-height:500px){body{grid-template-columns:minmax(300px,44%) 1fr}header{padding:6px 12px}#bar button{min-height:46px;padding:5px 2px 4px}.grab{padding:8px 16px 6px}.grab .t{font-size:20px}.pvm h2,.card h2{font-size:23px}.ref.lg b{font-size:25px;padding:9px}.dsum{margin-top:8px}.btns{margin:8px 0}}
+/* ---------- visão Região: ruas, prédios vizinhos e placas (regiao.js). Chapado; a rota aberta apaga o resto ---------- */
+#mapwrap[data-reg]{--rg-chao:var(--panel2);--rg-viz:color-mix(in srgb,var(--line) 78%,var(--mut) 8%);--rg-rua:var(--panel);--rg-meio:var(--line);--rg-verde:#d5e6d3;--rg-agua:#b5d5ea;--rg-tx:var(--mut);--rg-hl:var(--rg-rua);background:var(--rg-chao)}
+[data-theme=dark] #mapwrap[data-reg]{--rg-chao:var(--bg);--rg-viz:var(--panel);--rg-rua:color-mix(in srgb,var(--line) 82%,#fff 6%);--rg-meio:var(--bg);--rg-verde:#1a3328;--rg-agua:#1c3f5e}
+[data-hc] #mapwrap[data-reg]{--rg-chao:#fff;--rg-viz:#e2dadd;--rg-rua:#fff;--rg-meio:#6b5a5f;--rg-tx:#000}
+[data-hc][data-theme=dark] #mapwrap[data-reg]{--rg-chao:#000;--rg-viz:#262226;--rg-rua:#000;--rg-meio:#a89ca0;--rg-tx:#fff}
+#mapwrap[data-rota][data-reg]{--rg-chao:var(--apag,#5b5a68);--apag:#5b5a68;--rg-viz:#535260;--rg-rua:#7b7a87;--rg-meio:#53525f;--rg-verde:#586359;--rg-agua:#56687a;--rg-tx:#f1f0f6;--rg-hl:#45444f}
+[data-theme=dark] #mapwrap[data-rota][data-reg]{--rg-chao:#101019;--rg-viz:#1b1b26;--rg-rua:#363541;--rg-meio:#101019;--rg-verde:#16221c;--rg-agua:#17293a;--rg-tx:#d5d4dd;--rg-hl:#101019}
+#mapwrap[data-reg] :is(.fabl,#v3){display:none}
+#rgc{display:none;position:absolute;left:0;bottom:0;padding:5px 9px;background:var(--panel);color:var(--ink);font-size:12px;line-height:1.3;text-decoration:none}#rgc:hover{text-decoration:underline}
+#mapwrap[data-reg] #rgc{display:block}
+.rg-verde{fill:var(--rg-verde)}.rg-viz{fill:var(--rg-viz)}.rg-agua{fill:none;stroke:var(--rg-agua);stroke-width:14}
+.rg-rua,.rg-meio{fill:none;stroke:var(--rg-rua);stroke-linecap:round;stroke-linejoin:round}.rg-meio{stroke:var(--rg-meio)}
+#map .rg-nm,#map .rg-ref{font:600 12.5px var(--f);font-stretch:88%;fill:var(--rg-tx);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--rg-hl)!important;stroke-width:3px;stroke-linejoin:round}
+#map .rg-forte{font-weight:800;font-size:13.5px}#map .rg-ref{font-style:italic;stroke:var(--rg-chao)!important}
+.rg-pr{cursor:pointer;outline:none}.rg-forma{fill:var(--sign);opacity:.85}.rg-pr.on .rg-forma{fill:var(--hi);opacity:1}
+.rg-pt{fill:var(--sign);stroke:#fff;stroke-width:2.5}.rg-pr.on .rg-pt{fill:var(--hi);stroke:var(--hi-ink)}
+.rg-placa rect{fill:var(--sign);stroke:var(--sign-line);stroke-width:1}.rg-pr.on .rg-placa rect{fill:var(--hi)}
+.rg-pr:focus-visible .rg-placa rect{stroke:var(--acc);stroke-width:4}
+#map .rg-n{font:850 16px var(--f);font-stretch:var(--cond);fill:var(--sign-ink)}#map .rg-s{font:600 12.5px var(--f);font-stretch:88%;fill:var(--sign-ink)}.rg-pr.on :is(.rg-n,.rg-s){fill:var(--hi-ink)!important}
+#map :is(.rg-n,.rg-s){stroke:none!important}
+.rg-pr.rg-longe :is(.rg-forma,.rg-placa,.rg-pt){opacity:.6}
+.rg-rota,.rg-halo,.rg-porta{fill:none;stroke:var(--me);stroke-width:6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}.rg-halo{stroke:#fff;stroke-width:11}.rg-porta{stroke:#fff;stroke-width:3;stroke-dasharray:1 7}.rg-rota.rg-longe{stroke:#9dbfe9}
+.rg-ini{fill:#fff;stroke:var(--me);stroke-width:4}.rg-fim{fill:var(--me);stroke:#fff;stroke-width:3}.rg-seta{fill:var(--me);stroke:#fff;stroke-width:2.5;stroke-linejoin:round}.rg-eu{fill:var(--me);stroke:#fff;stroke-width:3}#map>.rg-esc{pointer-events:none}
+@media(max-width:420px){#rgc{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -374,6 +398,7 @@ body:has(#sheet:not(.peek) .passo) #navb{display:none}
     <button id="rr" class="rot" aria-label="Girar para a direita">⟳</button>
     <button id="zin" aria-label="Aproximar"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Afastar"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zfit" aria-label="Ver o andar inteiro"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
+  <a id="rgc" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores do OpenStreetMap<span> · entradas aproximadas</span></a>
   <div id="locb" role="button" tabindex="0" aria-label="Mostrar minha posição no mapa"></div>
   <div class="hint" id="hint" role="status" aria-live="polite"></div>
 </div>
@@ -397,6 +422,8 @@ body:has(#sheet:not(.peek) .passo) #navb{display:none}
 <script src="core.js"></script>
 <script src="qr.js"></script>
 <script src="camera.js"></script>
+<script src="regiao-dados.js"></script>
+<script src="regiao.js"></script>
 <script>
 "use strict";
 const {BUILD,BORDER,FLOORS,SEGS,SEGCOLOR,esc} = MM;
@@ -404,7 +431,7 @@ const $ = id => document.getElementById(id);
 const lado = () => matchMedia("(min-width:900px),(min-width:640px) and (max-height:500px)").matches; /* painel ao lado do mapa */
 let STORES = [], G = {}, INFO = {src:"embutido",date:""};
 const st = {g:null,q:"",seg:null,sel:null,me:null,marking:false,gps:null,gpsB:null,gpsMsg:"",auto:false,
-  view:"home",back:"home",sheet:"mid",visited:new Set(),card:false,fac:null,v3:false,rot:-30,list:[],manual:false,okey:"",more:60,guia:false,step:null,rec:false,share:null,receb:null,parei:null,pnota:"",fav:[],enc:null,voz:false,pedeAqui:false};
+  view:"home",back:"home",sheet:"mid",visited:new Set(),card:false,fac:null,v3:false,rot:-30,list:[],manual:false,okey:"",more:60,guia:false,step:null,rec:false,share:null,receb:null,parei:null,pnota:"",fav:[],enc:null,voz:false,pedeAqui:false,reg:false};
 /* totem e apresentação não leem nem gravam nada pessoal no aparelho (ver extras.js) */
 const [TOTEM,DEMO]=(()=>{ try{ const p=new URLSearchParams(location.search); return [p.get("totem")==="1",p.get("apresentar")==="1"&&p.get("totem")!=="1"]; }catch(e){ return [false,false]; } })();
 if(DEMO) MM.track=()=>{};
@@ -415,6 +442,10 @@ st.me = lsGet("gallo_me",null); if(!(st.me&&st.me.x!=null)) st.me=null;
 st.v3 = lsGet("gallo_v3",false); st.rot = lsGet("gallo_rot",-30); st.list = lsGet("gallo_list",[]); st.manual = lsGet("gallo_manual",false); st.parei = lsGet("gallo_parei",null);
 st.fav = lsGet("gallo_fav",[]); if(!Array.isArray(st.fav)) st.fav=[]; st.voz = lsGet("gallo_voz",false)===true;
 let match = () => true;
+/* visão Região (regiao.js e regiao-dados.js): sem um dos arquivos, o app segue sem ela */
+const REG = window.MM_REGIAO && window.desenhaRegiao ? window.MM_REGIAO : (window.MM_REGIAO=null);
+const foraDe = k => st.reg || st.g!==k; /* é preciso trocar de mapa para mostrar o andar k */
+function mostraPasso(t){ if(!t) return; if(t.rua){ if(!st.reg) abreRegiao(false); } else if(foraDe(t.g)) showGroup(t.g,false); }
 const filtering = () => !!(st.seg || st.q.trim());
 
 /* ---------- utilidades ---------- */
@@ -538,7 +569,7 @@ function declutter3d(m){
   if(emFoco) gs.sort((a,b)=>emFoco.has(+b.dataset.id)-emFoco.has(+a.dataset.id)||(b===sel)-(a===sel)); if(sel){ gs.splice(gs.indexOf(sel),1); gs.unshift(sel); }
   gs.forEach(g=>g.querySelectorAll(".m3, text.zl").forEach(e=>{ e.style.visibility=""; const r=e.getBoundingClientRect(); if(!r.width) return; if(hit(r)) e.style.visibility="hidden"; else P.push(r); }));
 }
-function declutter(){
+function declutter(){ if(st.reg) return regRotulos();
   const m=$("map"); if(!m) return; clampPlaca(m); if(st.v3) return declutter3d(m); if(lodC!=="zn2"&&lodC!=="zm") return;
   const box=$("mapwrap").getBoundingClientRect(), items=[], near=lodC==="zn2";
   m.querySelectorAll(".mk").forEach(mk=>{ mk.classList.remove("co","hid"); const cm=mk.querySelector(".cm rect"); if(!cm) return;
@@ -561,6 +592,7 @@ function declutter(){
 const pz = MM.panZoom($("map"), $("mapwrap"), {
   view:lod,
   tap(target, p){
+    if (st.reg){ const pr=target.closest&&target.closest("[data-pr]"); if(pr) abrePredio(pr.dataset.pr); return; }
     if (st.marking){ markAt(st.v3 ? V().inv(p.x,p.y) : p); return; }
     const cz = target.closest && target.closest("[data-cz]");
     if (cz && !st.v3){ const [x,y]=cz.getAttribute("data-cz").split("|").map(Number); centerOn(x,y,430); return; }
@@ -568,7 +600,7 @@ const pz = MM.panZoom($("map"), $("mapwrap"), {
     if (el) selectStore(+el.getAttribute("data-id"), false);
   }
 });
-function centerOn(x,y,w){ const p = st.v3 ? V().P(x,y,0) : {x,y}; pz.center(p.x,p.y,w); relod(); }
+function centerOn(x,y,w){ if(st.reg) return; const p = st.v3 ? V().P(x,y,0) : {x,y}; pz.center(p.x,p.y,w); relod(); }
 /* depois de mover o mapa por código, recalcula o nível de zoom e o anti-colisão dos rótulos */
 function relod(){ try{ lod(pz.vb()); declutter(); ajustaLegenda(); }catch(e){} }
 /* legenda colada na borda (menos de 12 px), atrás dos botões do mapa ou sobre uma ponta do trecho troca de lado uma vez, se couber */
@@ -587,7 +619,7 @@ function ajustaLegenda(){
   if(st.step!=null){ const q=$("map").querySelector(".legenda .lgs"); if(q&&cobre(q)) q.style.display="none"; }
 }
 /* andar na tela, descontando os controles: planta desenhada e 3D inteiros; esquemático largo mostra o começo (topo à esquerda) em tamanho legível */
-function fit(full){ const g=G[st.g]; if(!g) return; const b=st.v3 ? V().bounds : MM.bounds(g);
+function fit(full){ if(st.reg) return fitRegiao(); const g=G[st.g]; if(!g) return; const b=st.v3 ? V().bounds : MM.bounds(g);
   if(full||g.plan||st.v3||b.w<=900) return fitPts([{x:b.x,y:b.y},{x:b.x+b.w,y:b.y+b.h}],{pad:12,livre:true});
   const W=$("mapwrap").clientWidth||360, H=$("mapwrap").clientHeight||400, w=900, h=w*(H-94)/Math.max(120,W-116);
   fitPts([{x:b.x,y:b.y},{x:b.x+w,y:b.y+Math.min(b.h,h)}],{pad:12,livre:true}); }
@@ -606,6 +638,7 @@ function apagaMapa(m){
     for(const x of [e,...e.querySelectorAll("[fill^='#'],[stroke^='#'],[fill^='rgb(']")]) for(const a of ["fill","stroke"]){ const v=x.getAttribute(a); if(v&&/^(#|rgb\()/.test(v)) x.setAttribute(a,cinza(v,d,f)); } }
 }
 function draw(){
+  if(st.reg) return desenhaRegiao();
   const g=G[st.g]; if(!g) return;
   let paths=null, badges=[], trecho=null; const s = st.sel!=null ? STORES[st.sel] : null;
   const fac = st.view==="fac" && st.fac ? st.fac : null;
@@ -614,7 +647,7 @@ function draw(){
   else if (fac){ paths = fac.lg.parts.filter(p=>p.g===st.g).map(p=>p.pts); badges=fac.lg.vert.filter(v=>v.g===st.g); }
   else if (st.view==="list" && st.list.length){ paths=[]; planList().forEach(l=>{ l.parts.forEach(p=>{ if(p.g===st.g) paths.push(p.pts); }); (l.vert||[]).forEach(v=>{ if(v.g===st.g) badges.push(v); }); }); }
   emFoco=null; if(st.view==="store"&&s&&!st.card) emFoco=new Set([s.id,...citadas(rotaLoja(),st.step)]); else if(fac) emFoco=new Set(citadas(fac.lg)); else if(st.view==="list"&&st.list.length) emFoco=new Set(listStores().map(x=>x.id));
-  $("map").toggleAttribute("data-foco",!!emFoco);
+  $("map").toggleAttribute("data-foco",!!emFoco); $("mapwrap").removeAttribute("data-reg"); $("mapwrap").removeAttribute("data-rota"); $("map").setAttribute("role","img");
   const stops={}, feitos=[]; todoList().forEach((x,i)=>stops[x.id]=i+1); if(st.view==="list") ensureOrder().forEach(x=>{ if(st.visited.has(x.s)) feitos.push(x.id); });
   const o={feitos:feitos.length?feitos:null, legLeft:st.legForce!=null?st.legForce:($("mapwrap").clientWidth||999)<600, legUp:st.legUp, fac:!!fac, filter:filtering()&&!emFoco?match:null, foco:emFoco, sel:st.sel, paths, badges, trecho, parei:st.parei&&st.parei.g===st.g?st.parei:null, enc:st.enc&&st.enc.g===st.g?st.enc:null, me:st.me&&st.me.g===st.g?st.me:null, stops:Object.keys(stops).length?stops:null};
   $("map").innerHTML = st.v3 ? MM.draw3d(g,Object.assign(o,{V:V()})) : MM.draw(g,o);
@@ -625,11 +658,12 @@ function draw(){
 }
 /* enquadra as lojas encontradas no andar aberto */
 function fitResults(){
-  const g=G[st.g]; if(!g||st.v3||!filtering()) return; const l=g.stores.filter(match); if(!l.length) return;
+  const g=G[st.g]; if(!g||st.v3||st.reg||!filtering()) return; const l=g.stores.filter(match); if(!l.length) return;
   const D=allDist(), perto=l.slice().sort((a,b)=>D.get(a.id)-D.get(b.id))[0];
   fitPts(l.map(s=>({x:s.cx,y:s.cy})),{foco:perto?{x:perto.cx,y:perto.cy}:null});
 }
 function fitRoute(){
+  if(st.reg) return fitRegiao();
   const g=G[st.g], pts=[]; let paths=[];
   if(st.view==="store"&&st.sel!=null){ MM.leg(G,fromPos(),STORES[st.sel],"").parts.forEach(p=>{ if(p.g===st.g) paths.push(p.pts); }); }
   else if(st.view==="fac"&&st.fac){ st.fac.lg.parts.forEach(p=>{ if(p.g===st.g) paths.push(p.pts); }); }
@@ -648,6 +682,7 @@ function fitRoute(){
 }
 /* enquadra só o trecho do passo atual */
 function fitTrecho(t){
+  if(st.reg) return fitRegiao();
   if(!t||t.g!==st.g) return fitRoute();
   if(t.pts.length<2&&st.step){ const p=t.pts[0]; return centerOn(p.x,p.y,lado()?520:360); } /* chegada, escada: de perto */
   const f=p=>st.v3?V().P(p.x,p.y,0):p, pts=t.pts.map(f);
@@ -697,7 +732,7 @@ function renderLoc(){
 }
 /* Enter e espaço ativam linhas e controles feitos com div */
 document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role=button][tabindex="0"]')){ e.preventDefault(); e.target.click(); } });
-$("locb").onclick=()=>{ const m=fromPos(); if(!m) return; if(m.g!==st.g) showGroup(m.g,false); centerOn(m.x,m.y,360); };
+$("locb").onclick=()=>{ const m=fromPos(); if(!m) return; if(foraDe(m.g)) showGroup(m.g,false); centerOn(m.x,m.y,360); };
 function meAtStore(id){ const s=STORES[id]; st.me={g:s.g,x:s.door.x,y:s.door.y,how:"loja"}; saveMe(); refresh(); centerOn(s.door.x,s.door.y); toast("Posição marcada em "+s.n,2500); }
 function setMarking(on){ st.marking=on; st.pedeAqui=false; $("mark").classList.toggle("on",on); $("mark").innerHTML=on?ic("x")+"Cancelar":ic("pin")+"Marcar onde estou"; $("hint").classList.toggle("top",on); $("locb").style.visibility=on?"hidden":"";
   if(on){ st.antes=st.sheet; setSheet("peek"); toast("Toque no corredor onde você está"); if(!st.v3){ const vb=pz.vb(); if(vb.w>420) pz.center(vb.x+vb.w/2,vb.y+vb.h/2,400); relod(); } } else{ $("hint").style.display="none"; if(st.antes){ const a=st.antes; st.antes=null; setSheet(a); if(st.view!=="me") renderSheet(); } } }
@@ -726,7 +761,7 @@ function markBar(){
 $("bar").onclick=e=>{ const b=e.target.closest("button[data-v]"); if(!b) return; const v=b.dataset.v==="list"&&st.receb?"receb":b.dataset.v; setMarking(false); st.rec=false;
   if(v==="map"){ setSheet("peek"); return; }
   st.sel=null; st.view = v==="home" ? (filtering()?"results":"home") : v; setSheet(st.sheet==="peek"?"mid":st.sheet); refresh(); $("sb").scrollTop=0; if(v==="home") $("q").focus({preventScroll:true});
-  if(v==="list"&&st.list.length){ const o=ensureOrder(); if(o.length&&!o.some(s=>s.g===st.g)) showGroup(o[0].g,false); fitRoute(); } };
+  if(v==="list"&&st.list.length){ const o=ensureOrder(); if(o.length&&(st.reg||!o.some(s=>s.g===st.g))) showGroup(o[0].g,false); fitRoute(); } };
 /* arrastar a gaveta: para cima abre, para baixo fecha (cartão de loja, rota, painel) */
 function dismiss(){
   if(st.view==="store"){ voltaUma(); return true; }
@@ -756,19 +791,19 @@ function expandUp(){
 
 /* ---------- abas de prédio/andar e filtro ---------- */
 function renderTabs(){
-  let h="", last=null;
+  let h=REG?`<button class="tab ${st.reg?"on":""}" data-reg role="tab" aria-selected="${st.reg}" tabindex="${st.reg?0:-1}" aria-label="Região, mapa com as ruas">Região</button><span class="sep"></span>`:"", last=null;
   for (const k of MM.groupOrder(G)){
     const g=G[k]; if (last && last!==g.b) h+=`<span class="sep"></span>`;
     const n = filtering() ? g.stores.filter(match).length : 0;
     const ln=g.stores.filter(x=>st.list.includes(x.s)).length;
-    h+=`<button class="tab ${st.g===k?"on":""}" data-g="${k}" role="tab" aria-selected="${st.g===k}" tabindex="${st.g===k?0:-1}" aria-label="${BUILD[g.b].short} · ${FLOORS[g.f].split(" ·")[0]}${n?`, ${n} encontrada${n>1?"s":""}`:""}${ln?`, ${ln} da sua lista`:""}">${BUILD[g.b].short} · ${FLOORS[g.f].split(" ·")[0]}${n?`<b>${n}</b>`:""}${ln?`<i class="lb" title="na sua lista">${ln}</i>`:""}</button>`; last=g.b;
+    h+=`<button class="tab ${foraDe(k)?"":"on"}" data-g="${k}" role="tab" aria-selected="${!foraDe(k)}" tabindex="${foraDe(k)?-1:0}" aria-label="${BUILD[g.b].short} · ${FLOORS[g.f].split(" ·")[0]}${n?`, ${n} encontrada${n>1?"s":""}`:""}${ln?`, ${ln} da sua lista`:""}">${BUILD[g.b].short} · ${FLOORS[g.f].split(" ·")[0]}${n?`<b>${n}</b>`:""}${ln?`<i class="lb" title="na sua lista">${ln}</i>`:""}</button>`; last=g.b;
   }
   $("tabs").innerHTML=h;
   const on=$("tabs").querySelector(".tab.on"); if(on&&on.scrollIntoView) on.scrollIntoView({inline:"center",block:"nearest"});
 }
 $("tabs").addEventListener("keydown",e=>{ if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft") return; const t=[...$("tabs").querySelectorAll(".tab")], i=t.indexOf(document.activeElement); if(i<0) return;
   e.preventDefault(); const n=t[(i+(e.key==="ArrowRight"?1:-1)+t.length)%t.length]; t.forEach(x=>x.tabIndex=-1); n.tabIndex=0; n.focus(); });
-$("tabs").onclick = e => { const t=e.target.closest(".tab"); if(t){ showGroup(t.dataset.g,true); renderSheet(); } };
+$("tabs").onclick = e => { const t=e.target.closest(".tab"); if(!t) return; if("reg" in t.dataset) abreRegiao(); else showGroup(t.dataset.g,true); renderSheet(); };
 const FAC=[["wc","Banheiros"],["caixa","Caixas"],["estac","Estacionamento"]];
 function renderFilter(){
   $("qx").style.display=st.q?"block":"none";
@@ -796,7 +831,7 @@ function goFac(t){
   let best=null;
   list.forEach(({k,m})=>{ const g=G[k], ps={id:-1,g:k,b:g.b,f:g.f,n:nm,cor:"",door:{x:m.x,y:m.y}}; const lg=MM.leg(G,fromPos(),ps,"De onde você está,"); if(!best||lg.m<best.lg.m) best={t,g:k,x:m.x,y:m.y,lg,ps}; });
   st.fac=best; st.sel=null; st.view="fac"; st.seg=null; $("q").value=""; st.q="";
-  if(st.g!==best.g) showGroup(best.g,false);
+  if(foraDe(best.g)) showGroup(best.g,false);
   setSheet("mid"); refresh(); fitRoute(); MM.track("facilidade",{tipo:t});
 }
 /* ---------- onde parei (só neste aparelho) ---------- */
@@ -808,7 +843,7 @@ function goParei(){
   const p=st.parei, g=p&&G[p.g]; if(!g) return;
   const ps={id:-1,g:p.g,b:g.b,f:g.f,n:"o ponto que você guardou",cor:"",door:{x:p.x,y:p.y}};
   st.fac={t:"parei",nome:"Onde parei",g:p.g,x:p.x,y:p.y,lg:MM.leg(G,fromPos(),ps,"De onde você está,"),ps}; st.sel=null; st.view="fac"; st.seg=null; $("q").value=""; st.q="";
-  if(st.g!==p.g) showGroup(p.g,false); setSheet("mid"); refresh(); $("sb").scrollTop=0; fitRoute();
+  if(foraDe(p.g)) showGroup(p.g,false); setSheet("mid"); refresh(); $("sb").scrollTop=0; fitRoute();
 }
 const pareiMapa = p => p.lat!=null ? `<a class="btn sm" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${p.lat.toFixed(6)},${p.lng.toFixed(6)}" target="_blank" rel="noopener">Abrir no Google Maps ${ic("ext")}</a>` : "";
 const pareiOnde = p => { const g=G[p.g], l=MM.laneAt(g,p); return `${BUILD[g.b].short} · ${FLOORS[g.f].split(" ·")[0]}${Math.hypot(p.x-g.entry.x,p.y-g.entry.y)<30?" · entrada":l&&l!=="Outros"?" · "+esc(l):""}`; };
@@ -850,20 +885,20 @@ function viewFac(){
 function prepBg(g){ if(!g||!g.bg||!g.bg.src) return; if(g.bg.src==="planta-real.jpg" && window.innerWidth<600) g.bg.src="planta-real-m.jpg";
   if(/^data:/.test(g.bg.src)) return; const im=new Image(); im.src=g.bg.src; if(im.complete) return;
   $("mapwrap").classList.add("carregando"); const fim=()=>$("mapwrap").classList.remove("carregando"); im.onload=fim; im.onerror=fim; }
-function showGroup(k,doFit){ prepBg(G[k]); st.g=k; renderTabs(); draw(); if(doFit) fit(); const g=G[k]; $("sub").textContent=`${BUILD[g.b].short} · ${FLOORS[g.f].split(" ·")[0]}`; }
+function showGroup(k,doFit){ prepBg(G[k]); st.reg=false; st.g=k; renderTabs(); draw(); if(doFit) fit(); const g=G[k]; $("sub").textContent=`${BUILD[g.b].short} · ${FLOORS[g.f].split(" ·")[0]}`; }
 function selectStore(id,center,notrack){
   cala(); const s=STORES[id]; if(st.view!=="store") st.back=st.view;
   if(!notrack) guardaRec(st.back==="results"?st.q:"",s.s);
   st.sel=id; st.view="store"; st.fac=null; st.legForce=st.legUp=null; st.guia=false; st.deGuia=false; st.step=null; st.rec=false;
   st.card=!lado(); /* no computador o painel lateral já abre com o passo a passo */
-  if (st.g!==s.g) showGroup(s.g,false);
+  if(foraDe(s.g)) showGroup(s.g,false);
   if (st.sheet==="peek"||st.sheet==="full") setSheet("mid"); else markBar();
   draw(); renderSheet(); if(center!==false){ if(st.card) centerOn(s.door.x,s.door.y,340); else fitRoute(); } if(!notrack){ MM.track("loja",{loja:s.s}); foco($("pvgo")||$("back")); }
 }
 /* ---------- um passo por vez ---------- */
 const rotaLoja = () => MM.leg(G,fromPos(),STORES[st.sel],"De onde você está,");
 const semTag = t => { const d=document.createElement("div"); d.innerHTML=t; return d.textContent; };
-function iniciaGuia(){ st.card=false; st.step=0; st.guia=true; const t=rotaLoja().geo[0]; if(t&&t.g!==st.g) showGroup(t.g,false); setSheet("mid"); renderSheet(); draw(); fitRoute();
+function iniciaGuia(){ st.card=false; st.step=0; st.guia=true; const t=rotaLoja().geo[0]; mostraPasso(t); setSheet("mid"); renderSheet(); draw(); fitRoute();
   dizPasso(0); foco($("pnext")); }
 /* a linha do passo se desenha do começo para o fim: mostra o sentido sem precisar ler */
 function desenhaTrecho(){
@@ -875,14 +910,14 @@ function desenhaTrecho(){
 }
 function vaiPasso(i,foco){
   const lg=rotaLoja(), n=lg.steps.length; if(i>=n) return cheguei(); st.step=Math.max(0,i);
-  const t=lg.geo[st.step]; if(t&&t.g!==st.g) showGroup(t.g,false);
+  const t=lg.geo[st.step]; mostraPasso(t);
   const sc=$("sb").scrollTop; renderSheet(); $("sb").scrollTop=sc; draw(); fitTrecho(t); desenhaTrecho();
   dizPasso(st.step);
   const b=st.guia?$(foco):$("sb").querySelector(`[data-step="${st.step}"]`); if(b) (b.disabled?$("pnext"):b).focus({preventScroll:true});
 }
 function todosPassos(){ st.deGuia=st.guia; st.guia=false; setSheet("mid"); renderSheet(); draw(); foco($("sb").querySelector(".stb[aria-current]")||$("back")); }
 /* a pessoa confirma a chegada: a posição passa a ser a porta da loja, e a loja conta como visitada na lista */
-function cheguei(){ const s=STORES[st.sel]; if(st.list.includes(s.s)){ st.visited.add(s.s); saveVis(); st.okey=""; } st.me={g:s.g,x:s.door.x,y:s.door.y,how:"loja"}; saveMe(); if(st.g!==s.g) showGroup(s.g,false); backFromStore(); centerOn(s.door.x,s.door.y); toast("Você chegou: "+s.n,2500); }
+function cheguei(){ const s=STORES[st.sel]; if(st.list.includes(s.s)){ st.visited.add(s.s); saveVis(); st.okey=""; } st.me={g:s.g,x:s.door.x,y:s.door.y,how:"loja"}; saveMe(); if(foraDe(s.g)) showGroup(s.g,false); backFromStore(); centerOn(s.door.x,s.door.y); toast("Você chegou: "+s.n,2500); }
 function viewPasso(){
   const lg=rotaLoja(), n=lg.steps.length, i=st.step=Math.min(st.step||0,n-1), fim=i===n-1, falta=stepsM(lg.steps.slice(i),0);
   $("st").textContent=""; $("sm").innerHTML="";
@@ -898,8 +933,8 @@ function viewPasso(){
    No computador a ficha já é a lista de passos, então volta direto para a tela anterior. */
 function voltaUma(){
   if(lado()||st.card) return backFromStore();
-  if(!st.guia&&st.deGuia){ st.deGuia=false; st.guia=true; if(st.step==null) st.step=0; const t=rotaLoja().geo[st.step]; if(t&&t.g!==st.g) showGroup(t.g,false); setSheet("mid"); renderSheet(); draw(); fitTrecho(t); return foco($("ptodos")); }
-  const s=STORES[st.sel]; st.guia=false; st.deGuia=false; st.step=null; st.card=true; st.legForce=st.legUp=null; if(st.g!==s.g) showGroup(s.g,false);
+  if(!st.guia&&st.deGuia){ st.deGuia=false; st.guia=true; if(st.step==null) st.step=0; const t=rotaLoja().geo[st.step]; mostraPasso(t); setSheet("mid"); renderSheet(); draw(); fitTrecho(t); return foco($("ptodos")); }
+  const s=STORES[st.sel]; st.guia=false; st.deGuia=false; st.step=null; st.card=true; st.legForce=st.legUp=null; if(foraDe(s.g)) showGroup(s.g,false);
   setSheet("mid"); renderSheet(); draw(); centerOn(s.door.x,s.door.y,340); foco($("pvgo"));
 }
 function backFromStore(){ st.deGuia=false; st.sel=null; st.card=false; st.guia=false; st.step=null; st.legForce=st.legUp=null; st.view=st.back==="store"?"home":st.back; if(st.view==="home"&&filtering()) st.view="results"; refresh();
@@ -920,7 +955,7 @@ function moveStop(i,d){ const j=i+d; if(j<0||j>=st.list.length) return; [st.list
 function openCam(s, fromList){
   cala();
   const g=G[s.g], me=fromPos(), same=!!me&&me.g===s.g;
-  if (st.g!==s.g) showGroup(s.g,false);
+  if(foraDe(s.g)) showGroup(s.g,false);
   MM.track("cam",{loja:s.s});
   const order = fromList ? todoList() : [];
   let idx = fromList ? order.findIndex(x=>x.id===s.id) : -1;
@@ -983,7 +1018,7 @@ function aplicaLista(){
 }
 function usaLista(l,falta,junta){
   limpaLink();  st.list=l; st.manual=false; st.okey=""; st.receb=null; lsSet("gallo_manual",false); lsSet("gallo_list",l); st.sel=null; st.view="list";
-  const o=ensureOrder(); if(o.length&&!o.some(s=>s.g===st.g)) showGroup(o[0].g,false); setSheet("mid"); refresh(); fitRoute();
+  const o=ensureOrder(); if(o.length&&(st.reg||!o.some(s=>s.g===st.g))) showGroup(o[0].g,false); setSheet("mid"); refresh(); fitRoute();
   toast(`${junta?"Sua lista agora tem":"Lista recebida:"} ${l.length} loja${l.length>1?"s":""}${falta?`. ${falta} não está${falta>1?"o":""} mais no mapa`:""}.`,3200);
 }
 function viewReceb(){
@@ -1268,7 +1303,7 @@ function aplicaEncontro(h,ev){
 function goEnc(){
   const p=st.enc, g=p&&G[p.g]; if(!g) return; const ps={id:-1,g:p.g,b:g.b,f:g.f,n:"o ponto de encontro",cor:"",door:{x:p.x,y:p.y}};
   st.fac={t:"encontro",nome:"Ponto de encontro",g:p.g,x:p.x,y:p.y,lg:MM.leg(G,fromPos(),ps,"De onde você está,"),ps}; st.sel=null; st.card=false; st.view="fac"; st.seg=null; $("q").value=""; st.q="";
-  if(st.g!==p.g) showGroup(p.g,false); setSheet("mid"); refresh(); $("sb").scrollTop=0; fitRoute();
+  if(foraDe(p.g)) showGroup(p.g,false); setSheet("mid"); refresh(); $("sb").scrollTop=0; fitRoute();
 }
 const atalhoEnc = () => st.enc&&G[st.enc.g]?`<button class="atalho" id="henc">${ic("pessoa")}<span><b>Ir até o ponto de encontro</b><small>${pareiOnde(st.enc)}</small></span>${ic("route")}</button>`:"";
 
@@ -1336,7 +1371,7 @@ window.addEventListener("popstate",e=>{
 document.addEventListener("click",hist);
 function boot(data){
   const keep = st.sel!=null && STORES[st.sel] ? STORES[st.sel].s : null;
-  const was = booted ? {view:st.view, g:st.g, card:st.card, guia:st.guia, deGuia:st.deGuia, step:st.step, share:st.share, fac:st.fac, nota:document.activeElement&&document.activeElement===$("pnota")} : null; booted=true;
+  const was = booted ? {reg:st.reg, view:st.view, g:st.g, card:st.card, guia:st.guia, deGuia:st.deGuia, step:st.step, share:st.share, fac:st.fac, nota:document.activeElement&&document.activeElement===$("pnota")} : null; booted=true;
   INFO={src:data.src,date:data.date};
   if (data.layouts && data.layouts.predios) for(const k in data.layouts.predios) if(BUILD[k] && !BUILD[k].cal) Object.assign(BUILD[k],data.layouts.predios[k]);
   const b=MM.build(data.stores,data.layouts); STORES=b.stores; G=b.G;
@@ -1346,7 +1381,7 @@ function boot(data){
   st.g = was && G[was.g] ? was.g : st.me ? st.me.g : (G["shopping|T"]?"shopping|T":MM.groupOrder(G)[0]);
   match=MM.matcher(STORES,st.q,st.seg);
   $("v3").classList.toggle("on",st.v3); $("v3").textContent=st.v3?"2D":"3D"; $("mapwrap").classList.toggle("v3",st.v3);
-  showGroup(st.g,false); refresh(); requestAnimationFrame(()=>{ if(!was) initialView(); else relod(); applyHash(); applyLink(keep); aplicaLista();
+  showGroup(st.g,false); refresh(); requestAnimationFrame(()=>{ if(!was) initialView(); else relod(); applyHash(); applyLink(keep); aplicaLista(); if(was&&was.reg&&!keep) abreRegiao();
     /* recarga dos dados: volta à tela que a pessoa estava usando */
     if(!was) return;
     const loja=was.view==="store"||(was.view==="share"&&was.share&&was.share.back==="store");
@@ -1357,7 +1392,7 @@ function boot(data){
 }
 /* visão inicial: perto do usuário ou da entrada, já legível (o botão ⤢ mostra o andar inteiro) */
 function initialView(){
-  const g=G[st.g]; if(!g) return;
+  const g=G[st.g]; if(!g) return; if(st.reg) return fit();
   /* loja aberta (link ?loja= ou recarga dos dados): mantém o mapa nela */
   if (st.view==="store" && st.sel!=null && STORES[st.sel]){ const s=STORES[st.sel]; return st.card ? centerOn(s.door.x,s.door.y,340) : fitRoute(); }
   if (filtering()) return fit();

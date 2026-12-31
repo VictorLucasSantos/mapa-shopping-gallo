@@ -14,7 +14,7 @@
     Object.assign(st, { sel: null, card: false, guia: false, step: null, share: null, receb: null, fac: null, q: "", seg: null, list: [], manual: false, okey: "", parei: null, pnota: "", fav: [], enc: null, voz: false, rec: false, more: 60, view: "home", back: "home", legForce: null, me: inicio });
     st.visited.clear(); $("q").value = ""; try { document.activeElement.blur(); } catch (e) {}
     st.rot = -30; if (st.v3) setV3(false);
-    setSheet("mid"); const k = inicio ? inicio.g : piso; if (st.g !== k) showGroup(k, false);
+    setSheet("mid"); const k = inicio ? inicio.g : piso; if (foraDe(k)) showGroup(k, false);
     refresh(true); fit(); $("sb").scrollTop = 0; $("hint").style.display = "none";
   }
   let piso = null;
