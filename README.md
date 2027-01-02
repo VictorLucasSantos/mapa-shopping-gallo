@@ -58,6 +58,13 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 
 ## Novidades
 
+### Painel: lojas, estatísticas e visual (cache v26)
+
+- **Lojas:** filtros com contagem (boxes vagos, sem WhatsApp, sem produtos, sem lojista, em destaque), "Mostrar mais", "Baixar planilha" (preencha e reimporte), confirmação antes de marcar vago ou ocupado, e edição no topo com "Fechar".
+- **Estatísticas:** gráfico com todos os dias do período, datas e maior dia.
+- **Planta:** "Remover imagem" e "Detectar formas" só aparecem com imagem de fundo; "Voltar ao esquemático", só com planta personalizada.
+- Visual igual ao do site (fonte Archivo, placa chapada, cantos retos); abas e "Editar" funcionam pelo teclado.
+
 ### Painel revisto (cache v25)
 
 - Editor de planta: nomes das lojas legíveis e sem sobreposição (apareciam como tarjas pretas). O desenho vem do `core.js`: ao mudar cor ou classe do mapa, confira também o `admin.html`.

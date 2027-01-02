@@ -5,41 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Painel · Mapa Shopping Gallo</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f1ee;--panel:#fff;--ink:#2a1519;--mut:#7a5a60;--line:#eadad7;--acc:#b8283f;--acc2:#6b1c2b;--corr:#efe3df;--store:#fff;--me:#1a73e8;--glass:#fff;--halo:#fff;--sign:#3a0f19;--lst:#c2410c}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#f4f3f5;--panel:#fff;--ink:#2a1519;--mut:#6f4f55;--line:#eadad7;--acc:#b8283f;--acc2:#6b1c2b;--corr:#efe3df;--store:#fff;--me:#1a73e8;--glass:#fff;--halo:#fff;--sign:#3a0f19;--lst:#c2410c;--gold:#f0b429;--r:3px;--f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,sans-serif}
-header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(135deg,#6b1c2b,#3a0f19);color:#fff;border-bottom:3px solid #ff8a1e}header .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
-.logo{width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
-h1{font-size:15px;margin:0;font-weight:900;text-transform:uppercase}h1 small{display:block;font-size:11.5px;color:#f3d6da;font-weight:500;text-transform:none}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f)}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--sign);color:#fff;border-bottom:4px solid var(--gold)}header .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.logo{width:30px;height:30px;border-radius:var(--r);background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+h1{font-size:18px;line-height:1.15;margin:0;font-weight:850;font-stretch:72%;text-transform:uppercase}h1 small{display:block;font-size:11.5px;color:#f3d6da;font-weight:500;text-transform:none;font-stretch:100%;overflow-wrap:anywhere}
 header .r{margin-left:auto;display:flex;gap:6px;align-items:center}
-nav{display:flex;gap:6px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
-.tab{flex:none;font-size:13px;font-weight:700;padding:7px 11px;border-radius:8px;cursor:pointer;color:var(--mut);border:1px solid transparent}
-.tab.on{color:#fff;background:#6b1c2b;border-color:#6b1c2b}
+nav{display:flex;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{flex:none;font:inherit;font-size:14px;font-weight:700;padding:15px 12px 11px;border:0;border-bottom:4px solid transparent;background:none;cursor:pointer;color:var(--mut)}
+.tab.on{color:var(--ink);font-weight:800;border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--me);outline-offset:-2px}
 main{padding:12px;max-width:920px;margin:0 auto}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-h2{font-size:16px;margin:0 0 8px}h3{font-size:13px;margin:14px 0 6px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+h2{font-size:19px;font-weight:850;font-stretch:72%;margin:0 0 8px}h3{font-size:13px;margin:14px 0 6px}
 label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 4px}
-input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],textarea,select{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],textarea,select{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink)}
 textarea{min-height:76px;resize:vertical}
-.btn{font:inherit;font-size:13px;font-weight:800;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-block}
+.btn{font:inherit;font-size:13px;font-weight:800;padding:14px 12px;border-radius:var(--r);border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-block}
 .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.d{color:var(--acc)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .mut{color:var(--mut);font-size:12.5px;line-height:1.45}
 .msg{font-size:13px;font-weight:700;margin-top:8px}.msg.ok{color:#1b7f43}.msg.er{color:var(--acc)}
-.item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.item .n{font-weight:700;font-size:14px}.item .l{font-size:12px;color:var(--mut)}.item .btn{white-space:nowrap}.item .go{white-space:nowrap;font-size:11px;font-weight:800;color:var(--acc2)}
+.item{content-visibility:auto;contain-intrinsic-size:auto 56px;display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.item .n{font-weight:700;font-size:14px}.item .l{font-size:12px;color:var(--mut)}.item .btn{white-space:nowrap}.item .go{white-space:nowrap;border:0;background:none;padding:12px 4px;cursor:pointer;font:inherit;font-size:13px;font-weight:800;color:var(--acc2)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:var(--mut);font-weight:700}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px}.kpi b{display:block;font-size:26px;font-weight:850;font-stretch:72%;color:var(--ink)}.kpi span{font-size:12px;color:var(--mut);font-weight:700}
 .bars{display:flex;align-items:flex-end;gap:2px;height:90px;margin-top:6px}
-.bars div{flex:1;background:var(--acc2);border-radius:3px 3px 0 0;min-height:2px}
+.bars div{flex:1;background:var(--acc2);}
+.bars .pico{background:var(--gold)}.eixo{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px;font-size:12px;color:var(--mut)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.filtros select{flex:1;min-width:170px;width:auto}
 .rank div{display:flex;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--line)}.rank b{margin-left:auto}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-#edwrap{position:relative;height:56vh;min-height:320px;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none;background:#fbf8f3}
+#edwrap{position:relative;height:56vh;min-height:320px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;touch-action:none;background:#fbf8f3}
 #ed{width:100%;height:100%;display:block;user-select:none}
 #edwrap.t-link,#edwrap.t-marco{cursor:crosshair}
-.zb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}.zb button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.92);font-size:20px;font-weight:800;color:var(--ink)}
+.zb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}.zb button{width:44px;height:44px;border-radius:var(--r);border:1px solid var(--line);background:rgba(255,255,255,.92);font-size:20px;font-weight:800;color:var(--ink)}
 .btn:disabled{opacity:.4;cursor:default}.btn.chipm.on{background:#ffe9d6;border-color:#e65100}
 #ed .hd{stroke-width:3px}
 /* lojas no editor: o core.js desenha ícone (.cm) e placa com nome (.pl); aqui só um aparece, e nunca um em cima do outro (rotulos) */
@@ -47,13 +50,15 @@ textarea{min-height:76px;resize:vertical}
 #ed .tint{opacity:.2}#ed .marcada :is(.zi,.zl,.zn){display:none}
 #ed .mk .pl rect:first-child{stroke:var(--ink)}#ed .mk .pin{transform:scale(var(--ps,1))}
 #edwrap.t-poly,#edwrap.t-rect,#edwrap.t-door{cursor:crosshair}
-.chipu{display:inline-block;margin:2px 4px 2px 0;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}
+.chipu{display:inline-block;margin:2px 4px 2px 0;padding:10px;border-radius:var(--r);border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}
 .chipu.on{background:#ffe9d6;border-color:#e65100}
 #dfin{margin-left:8px}
 .qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .qr{background:#fff;border:1px solid #222;border-radius:10px;padding:10px;text-align:center;break-inside:avoid}
 .qr svg,.qr img{width:100%;height:auto;max-width:170px}
 .qr b{display:block;font-size:14px;margin-top:4px}.qr span{display:block;font-size:11px;color:#444}
+header .btn{white-space:nowrap}.qr{border-radius:var(--r)}
+@media(max-width:600px){#tb{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#tb>*{flex:none}#mhint{min-height:0!important}header .btn{padding:14px 9px}}
 .hide{display:none!important}
 @media print{header,nav,.noprint{display:none!important}main{max-width:none;padding:0}.box{border:0;padding:0}body{background:#fff}.qrs{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -81,15 +86,15 @@ textarea{min-height:76px;resize:vertical}
 
   <!-- lojas (admin) -->
   <section class="hide" id="v-lojas">
+    <div id="lform"></div>
     <div class="box"><h2>Lojas e boxes</h2><input type="search" id="lq" placeholder="Buscar loja por nome, via ou número">
-      <div class="row" style="margin:8px 0 0"><label style="margin:0"><input type="checkbox" id="lvagas"> Somente boxes vagos</label><button class="btn" id="lnew" style="margin-left:auto">＋ Novo box vago</button></div>
+      <div class="row" style="margin:8px 0 0"><select id="lf" aria-label="Filtrar lojas" style="flex:1;min-width:190px;width:auto"></select><button class="btn" id="lcsv">Baixar planilha</button><button class="btn" id="lnew">Novo box vago</button></div>
       <div id="nform" class="hide" style="margin-top:8px"><label>Endereço do box (mesmo formato das lojas: Via – Piso (Loja))</label><input type="text" id="nloc" placeholder="Rua 03 – Térreo (Loja 125)"><label>Informações para o interessado (opcional)</label><input type="text" id="ninfo" maxlength="300" placeholder="Ex.: 12 m², esquina, 2 vagas de estoque"><div class="row"><button class="btn p" id="nsave">Criar box vago</button></div><div class="msg" id="nmsg"></div></div>
       <div id="llist"></div></div>
-    <div id="lform"></div>
-    <div class="box"><h2>Dados de exemplo</h2><p class="mut" style="margin-top:0">Carrega no banco as lojas da Shopping Gallo (nome, segmentos e endereço) para demonstrar o sistema. Lojas que já existem <b>não são alteradas</b>.</p>
-      <div class="row"><button class="btn" id="demo">Carregar lojas de exemplo da Shopping Gallo</button></div><div class="msg" id="demomsg"></div></div>
+    <div class="box"><h2>Dados de exemplo</h2><p class="mut" style="margin-top:0">Carrega no banco as lojas do Shopping Gallo (nome, segmentos e endereço) para demonstrar o sistema. Lojas que já existem <b>não são alteradas</b>.</p>
+      <div class="row"><button class="btn" id="demo">Carregar lojas de exemplo do Shopping Gallo</button></div><div class="msg" id="demomsg"></div></div>
     <div class="box"><h2>Importar planilha (CSV)</h2>
-      <p class="mut" style="margin-top:0">Exporte do Excel/Google Sheets como CSV (separador vírgula ou ponto e vírgula). Colunas aceitas: <b>nome, localizacao, categorias, produtos, descricao, whatsapp, instagram, promo, destaque, status</b> (status: <i>vaga</i> ou <i>ocupada</i>) e, opcionalmente, <b>slug</b>. Lojas já existentes (mesmo slug) são atualizadas e células vazias não apagam dados.</p>
+      <p class="mut" style="margin-top:0">Para preencher WhatsApp e produtos de muitas lojas: use <b>Baixar planilha</b> acima, complete as colunas e importe aqui. Exporte do Excel/Google Sheets como CSV (separador vírgula ou ponto e vírgula). Colunas aceitas: <b>nome, localizacao, categorias, produtos, descricao, whatsapp, instagram, promo, destaque, status</b> (status: <i>vaga</i> ou <i>ocupada</i>) e, opcionalmente, <b>slug</b>. Lojas já existentes (mesmo slug) são atualizadas e células vazias não apagam dados.</p>
       <div class="row"><input type="file" id="csvf" accept=".csv,text/csv" style="flex:1"><a class="btn" id="csvmodel" download="modelo-lojas.csv">Baixar modelo</a></div>
       <div id="csvprev" class="mut" style="margin-top:8px"></div><div class="row"><button class="btn p hide" id="csvgo">Importar</button></div><div class="msg" id="csvmsg"></div></div>
   </section>
@@ -192,6 +197,7 @@ async function setSession(s) {
   $("out").classList.remove("hide"); $("auth").classList.add("hide"); showApp();
 }
 $("login").onclick = async () => { const { error } = await sb.auth.signInWithPassword({ email: $("em").value.trim(), password: $("pw").value }); if (error) msg($("amsg"), "Não foi possível entrar: " + error.message); };
+$("em").onkeydown = $("pw").onkeydown = e => { if (e.key === "Enter") $("login").click(); };
 $("signup").onclick = async () => {
   if ($("pw").value.length < 8) return msg($("amsg"), "Use uma senha com pelo menos 8 caracteres.");
   const { data, error } = await sb.auth.signUp({ email: $("em").value.trim(), password: $("pw").value });
@@ -204,12 +210,12 @@ $("out").onclick = () => sb.auth.signOut();
 const TABS = { minha: "Minha loja", lojas: "Lojas", stats: "Estatísticas", planta: "Planta", qr: "QR Codes" };
 function showApp() {
   const list = papel === "admin" ? ["lojas", "stats", "planta", "qr"] : papel === "local" ? ["planta", "qr"] : ["minha"];
-  $("tabs").innerHTML = list.map(t => `<span class="tab" data-t="${t}">${TABS[t]}</span>`).join(""); $("tabs").classList.remove("hide");
+  $("tabs").innerHTML = list.map(t => `<button class="tab" data-t="${t}">${TABS[t]}</button>`).join(""); $("tabs").classList.remove("hide");
   go(list[0]);
 }
 $("tabs").onclick = e => { const t = e.target.closest(".tab"); if (t) go(t.dataset.t); };
 function go(t) {
-  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.t === t));
+  document.querySelectorAll(".tab").forEach(x => { x.classList.toggle("on", x.dataset.t === t); x.setAttribute("aria-current", x.dataset.t === t ? "page" : "false"); });
   for (const k in TABS) $("v-" + k).classList.toggle("hide", k !== t);
   ({ minha: loadMinha, lojas: loadLojas, stats: loadStats, planta: openPlanta, qr: openQR })[t]();
 }
@@ -266,20 +272,38 @@ async function loadLojas() {
   if (error) return $("llist").innerHTML = `<div class="msg er">${esc(error.message)}</div>`;
   ALL = data; listLojas();
 }
+const FILTROS = { todas: ["Todas as lojas", () => true], vaga: ["Boxes vagos", x => x.status === "vaga"], zap: ["Sem WhatsApp", x => x.status !== "vaga" && !x.whatsapp], prod: ["Sem produtos", x => x.status !== "vaga" && !x.produtos], dono: ["Sem lojista vinculado", x => x.status !== "vaga" && !x.owner], dest: ["Em destaque", x => x.destaque] };
+let mostra = 30;
 function listLojas() {
-  const q = MM.norm($("lq").value).trim();
-  const so = $("lvagas").checked, r = ALL.filter(x => (!so || x.status === "vaga") && (!q || MM.norm(x.nome + " " + x.localizacao).includes(q))).slice(0, 30);
-  $("llist").innerHTML = r.map(x => `<div class="item" data-s="${esc(x.slug)}"><div><div class="n">${x.status === "vaga" ? "🔑 " : ""}${x.destaque ? "★ " : ""}${esc(x.nome)}</div><div class="l">${esc(x.localizacao)}${x.owner ? " · lojista vinculado" : ""}</div></div><button class="btn" data-q="${esc(x.slug)}" style="margin-left:auto">${x.status === "vaga" ? "Marcar ocupado" : "Marcar vago"}</button><span class="go">Editar →</span></div>`).join("")
-    + `<div class="mut" style="margin-top:8px">${ALL.length} lojas no banco (${ALL.filter(x => x.status === "vaga").length} vagas)${q || so ? "" : " — mostrando as 30 primeiras; use a busca"}.</div>`;
+  const q = MM.norm($("lq").value).trim(), f = $("lf").value || "todas";
+  $("lf").innerHTML = Object.entries(FILTROS).map(([k, [n, t]]) => `<option value="${k}" ${k === f ? "selected" : ""}>${n} (${ALL.filter(t).length})</option>`).join("");
+  const l = ALL.filter(x => FILTROS[f][1](x) && (!q || MM.norm(x.nome + " " + x.localizacao).includes(q))), r = l.slice(0, mostra);
+  $("llist").innerHTML = r.map(x => `<div class="item" data-s="${esc(x.slug)}"><div><div class="n">${x.status === "vaga" ? "🔑 " : ""}${x.destaque ? "★ " : ""}${esc(x.nome)}</div><div class="l">${esc(x.localizacao)}${x.owner ? " · lojista vinculado" : ""}</div></div><button class="btn" data-q="${esc(x.slug)}" style="margin-left:auto">${x.status === "vaga" ? "Marcar ocupado" : "Marcar vago"}</button><button class="go" aria-label="Editar ${esc(x.nome)}">Editar</button></div>`).join("")
+    + `<div class="row"><span class="mut">${l.length ? `Mostrando ${r.length} de ${l.length}.` : "Nenhuma loja encontrada."}</span>${l.length > r.length ? '<button class="btn" id="lmais">Mostrar mais</button>' : ""}</div>`;
+  if ($("lmais")) $("lmais").onclick = () => { mostra += 60; listLojas(); const p = $("llist").querySelectorAll(".item .go")[r.length]; if (p) p.focus({ preventScroll: true }); };
 }
-$("lq").oninput = listLojas; $("lvagas").onchange = listLojas;
+$("lq").oninput = $("lf").onchange = () => { mostra = 30; listLojas(); };
+/* edição: abre no topo da aba; fechar volta para a loja na lista */
+let mexeu = false;
+function fechaForm() { const s = $("lform").firstElementChild && $("lform").firstElementChild.dataset.slug; $("lform").innerHTML = ""; mexeu = false; const it = s && [...$("llist").querySelectorAll(".item")].find(x => x.dataset.s === s); if (it) { it.scrollIntoView({ block: "center" }); it.querySelector(".go").focus({ preventScroll: true }); } }
+$("lform").oninput = e => { if (e.target.dataset.f !== "email") mexeu = true; };
 $("llist").onclick = async e => {
   const qb = e.target.closest("[data-q]");
   if (qb) { e.stopPropagation(); const r = ALL.find(x => x.slug === qb.dataset.q), st = r.status === "vaga" ? "ocupada" : "vaga";
+    if (!confirm(st === "vaga" ? `Marcar "${r.nome}" como box vago? Ele aparece na hora para todos como disponível para locação.` : `Marcar "${r.nome}" como ocupado? Ele sai na hora da lista de boxes disponíveis.`)) return;
     const { data, error } = await sb.from("lojas").update({ status: st }).eq("slug", r.slug).select();
     if (error || !data || !data.length) return alert("Não foi possível alterar: " + (error ? error.message : "sem permissão")); Object.assign(r, data[0]); return listLojas(); }
-  const it = e.target.closest(".item"); if (!it) return; const r = ALL.find(x => x.slug === it.dataset.s); $("lform").innerHTML = formHTML(r, true); $("lform").scrollIntoView({ behavior: "smooth" }); };
-$("lform").onclick = e => formAct(e, true, async row => { if (row) { const i = ALL.findIndex(x => x.slug === row.slug); if (i >= 0) ALL[i] = row; } else await loadLojas(); listLojas(); });
+  const it = e.target.closest(".item"); if (!it) return; if (mexeu && !confirm("A loja aberta tem mudanças não salvas. Descartar e abrir outra?")) return;
+  const r = ALL.find(x => x.slug === it.dataset.s); mexeu = false; $("lform").innerHTML = formHTML(r, true); $("lform").querySelector('[data-act="save"]').insertAdjacentHTML("afterend", '<button class="btn" id="lfecha">Fechar</button>');
+  $("lfecha").onclick = () => { if (!mexeu || confirm("Fechar sem salvar as mudanças?")) fechaForm(); }; $("lform").scrollIntoView({ block: "start" }); $("lform").querySelector("[data-f]").focus({ preventScroll: true }); };
+/* planilha com tudo que já está cadastrado: preenche-se fora e volta pelo "Importar planilha" (a coluna slug liga cada linha à loja) */
+const CSV_SAI = ["slug", "nome", "localizacao", "categorias", "produtos", "descricao", "whatsapp", "instagram", "promo", "destaque", "status"];
+function csvTexto(l) {
+  const c = v => { v = String(v == null ? "" : v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; /* o Excel leria como fórmula; a importação tira o apóstrofo */ return /[";\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return "\ufeff" + [CSV_SAI.join(";")].concat(l.map(x => CSV_SAI.map(k => c(k === "categorias" ? (x[k] || []).join(", ") : k === "destaque" ? (x[k] ? "sim" : "nao") : x[k])).join(";"))).join("\r\n") + "\r\n";
+}
+$("lcsv").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csvTexto(ALL)], { type: "text/csv;charset=utf-8" })); a.download = "lojas-shopping-gallo.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+$("lform").onclick = e => formAct(e, true, async row => { if (row) { mexeu = false; const i = ALL.findIndex(x => x.slug === row.slug); if (i >= 0) ALL[i] = row; } else await loadLojas(); listLojas(); });
 
 /* ---------- dados de exemplo ---------- */
 $("demo").onclick = async () => {
@@ -328,7 +352,7 @@ function csvToRows(txt) {
   if (!head.includes("localizacao")) throw new Error("Falta a coluna “localizacao” (endereço oficial: Via – Piso (Loja)).");
   const byslug = new Map(ALL.map(x => [x.slug, x])), seen = new Set(), out = [], errs = [];
   rows.slice(1).forEach((cells, i) => {
-    const o = {}; head.forEach((k, j) => { if (k && (cells[j] || "").trim()) o[k] = cells[j].trim(); });
+    const o = {}; head.forEach((k, j) => { if (k && (cells[j] || "").trim()) o[k] = cells[j].trim().replace(/^'(?=[=+\-@])/, ""); });
     const vaga = "status" in o ? yes(o.status) : null, n = i + 2;
     if (!o.localizacao) return errs.push(`linha ${n}: sem localizacao`);
     if (!o.nome && vaga !== true) return errs.push(`linha ${n}: sem nome`);
@@ -370,18 +394,25 @@ $("csvgo").onclick = async () => {
 
 /* ---------- estatísticas ---------- */
 $("dias").onchange = loadStats;
+const dm = s => s.slice(8, 10) + "/" + s.slice(5, 7);
+/* todos os dias do período, inclusive os sem visita */
+function diasDe(l, n) {
+  const m = new Map(l.map(x => [x.dia, x.n])), iso = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date()), fim = Date.parse(iso + "T12:00:00Z"), r = [];
+  for (let i = n - 1; i >= 0; i--) { const d = new Date(fim - i * 864e5).toISOString().slice(0, 10); r.push({ dia: d, n: m.get(d) || 0 }); }
+  return r;
+}
 async function loadStats() {
   const el = $("sbody"); el.textContent = "Carregando…";
   const { data: d, error } = await sb.rpc("estatisticas", { p_dias: +$("dias").value });
   if (error) return el.innerHTML = `<span class="msg er">${esc(error.message)}</span>`;
-  const t = d.totais || {}, max = Math.max(1, ...d.por_dia.map(x => x.n));
+  const t = d.totais || {}, dias = diasDe(d.por_dia, +$("dias").value), max = Math.max(1, ...dias.map(x => x.n)), pico = dias.find(x => x.n === max);
   const rank = (title, arr, empty) => `<div><h3>${title}</h3><div class="rank">${arr.length ? arr.map(x => `<div><span>${esc(x.k)}</span><b>${x.n}</b></div>`).join("") : `<div class="mut">${empty}</div>`}</div></div>`;
   el.innerHTML = `<div class="kpis">
       <div class="kpi"><b>${d.visitantes}</b><span>visitantes</span></div><div class="kpi"><b>${t.abrir || 0}</b><span>aberturas do app</span></div>
       <div class="kpi"><b>${t.busca || 0}</b><span>buscas</span></div><div class="kpi"><b>${t.loja || 0}</b><span>lojas abertas</span></div>
       <div class="kpi"><b>${t.qr || 0}</b><span>QR Codes lidos</span></div><div class="kpi"><b>${t.whats || 0}</b><span>cliques no WhatsApp</span></div><div class="kpi"><b>${t.cam || 0}</b><span>usos do Navegar</span></div>
       <div class="kpi"><b>${t.link || 0}</b><span>aberturas por link direto</span></div><div class="kpi"><b>${t.locacao || 0}</b><span>interesses em boxes vagos</span></div></div>
-    <h3>Visitantes por dia</h3><div class="bars">${d.por_dia.map(x => `<div title="${x.dia}: ${x.n}" style="height:${Math.round(x.n / max * 100)}%"></div>`).join("") || '<span class="mut">Sem dados ainda.</span>'}</div>
+    <h3>Visitantes por dia</h3>${d.por_dia.length ? `<div class="bars" role="img" aria-label="Visitantes por dia, de ${dm(dias[0].dia)} a ${dm(dias[dias.length - 1].dia)}. Maior dia: ${dm(pico.dia)}, com ${pico.n}.">${dias.map(x => `<div class="${x === pico ? "pico" : ""}" title="${dm(x.dia)}: ${x.n}" style="height:${Math.round(x.n / max * 100)}%${x.n ? "" : ";min-height:0"}"></div>`).join("")}</div><div class="eixo"><span>${dm(dias[0].dia)}</span><span>Maior dia: <b>${dm(pico.dia)}, ${pico.n}</b></span><span>${dm(dias[dias.length - 1].dia)}</span></div>` : '<div class="mut">Sem dados ainda.</div>'}
     <div class="cols">${rank("Lojas mais procuradas", d.top_lojas, "Sem dados.")}${rank("O que mais buscam", d.top_buscas, "Sem dados.")}
       ${rank("Buscas sem resultado (demanda não atendida)", d.sem_resultado, "Nenhuma.")}${rank("Interesse em boxes vagos (leads)", d.locacao || [], "Sem dados.")}${rank("Cliques no WhatsApp por loja", d.whats, "Sem dados.")}${rank("QR Codes mais lidos", d.qr, "Sem dados.")}</div>`;
 }
@@ -431,7 +462,7 @@ $("mt").onchange = () => setTool("marco");
 $("sk").onchange = () => { if (ed.tool !== "poly" && ed.tool !== "rect") setTool("poly"); };
 function fixHandles(vb) {
   vb = vb || pz.vb(); const k = vb.w / ($("edwrap").clientWidth || 360);
-  document.querySelectorAll("#ed .hd").forEach(c => c.setAttribute("r", Math.max(4, (c.classList.contains("hm") ? 6 : c.classList.contains("hv") ? 8.5 : 12) * k).toFixed(1)));
+  document.querySelectorAll("#ed .hd").forEach(c => c.setAttribute("r", Math.max(4, (c.classList.contains("hm") ? 6 : c.classList.contains("hv") ? 8.5 : Math.max(6, Math.min(12, 14 / k))) * k).toFixed(1))); /* de longe as pontas encolhem para não cobrir as lojas */
   rotulos(k);
 }
 /* de perto, placa com o nome se couber (senão vale o nome escrito na própria loja); de longe, só o ícone onde couber */
@@ -448,7 +479,7 @@ function rotulos(k) {
 function preview() {
   const b = MM.build(RAW, Object.assign({}, LAY, { [ed.key]: ed.lay })); ed.g = b.G[ed.key];
   $("ed").innerHTML = MM.draw(ed.g, { edit: true, selSeg: ed.sel, qr: MM.qrPoints(ed.g), draft: ed.draft });
-  unassigned();
+  unassigned(); $("rmbg").classList.toggle("hide", !ed.lay.bg); $("detect").classList.toggle("hide", !ed.lay.bg); $("preset").classList.toggle("hide", !built.G[ed.key].custom);
   if (ed.start) $("ed").insertAdjacentHTML("beforeend", `<circle class="hd" cx="${ed.start.x}" cy="${ed.start.y}" r="8" fill="#e65100" stroke="#fff" stroke-width="3" pointer-events="none"/>`);
   fixHandles();
 }
