@@ -58,6 +58,10 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 
 ## Novidades
 
+### Painel: componentes do site (cache v27)
+
+O painel usa os mesmos componentes do mapa: placa com o número do box (calculada por `MM.refOf`), chips de filtro com contagem, campo de busca, abas com a atual em dourado, botões, comandos de zoom e ícones de traço no lugar dos emojis. Os ícones ficam em `ICO`, no `admin.html`; os de marco vêm de `MM.MTI`.
+
 ### Painel: lojas, estatísticas e visual (cache v26)
 
 - **Lojas:** filtros com contagem (boxes vagos, sem WhatsApp, sem produtos, sem lojista, em destaque), "Mostrar mais", "Baixar planilha" (preencha e reimporte), confirmação antes de marcar vago ou ocupado, e edição no topo com "Fechar".

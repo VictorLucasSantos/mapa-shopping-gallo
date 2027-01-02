@@ -7,7 +7,7 @@
 <title>Painel · Mapa Shopping Gallo</title>
 <style>
 @font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--bg:#f4f3f5;--panel:#fff;--ink:#2a1519;--mut:#6f4f55;--line:#eadad7;--acc:#b8283f;--acc2:#6b1c2b;--corr:#efe3df;--store:#fff;--me:#1a73e8;--glass:#fff;--halo:#fff;--sign:#3a0f19;--lst:#c2410c;--gold:#f0b429;--r:3px;--f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{--bg:#f4f3f5;--panel:#fff;--ink:#2a1519;--mut:#6f4f55;--line:#eadad7;--acc:#b8283f;--acc2:#6b1c2b;--corr:#efe3df;--store:#fff;--me:#1a73e8;--glass:#fff;--halo:#fff;--sign:#3a0f19;--lst:#c2410c;--gold:#f0b429;--r:3px;--ok:#0b7a3b;--chip:#f4e8e5;--gold-ink:#7a5200;--f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f)}
 header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--sign);color:#fff;border-bottom:4px solid var(--gold)}header .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
@@ -59,14 +59,47 @@ textarea{min-height:76px;resize:vertical}
 .qr b{display:block;font-size:14px;margin-top:4px}.qr span{display:block;font-size:11px;color:#444}
 header .btn{white-space:nowrap}.qr{border-radius:var(--r)}
 @media(max-width:600px){#tb{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#tb>*{flex:none}#mhint{min-height:0!important}header .btn{padding:14px 9px}}
+/* componentes iguais aos do site (index.html): placa, chip, busca, abas, botões, comandos do mapa e ícones de traço */
+svg.i,.gi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{color:inherit;cursor:pointer}
+header{border-bottom:0;gap:2px;padding:10px 12px 6px}h1{font-stretch:66%}.logo{width:40px;height:40px;border-radius:4px;margin-right:8px;flex:none}img.logo{background:#6b1c2b;padding:3px;object-fit:contain}.logo.fb{font-weight:900;font-size:16px}
+h1{font-size:20px;line-height:1;min-width:0}h1 b{color:var(--gold);font-weight:inherit;margin-left:5px}h1 small{font-size:12.5px;line-height:1.3;margin-top:3px}
+header .btn,header .btn:hover{background:transparent}header .btn:hover{background:rgba(255,255,255,.12)}
+nav{background:var(--sign);border:0;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+.tab{font-size:15px;font-weight:600;font-stretch:85%;min-height:46px;padding:0 14px;border:0;color:#fff}.tab:hover{background:rgba(255,255,255,.1)}.tab.on{background:var(--gold);color:var(--sign);font-weight:800}
+.tab:focus-visible,header :focus-visible{outline-color:#fff;outline-offset:-3px}.tab.on:focus-visible{outline-color:var(--sign)}
+main{padding:12px 12px 28px}.box{border:0;padding:16px}h2{font-size:25px;line-height:1.1;margin-bottom:10px}h3{font-size:20px;font-weight:850;font-stretch:72%;margin:26px 0 6px;color:var(--ink)}
+label{font-size:13.5px;color:var(--ink);margin:12px 0 4px}.mut,.msg{font-size:14px}.msg.ok{color:var(--ok)}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],textarea,select{font-size:16px;min-height:46px;padding:0 12px;border-color:var(--mut)}textarea{padding:10px 12px;line-height:1.4}
+input[type=checkbox],input[type=range]{accent-color:var(--acc)}input[type=checkbox]{width:20px;height:20px;margin:0;flex:none}
+label.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin:6px 0 0;font-size:15px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 14px;border:0;background:var(--chip);font-size:15px;font-weight:650;line-height:1.2;text-align:center;transition:background .15s}
+.btn:hover{background:color-mix(in srgb,var(--chip) 90%,var(--ink))}.btn .i{width:18px;height:18px}.btn.p,.btn.p:hover{background:var(--acc);font-weight:750}.btn.p:hover{filter:brightness(1.08)}
+label.btn{margin:0;color:var(--ink)}.btn.ic{width:48px;padding:0}
+.search{position:relative}.search input{height:50px;min-height:50px;font-size:17px;font-weight:500;padding-left:46px}.search .i{position:absolute;left:14px;top:14px;width:22px;height:22px;color:var(--mut);pointer-events:none}.search:focus-within .i{color:var(--acc)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0 2px}.chips::-webkit-scrollbar{display:none}.chips.q{flex-wrap:wrap;overflow:visible}
+.chip{font:inherit;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:var(--r);border:0;background:var(--chip);color:var(--ink);font-size:14.5px;font-weight:600;white-space:nowrap;transition:background .15s}.chip:hover{background:color-mix(in srgb,var(--chip) 90%,var(--ink))}
+.chip b{font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}.chip .i{width:18px;height:18px;color:var(--acc2)}.chip.on{background:var(--sign);color:#fff}.chip.on :is(b,.i){color:inherit}
+.par{display:inline-flex}.par .chip{border-radius:var(--r) 0 0 var(--r)}.par .chip+.chip{border-radius:0 var(--r) var(--r) 0;padding:0 11px;margin-left:1px}
+.ref{flex:none;width:76px;line-height:1}.ref b{display:block;font-size:19px;font-weight:800;font-stretch:72%;background:var(--sign);color:#fff;padding:9px 4px;border-radius:var(--r);text-align:center;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ref.lo b{font-size:14.5px;padding:11.5px 3px}
+.ref.lg{width:auto;max-width:46%}.ref.lg b{font-size:28px;font-weight:850;padding:12px 11px;background:var(--gold);color:var(--sign)}.ref.lg.lo b{font-size:21px;padding:15px 9px}
+.cab{display:flex;gap:14px;align-items:flex-start}.cab h2{font-size:28px;line-height:1.02;margin:0 0 5px;overflow-wrap:anywhere}.cab>div{min-width:0;flex:1}
+.item{gap:14px;padding:12px 0;contain-intrinsic-size:auto 72px;transition:background .15s}.item:hover{background:color-mix(in srgb,var(--chip) 60%,transparent)}
+.item .mid{flex:1;min-width:0}.item .n{font-size:17px;line-height:1.2;overflow-wrap:anywhere}.item .l{font-size:14px;line-height:1.35;margin-top:2px}.item .go{font-size:15px;font-weight:700;color:var(--acc);min-height:44px;padding:0 6px}.item .n .i{width:.95em;height:.95em;vertical-align:-.08em;fill:currentColor;color:var(--gold-ink)}.selo{font-weight:700;color:var(--gold-ink)}
+.kpis{gap:6px}.kpi{background:var(--chip);border:0;padding:12px}.kpi b{font-size:32px;line-height:1;margin-bottom:4px;font-variant-numeric:tabular-nums}.kpi span{font-size:14px;font-weight:500}
+.rank div{font-size:15px;padding:10px 0;color:var(--ink)}.rank b{font-variant-numeric:tabular-nums}.cols{gap:0 24px}.eixo{font-size:13px}
+.zb{right:0;top:0;gap:0;background:var(--sign);color:#fff}.zb button{width:48px;height:46px;border:0;border-top:1px solid rgba(255,255,255,.2);border-radius:0;background:transparent;color:inherit;display:grid;place-items:center;padding:0}.zb button:first-child{border-top:0}.zb button:hover{background:rgba(255,255,255,.2)}.zb :focus-visible{outline-color:var(--gold)}
+.tool.p,.tool.p:hover{background:var(--sign);color:#fff;filter:none}#mhint,#segp{color:var(--ink)}.qr b{font-size:15px}.qr span{font-size:12px}
+@media(min-width:900px){#lf{flex-wrap:wrap}}
+@media(max-width:600px){h1{font-size:18px;white-space:nowrap}h1 small{white-space:normal}header .btn{padding:0 7px;min-height:48px;font-size:14px}#pg{flex-basis:100%!important}.item{flex-wrap:wrap;gap:0 14px}.item [data-q]{order:3;margin:0 auto -8px 90px;background:none;padding:0;min-height:44px;color:var(--mut);font-size:14.5px}.cab h2{font-size:24px}}
 .hide{display:none!important}
 @media print{header,nav,.noprint{display:none!important}main{max-width:none;padding:0}.box{border:0;padding:0}body{background:#fff}.qrs{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">G</div>
-  <h1>Painel Shopping Gallo<small id="who">carregando…</small></h1>
+  <img class="logo" id="logo" alt="Shopping Gallo" src="https://regiaoda44.com/wp-content/uploads/2024/12/LOGO_GALLO-1.png" onerror="this.outerHTML='<div class=&quot;logo fb&quot;>G</div>'">
+  <h1>Shopping Gallo<b>Painel</b><small id="who">carregando…</small></h1>
   <div class="r"><a class="btn" href="index.html">Abrir mapa</a><button class="btn hide" id="out">Sair</button></div>
 </header>
 <nav id="tabs" class="hide"></nav>
@@ -87,8 +120,9 @@ header .btn{white-space:nowrap}.qr{border-radius:var(--r)}
   <!-- lojas (admin) -->
   <section class="hide" id="v-lojas">
     <div id="lform"></div>
-    <div class="box"><h2>Lojas e boxes</h2><input type="search" id="lq" placeholder="Buscar loja por nome, via ou número">
-      <div class="row" style="margin:8px 0 0"><select id="lf" aria-label="Filtrar lojas" style="flex:1;min-width:190px;width:auto"></select><button class="btn" id="lcsv">Baixar planilha</button><button class="btn" id="lnew">Novo box vago</button></div>
+    <div class="box"><h2>Lojas e boxes</h2><div class="search"><input type="search" id="lq" placeholder="Nome, via ou número do box" aria-label="Buscar loja por nome, via ou número"><i data-i="search"></i></div>
+      <div class="chips" id="lf" role="group" aria-label="Filtrar lojas"></div>
+      <div class="row" style="margin:8px 0 0"><button class="btn" id="lcsv"><i data-i="down"></i>Baixar planilha</button><button class="btn" id="lnew"><i data-i="plus"></i>Novo box vago</button></div>
       <div id="nform" class="hide" style="margin-top:8px"><label>Endereço do box (mesmo formato das lojas: Via – Piso (Loja))</label><input type="text" id="nloc" placeholder="Rua 03 – Térreo (Loja 125)"><label>Informações para o interessado (opcional)</label><input type="text" id="ninfo" maxlength="300" placeholder="Ex.: 12 m², esquina, 2 vagas de estoque"><div class="row"><button class="btn p" id="nsave">Criar box vago</button></div><div class="msg" id="nmsg"></div></div>
       <div id="llist"></div></div>
     <div class="box"><h2>Dados de exemplo</h2><p class="mut" style="margin-top:0">Carrega no banco as lojas do Shopping Gallo (nome, segmentos e endereço) para demonstrar o sistema. Lojas que já existem <b>não são alteradas</b>.</p>
@@ -112,34 +146,34 @@ header .btn{white-space:nowrap}.qr{border-radius:var(--r)}
       <h2>Planta do piso</h2>
       <details class="mut noprint" style="margin:4px 0 8px"><summary style="cursor:pointer;font-weight:800;color:var(--ink)">Como montar a planta real (passo a passo)</summary>
         <ol style="margin:6px 0 0;padding-left:20px">
-          <li>Envie a imagem da planta do piso em <b>🖼 Imagem de fundo</b> (de preferência a planta oficial, com lojas em branco e corredores coloridos).</li>
-          <li>Toque em <b>✨ Detectar formas na imagem</b>: o sistema desenha sozinho as lojas, a área dos corredores e a rede de caminhos usada nas rotas.</li>
-          <li>Toque em cada forma e escolha qual loja ela é (ou toque no nome na lista <b>“Lojas ainda sem forma”</b>). Use <b>🚪 Marcar porta</b> se a entrada da loja não for no corredor mais perto.</li>
-          <li>Ajuste o que precisar: <b>⬠ Desenhar forma</b> / <b>▭ Retângulo</b> para criar, bolinhas laranja para mexer nos cantos, brancas para criar canto, <b>╱ Ligação</b> para caminhos e <b>📍 Marco</b> para banheiro, escada etc.</li>
+          <li>Envie a imagem da planta do piso em <b>Imagem de fundo</b> (de preferência a planta oficial, com lojas em branco e corredores coloridos).</li>
+          <li>Toque em <b>Detectar formas na imagem</b>: o sistema desenha sozinho as lojas, a área dos corredores e a rede de caminhos usada nas rotas.</li>
+          <li>Toque em cada forma e escolha qual loja ela é (ou toque no nome na lista <b>“Lojas ainda sem forma”</b>). Use <b>Marcar porta</b> se a entrada da loja não for no corredor mais perto.</li>
+          <li>Ajuste o que precisar: <b>Desenhar forma</b> / <b>Retângulo</b> para criar, bolinhas laranja para mexer nos cantos, brancas para criar canto, <b>Ligação</b> para caminhos e <b>Marco</b> para banheiro, escada etc.</li>
           <li>Arraste a <b>Entrada</b> para o lugar certo e toque em <b>Salvar planta</b>.</li>
         </ol></details>
       <div class="row" style="margin-top:0"><select id="pg" style="flex:1;min-width:180px"></select>
-        <label class="btn" style="margin:0;color:var(--ink)">🖼 Imagem de fundo<input type="file" id="bgf" accept="image/*" class="hide"></label><button class="btn" id="rmbg">Remover imagem</button><button class="btn p" id="detect" title="Lê a imagem de fundo e cria as formas das lojas e corredores">✨ Detectar formas na imagem</button></div>
+        <label class="btn"><i data-i="img"></i>Imagem de fundo<input type="file" id="bgf" accept="image/*" class="hide"></label><button class="btn" id="rmbg">Remover imagem</button><button class="btn p" id="detect" title="Lê a imagem de fundo e cria as formas das lojas e corredores"><i data-i="scan"></i>Detectar formas na imagem</button></div>
       <div class="row tb" id="tb">
-        <button class="btn tool p" data-tool="move">☝ Mover</button>
-        <button class="btn tool" data-tool="poly">⬠ Desenhar forma</button>
-        <button class="btn tool" data-tool="rect">▭ Retângulo</button>
+        <button class="btn tool p" data-tool="move"><i data-i="move"></i>Mover</button>
+        <button class="btn tool" data-tool="poly"><i data-i="poly"></i>Desenhar forma</button>
+        <button class="btn tool" data-tool="rect"><i data-i="rect"></i>Retângulo</button>
         <select id="sk" style="width:auto" title="Tipo da forma"><option value="loja">Loja</option><option value="area">Corredor / área comum</option><option value="praca">Praça / alimentação</option><option value="bloco">Bloco (sem loja, pilar, vazio)</option></select>
-        <button class="btn tool" data-tool="link">╱ Ligação</button>
-        <button class="btn tool" data-tool="marco">📍 Marco</button><select id="mt" style="width:auto"></select>
+        <button class="btn tool" data-tool="link"><i data-i="line"></i>Ligação</button>
+        <button class="btn tool" data-tool="marco"><i data-i="pin"></i>Marco</button><select id="mt" style="width:auto"></select>
         <span style="flex:1"></span>
-        <button class="btn" id="undo" title="Desfazer (Ctrl+Z)">↶</button><button class="btn" id="redo" title="Refazer (Ctrl+Y)">↷</button>
-        <label class="btn" style="margin:0;color:var(--ink)" title="Gruda as pontas nos corredores próximos e alinha na reta"><input type="checkbox" id="snap" checked> Ímã</label>
+        <button class="btn ic" id="undo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><i data-i="undo"></i></button><button class="btn ic" id="redo" title="Refazer (Ctrl+Y)" aria-label="Refazer"><i data-i="redo"></i></button>
+        <label class="btn" title="Gruda as pontas nos corredores próximos e alinha na reta"><input type="checkbox" id="snap" checked> Ímã</label>
       </div>
       <div class="mut" id="mhint" style="margin-top:8px;min-height:34px"></div>
       <div id="edwrap" style="margin-top:6px"><svg id="ed" xmlns="http://www.w3.org/2000/svg"></svg>
-        <div class="zb"><button id="ezi" aria-label="Aproximar">+</button><button id="ezo" aria-label="Afastar">−</button><button id="pfit" aria-label="Ver tudo">⤢</button></div></div>
+        <div class="zb"><button id="ezi" aria-label="Aproximar"><i data-i="plus"></i></button><button id="ezo" aria-label="Afastar"><i data-i="minus"></i></button><button id="pfit" aria-label="Ver tudo"><i data-i="fit"></i></button></div></div>
       <div id="segp" class="mut" style="margin-top:8px"></div>
       <h3 style="margin:14px 0 6px">Lojas deste piso ainda sem forma <span class="mut" id="unln"></span></h3>
       <div class="mut" style="margin-bottom:6px">Toque numa forma no mapa e depois no nome abaixo para vinculá-la. Sem forma selecionada, o nome escolhido vai para a próxima forma que você desenhar.</div>
-      <div id="unl" style="max-height:150px;overflow:auto"></div>
+      <div id="unl" class="chips q" style="max-height:170px;overflow:auto"></div>
       <h3 style="margin:14px 0 6px">Marcos neste piso <span class="mut">(toque para selecionar, arraste no mapa para mover)</span></h3>
-      <div id="mlist" style="margin-top:6px"></div>
+      <div id="mlist" class="chips q"></div>
       <div class="row">
         <label style="margin:0">Tamanho das lojas <input type="range" id="dep" min="10" max="60"></label>
         <label style="margin:0">Largura do corredor <input type="range" id="cwr" min="6" max="50"></label>
@@ -150,7 +184,7 @@ header .btn{white-space:nowrap}.qr{border-radius:var(--r)}
     </div>
     <div class="box"><h2>GPS do prédio</h2>
       <p class="mut">Estando na entrada do prédio selecionado acima, grave o GPS do seu celular como a posição dele para todos os usuários.</p>
-      <div class="row"><button class="btn" id="pgps">📡 Gravar meu GPS como entrada deste prédio</button></div><div class="msg" id="gmsg"></div></div>
+      <div class="row"><button class="btn" id="pgps"><i data-i="gps"></i>Gravar meu GPS como entrada deste prédio</button></div><div class="msg" id="gmsg"></div></div>
   </section>
 
   <!-- QR -->
@@ -174,6 +208,15 @@ const loadScript = src => new Promise((ok, no) => { const s = document.createEle
 const msg = (el, t, ok) => { el.textContent = t; el.className = "msg " + (ok ? "ok" : "er"); };
 const rebuild = () => { built = MM.build(RAW, LAY); };
 const gname = k => { const g = built.G[k]; return MM.BUILD[g.b].name + " · " + MM.FLOORS[g.f]; };
+
+/* ícones de traço, os mesmos do site */
+const ICO = { search: "M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4", plus: "M12 5v14M5 12h14", minus: "M5 12h14", fit: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", x: "M6 6l12 12M18 6L6 18", pin: "M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z", down: "M12 4v11M7 11l5 5 5-5M5 20h14", gps: "M12 19a7 7 0 100-14 7 7 0 000 14zM12 2v3M12 19v3M2 12h3M19 12h3",
+  star: "M12 3.5l2.6 5.5 6 .8-4.4 4.1 1.1 6L12 17l-5.3 2.9 1.1-6L3.4 9.8l6-.8z", move: "M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3", poly: "M12 4l8 6-3 9H7l-3-9z", rect: "M4 6h16v12H4z", line: "M7.5 16.5l9-9M6 20a2 2 0 100-4 2 2 0 000 4zM18 8a2 2 0 100-4 2 2 0 000 4z", undo: "M9 14L4 9l5-5M4 9h10a5.5 5.5 0 010 11h-3", redo: "M15 14l5-5-5-5M20 9H10a5.5 5.5 0 000 11h3", img: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01", scan: "M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4M8 9h8v6H8z", copy: "M9 9h11v11H9zM15 9V4H4v11h5", hz: "M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4", vt: "M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4" };
+const ico = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k] || MM.MTI[k] || ICO.pin}"/></svg>`;
+document.querySelectorAll("[data-i]").forEach(e => { e.outerHTML = ico(e.dataset.i); });
+const nmarco = t => MM.MT[t] ? MM.MT[t][1] : t;
+/* placa com o número do box, montada do endereço como no site */
+const placa = (r, lg) => { const t = MM.refOf(MM.mk({ n: r.nome, s: r.slug, l: r.localizacao, c: r.categorias }, 0)); return `<span class="ref${lg ? " lg" : ""}${t.length > 6 ? " lo" : ""}"><b>${esc(t)}</b></span>`; };
 
 /* ---------- sessão ---------- */
 async function init() {
@@ -223,15 +266,15 @@ function go(t) {
 /* ---------- formulário de loja ---------- */
 function formHTML(r, admin) {
   const f = (id, lab, val, extra) => `<label>${lab}</label><input type="text" data-f="${id}" value="${esc(val || "")}" ${extra || ""}>`;
-  return `<div class="box" data-slug="${esc(r.slug)}"><h2>${esc(r.nome)}</h2><div class="mut">${esc(r.localizacao)}</div>
+  return `<div class="box" data-slug="${esc(r.slug)}"><div class="cab">${placa(r, true)}<div><h2>${esc(r.nome)}</h2><div class="mut">${esc(r.localizacao)}</div></div></div>
     ${admin ? f("nome", "Nome", r.nome) + f("localizacao", "Endereço oficial (via – piso (loja))", r.localizacao) + f("categorias", "Segmentos (separados por vírgula)", (r.categorias || []).join(", ")) : ""}
     <label>Descrição da loja (até 600 caracteres)</label><textarea data-f="descricao" maxlength="600">${esc(r.descricao || "")}</textarea>
     ${f("produtos", "Produtos / palavras-chave para a busca (ex.: vestido midi, linho, tamanhos 36 ao 50)", r.produtos, 'maxlength="400"')}
     ${f("promo", "Promoção em destaque (opcional)", r.promo, 'maxlength="140"')}
     ${f("whatsapp", "WhatsApp com DDD (só números)", r.whatsapp, 'maxlength="20" inputmode="tel"')}
     ${f("instagram", "Instagram (@usuario ou link)", r.instagram, 'maxlength="120"')}
-    ${admin ? `<label><input type="checkbox" data-f="destaque" ${r.destaque ? "checked" : ""}> Loja em destaque (★ no mapa e no topo das listas)</label>
-      <label><input type="checkbox" data-f="vaga" ${r.status === "vaga" ? "checked" : ""}> 🔑 Box disponível para locação (aparece dourado no mapa e na busca “alugar”)</label>
+    ${admin ? `<label class="chk"><input type="checkbox" data-f="destaque" ${r.destaque ? "checked" : ""}> Loja em destaque (estrela no mapa e no topo das listas)</label>
+      <label class="chk"><input type="checkbox" data-f="vaga" ${r.status === "vaga" ? "checked" : ""}> Box disponível para locação (aparece dourado no mapa e na busca “alugar”)</label>
       ${f("locacao_info", "Informações da locação (aparece no card do box)", r.locacao_info, 'maxlength="300"')}
       <label>Vincular a um lojista (e-mail da conta) ${r.owner ? "— já vinculada" : ""}</label><div class="row" style="margin:0"><input type="email" data-f="email" style="flex:1" placeholder="lojista@email.com"><button class="btn" data-act="link">Vincular</button>${r.owner ? '<button class="btn d" data-act="unlink">Desvincular</button>' : ""}</div>` : ""}
     <div class="row"><button class="btn p" data-act="save">Salvar</button></div><div class="msg"></div></div>`;
@@ -273,16 +316,17 @@ async function loadLojas() {
   ALL = data; listLojas();
 }
 const FILTROS = { todas: ["Todas as lojas", () => true], vaga: ["Boxes vagos", x => x.status === "vaga"], zap: ["Sem WhatsApp", x => x.status !== "vaga" && !x.whatsapp], prod: ["Sem produtos", x => x.status !== "vaga" && !x.produtos], dono: ["Sem lojista vinculado", x => x.status !== "vaga" && !x.owner], dest: ["Em destaque", x => x.destaque] };
-let mostra = 30;
+let mostra = 30, filtro = "todas";
 function listLojas() {
-  const q = MM.norm($("lq").value).trim(), f = $("lf").value || "todas";
-  $("lf").innerHTML = Object.entries(FILTROS).map(([k, [n, t]]) => `<option value="${k}" ${k === f ? "selected" : ""}>${n} (${ALL.filter(t).length})</option>`).join("");
+  const q = MM.norm($("lq").value).trim(), f = filtro;
+  $("lf").innerHTML = Object.entries(FILTROS).map(([k, [n, t]]) => `<button class="chip ${k === f ? "on" : ""}" data-k="${k}" aria-pressed="${k === f}">${n}<b>${ALL.filter(t).length}</b></button>`).join("");
   const l = ALL.filter(x => FILTROS[f][1](x) && (!q || MM.norm(x.nome + " " + x.localizacao).includes(q))), r = l.slice(0, mostra);
-  $("llist").innerHTML = r.map(x => `<div class="item" data-s="${esc(x.slug)}"><div><div class="n">${x.status === "vaga" ? "🔑 " : ""}${x.destaque ? "★ " : ""}${esc(x.nome)}</div><div class="l">${esc(x.localizacao)}${x.owner ? " · lojista vinculado" : ""}</div></div><button class="btn" data-q="${esc(x.slug)}" style="margin-left:auto">${x.status === "vaga" ? "Marcar ocupado" : "Marcar vago"}</button><button class="go" aria-label="Editar ${esc(x.nome)}">Editar</button></div>`).join("")
+  $("llist").innerHTML = r.map(x => `<div class="item" data-s="${esc(x.slug)}">${placa(x)}<div class="mid"><div class="n">${esc(x.nome)}${x.destaque ? " " + ico("star") : ""}</div><div class="l">${x.status === "vaga" ? '<span class="selo">Box vago</span> · ' : ""}${esc(x.localizacao)}${x.owner ? " · lojista vinculado" : ""}</div></div><button class="btn" data-q="${esc(x.slug)}">${x.status === "vaga" ? "Marcar ocupado" : "Marcar vago"}</button><button class="go" aria-label="Editar ${esc(x.nome)}">Editar</button></div>`).join("")
     + `<div class="row"><span class="mut">${l.length ? `Mostrando ${r.length} de ${l.length}.` : "Nenhuma loja encontrada."}</span>${l.length > r.length ? '<button class="btn" id="lmais">Mostrar mais</button>' : ""}</div>`;
   if ($("lmais")) $("lmais").onclick = () => { mostra += 60; listLojas(); const p = $("llist").querySelectorAll(".item .go")[r.length]; if (p) p.focus({ preventScroll: true }); };
 }
-$("lq").oninput = $("lf").onchange = () => { mostra = 30; listLojas(); };
+$("lq").oninput = () => { mostra = 30; listLojas(); };
+$("lf").onclick = e => { const c = e.target.closest("[data-k]"); if (!c) return; const x = $("lf").scrollLeft; filtro = c.dataset.k; mostra = 30; listLojas(); $("lf").scrollLeft = x; $("lf").querySelector(".on").focus(); };
 /* edição: abre no topo da aba; fechar volta para a loja na lista */
 let mexeu = false;
 function fechaForm() { const s = $("lform").firstElementChild && $("lform").firstElementChild.dataset.slug; $("lform").innerHTML = ""; mexeu = false; const it = s && [...$("llist").querySelectorAll(".item")].find(x => x.dataset.s === s); if (it) { it.scrollIntoView({ block: "center" }); it.querySelector(".go").focus({ preventScroll: true }); } }
@@ -444,12 +488,12 @@ $("undo").onclick = undo; $("redo").onclick = redo;
 window.addEventListener("beforeunload", e => { if (ed.dirty) { e.preventDefault(); e.returnValue = ""; } });
 /* ferramentas */
 const HINTS = {
-  move: "☝ <b>Mover:</b> arraste um corredor <b>pelo meio</b> para deslocá-lo, ou pelas <b>bolinhas das pontas</b> para esticar/girar. Arraste um <b>marco</b> (ícone) para reposicioná-lo. Toque num item para ver as opções. Pinça ou roda do mouse = zoom.",
-  link: "╱ <b>Ligação:</b> toque no mapa onde ela <b>começa</b> e depois onde <b>termina</b> (as pontas grudam nos corredores próximos).",
-  poly: "⬠ <b>Desenhar forma:</b> toque em cada canto da loja/área, em volta. Para fechar, toque no <b>primeiro ponto</b> (branco) ou em <b>Concluir</b>. Com o Ímã ligado, os cantos grudam nos das formas vizinhas e ficam retos.",
-  rect: "▭ <b>Retângulo:</b> toque num canto e depois no canto oposto.",
-  door: "🚪 <b>Porta:</b> toque no corredor onde fica a entrada desta loja.",
-  marco: "📍 <b>Marco:</b> escolha o tipo ao lado e toque no mapa onde fica. Pode tocar várias vezes; volte para ☝ Mover quando terminar."
+  move: "<b>Mover:</b> arraste o corredor <b>pelo meio</b> ou pelas <b>bolinhas das pontas</b>. Arraste um <b>marco</b> para reposicionar. Toque num item para ver as opções.",
+  link: "<b>Ligação:</b> toque no mapa onde ela <b>começa</b> e depois onde <b>termina</b> (as pontas grudam nos corredores próximos).",
+  poly: "<b>Desenhar forma:</b> toque em cada canto da loja/área, em volta. Para fechar, toque no <b>primeiro ponto</b> (branco) ou em <b>Concluir</b>. Com o Ímã ligado, os cantos grudam nos das formas vizinhas e ficam retos.",
+  rect: "<b>Retângulo:</b> toque num canto e depois no canto oposto.",
+  door: "<b>Porta:</b> toque no corredor onde fica a entrada desta loja.",
+  marco: "<b>Marco:</b> escolha o tipo ao lado e toque no mapa onde fica. Pode tocar várias vezes; volte para Mover quando terminar."
 };
 function setTool(t) {
   ed.tool = t; ed.start = null; ed.draft = [];
@@ -546,7 +590,7 @@ function finishShape(pts) {
   const sh = { id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), k: $("sk").value, pts };
   if (sh.k === "loja" && ed.assign) { sh.s = ed.assign; ed.assign = null; }
   ed.lay.shapes.push(sh); ed.sel = "S:" + sh.id; ed.draft = []; ed.start = null; ed.vsel = null;
-  $("mhint").innerHTML = "✓ Forma criada. " + (sh.k === "loja" && !sh.s ? "Escolha abaixo qual loja é esta, ou continue desenhando." : "Continue desenhando ou volte para ☝ Mover.");
+  $("mhint").innerHTML = "Forma criada. " + (sh.k === "loja" && !sh.s ? "Escolha abaixo qual loja é esta, ou continue desenhando." : "Continue desenhando ou volte para Mover.");
   preview(); segPanel();
 }
 function edTap(target, p, h) {
@@ -554,14 +598,14 @@ function edTap(target, p, h) {
     const k = pz.vb().w / ($("edwrap").clientWidth || 360);
     if (ed.draft.length >= 3 && Math.hypot(p.x - ed.draft[0][0], p.y - ed.draft[0][1]) < 14 * k) return finishShape(ed.draft.slice());
     const q = snapV(p, null, -1); ed.draft.push([q.x, q.y]);
-    $("mhint").innerHTML = `⬠ ${ed.draft.length} ponto(s). ${ed.draft.length >= 3 ? 'Toque no primeiro ponto ou <button class="btn p" id="dfin">Concluir forma</button>' : "Continue tocando nos cantos."} <button class="btn" id="dund">Desfazer ponto</button>`;
+    $("mhint").innerHTML = `${ed.draft.length} ponto(s). ${ed.draft.length >= 3 ? 'Toque no primeiro ponto ou <button class="btn p" id="dfin">Concluir forma</button>' : "Continue tocando nos cantos."} <button class="btn" id="dund">Desfazer ponto</button>`;
     if ($("dfin")) $("dfin").onclick = () => finishShape(ed.draft.slice());
     $("dund").onclick = () => { ed.draft.pop(); preview(); };
     return preview();
   }
   if (ed.tool === "rect") {
     const q = snapV(p, null, -1);
-    if (!ed.draft.length) { ed.draft = [[q.x, q.y]]; $("mhint").innerHTML = "▭ Agora toque no canto oposto."; return preview(); }
+    if (!ed.draft.length) { ed.draft = [[q.x, q.y]]; $("mhint").innerHTML = "Agora toque no canto oposto."; return preview(); }
     const [a, b] = ed.draft[0]; if (Math.abs(q.x - a) < 3 || Math.abs(q.y - b) < 3) return;
     return finishShape([[a, b], [q.x, b], [q.x, q.y], [a, q.y]]);
   }
@@ -572,7 +616,7 @@ function edTap(target, p, h) {
   if (ed.tool === "marco") return addMarco($("mt").value, snapPt(p));
   if (ed.tool === "link") {
     const q = snapPt(p);
-    if (!ed.start) { ed.start = q; $("mhint").innerHTML = "╱ Agora toque onde a ligação <b>termina</b>."; return preview(); }
+    if (!ed.start) { ed.start = q; $("mhint").innerHTML = "Agora toque onde a ligação <b>termina</b>."; return preview(); }
     if (Math.hypot(q.x - ed.start.x, q.y - ed.start.y) < 10) { ed.start = null; $("mhint").innerHTML = HINTS.link; return preview(); }
     snap(); const id = "n" + Date.now().toString(36);
     ed.lay.links.push({ id, name: "ligação", x1: ed.start.x, y1: ed.start.y, x2: q.x, y2: q.y }); ed.sel = "K:" + id; setTool("move"); preview(); segPanel(); return;
@@ -582,18 +626,18 @@ function edTap(target, p, h) {
   preview(); segPanel();
 }
 /* marcos: salvos na hora, em layout['marcos'] */
-$("mt").innerHTML = Object.entries(MM.MT).map(([k, v]) => `<option value="${k}">${v[0]} ${v[1]}</option>`).join("");
+$("mt").innerHTML = Object.entries(MM.MT).map(([k, v]) => `<option value="${k}">${v[1]}</option>`).join("");
 async function addMarco(tipo, p) {
   const all = Object.assign({}, LAY.marcos || {}), id = "m" + Date.now().toString(36); all[ed.key] = (all[ed.key] || []).concat([{ id, t: tipo, x: rr(p.x), y: rr(p.y) }]);
   ed.sel = "M:" + id; await saveMarcos(all);
 }
 async function saveMarcos(all) {
-  try { LAY.marcos = all; await persist("marcos", all); rebuild(); preview(); marcoList(); segPanel(); $("mhint").innerHTML = "✓ Marco salvo — já vale para todos. " + (ed.tool === "marco" ? "Toque para colocar outro." : ""); }
+  try { LAY.marcos = all; await persist("marcos", all); rebuild(); preview(); marcoList(); segPanel(); $("mhint").innerHTML = "Marco salvo — já vale para todos. " + (ed.tool === "marco" ? "Toque para colocar outro." : ""); }
   catch (e) { $("mhint").textContent = "Erro ao salvar: " + e.message; }
 }
 function marcoList() {
   const l = ((LAY.marcos || {})[ed.key] || []);
-  $("mlist").innerHTML = l.map(m => `<span class="btn chipm ${ed.sel === "M:" + m.id ? "on" : ""}" data-msel="${m.id}" style="margin:2px 4px 2px 0">${MM.MT[m.t] ? MM.MT[m.t][0] + " " + MM.MT[m.t][1] : esc(m.t)} <b data-mdel="${m.id}" style="cursor:pointer;margin-left:6px" title="Excluir">✕</b></span>`).join("") || '<span class="mut">Nenhum marco neste piso. Use a ferramenta 📍 Marco.</span>';
+  $("mlist").innerHTML = l.map(m => `<span class="par"><button class="chip ${ed.sel === "M:" + m.id ? "on" : ""}" data-msel="${m.id}">${ico(m.t)}${esc(nmarco(m.t))}</button><button class="chip" data-mdel="${m.id}" title="Excluir" aria-label="Excluir ${esc(nmarco(m.t))}">${ico("x")}</button></span>`).join("") || '<span class="mut">Nenhum marco neste piso. Use a ferramenta Marco.</span>';
 }
 $("mlist").onclick = e => {
   const d = e.target.closest("[data-mdel]"); if (d) return delMarco(d.dataset.mdel);
@@ -609,8 +653,8 @@ function shapePanel(sh) {
     <div class="row"><select id="shk" style="width:auto">${Object.entries(KN).map(([k, v]) => `<option value="${k}" ${k === sh.k ? "selected" : ""}>${v}</option>`).join("")}</select>
       ${sh.k === "loja" ? `<input type="search" id="shq" placeholder="Buscar loja para vincular…" style="flex:1;min-width:160px"><select id="shs" style="flex:1;min-width:180px"><option value="">— sem loja —</option>${storesHere().slice().sort((a, b) => a.n.localeCompare(b.n)).map(x => `<option value="${esc(x.s)}" ${x.s === sh.s ? "selected" : ""}>${esc(x.n)}${x.num ? " · " + esc(x.num) : ""}</option>`).join("")}</select>`
         : `<input type="text" id="sht" value="${esc(sh.t || "")}" placeholder="Rótulo (ex.: Praça de Alimentação)" style="flex:1;min-width:160px">`}</div>
-    <div class="row">${sh.k === "loja" ? `<button class="btn" id="shdoor">🚪 Marcar porta</button>${sh.d ? '<button class="btn" id="shdauto">Porta automática</button>' : ""}` : ""}
-      <button class="btn" id="shdup">⧉ Duplicar</button>${ed.vsel != null && sh.pts.length > 3 ? '<button class="btn" id="shvdel">Remover canto</button>' : ""}<button class="btn d" id="shdel">Excluir forma</button></div>`;
+    <div class="row">${sh.k === "loja" ? `<button class="btn" id="shdoor">${ico("entrada")}Marcar porta</button>${sh.d ? '<button class="btn" id="shdauto">Porta automática</button>' : ""}` : ""}
+      <button class="btn" id="shdup">${ico("copy")}Duplicar</button>${ed.vsel != null && sh.pts.length > 3 ? '<button class="btn" id="shvdel">Remover canto</button>' : ""}<button class="btn d" id="shdel">Excluir forma</button></div>`;
   $("shk").onchange = () => { snap(); sh.k = $("shk").value; if (sh.k !== "loja") delete sh.s; preview(); segPanel(); };
   if ($("shs")) {
     $("shs").onchange = () => { snap(); const v = $("shs").value; for (const o of ed.lay.shapes) if (o !== sh && o.s === v && v) delete o.s; if (v) sh.s = v; else delete sh.s; preview(); segPanel(); };
@@ -631,14 +675,14 @@ function unassigned() {
   const used = new Set((ed.lay.shapes || []).filter(x => x.s).map(x => x.s)), l = storesHere().filter(x => !used.has(x.s)).sort((a, b) => a.n.localeCompare(b.n));
   const sh = shapeOf(ed.sel || ""), canAssign = sh && sh.k === "loja";
   $("unln").textContent = `(${l.length} de ${storesHere().length})`;
-  $("unl").innerHTML = l.map(x => `<span class="chipu ${ed.assign === x.s ? "on" : ""}" data-us="${esc(x.s)}">${esc(x.n)}${x.num ? " · " + esc(x.num) : ""}</span>`).join("") || '<span class="mut">Todas as lojas deste piso já têm forma. 🎉</span>';
+  $("unl").innerHTML = l.map(x => `<button class="chip ${ed.assign === x.s ? "on" : ""}" data-us="${esc(x.s)}">${esc(x.n)}${x.num ? " · " + esc(x.num) : ""}</button>`).join("") || '<span class="mut">Todas as lojas deste piso já têm forma.</span>';
   $("unl").title = canAssign ? "Toque para vincular à forma selecionada" : "Toque para desenhar a forma desta loja";
 }
 $("unl").onclick = e => {
   const c = e.target.closest("[data-us]"); if (!c) return; const slug = c.dataset.us, sh = shapeOf(ed.sel || "");
   if (sh && sh.k === "loja" && !sh.s) { snap(); sh.s = slug; preview(); segPanel(); return; }
   ed.assign = ed.assign === slug ? null : slug; $("sk").value = "loja"; if (ed.tool !== "poly" && ed.tool !== "rect") setTool("poly");
-  $("mhint").innerHTML = `⬠ Desenhe a forma de <b>${esc(c.textContent)}</b>: toque nos cantos.`; unassigned();
+  $("mhint").innerHTML = `Desenhe a forma de <b>${esc(c.textContent)}</b>: toque nos cantos.`; unassigned();
 };
 function segPanel() {
   const el = $("segp");
@@ -646,15 +690,15 @@ function segPanel() {
   if (ed.sel.startsWith("S:")) { const sh = shapeOf(ed.sel); if (sh) shapePanel(sh); else el.innerHTML = ""; return; }
   if (ed.sel.startsWith("M:")) {
     const m = marcoOf(ed.sel); if (!m) { el.innerHTML = ""; return; }
-    el.innerHTML = `<b style="color:var(--ink)">${MM.MT[m.t] ? MM.MT[m.t][0] + " " + MM.MT[m.t][1] : esc(m.t)}</b> — arraste no mapa para mover.
-      <div class="row"><select id="mtype" style="width:auto">${Object.entries(MM.MT).map(([k, v]) => `<option value="${k}" ${k === m.t ? "selected" : ""}>${v[0]} ${v[1]}</option>`).join("")}</select><button class="btn d" id="mdelb">Excluir marco</button></div>`;
+    el.innerHTML = `<b>${esc(nmarco(m.t))}</b> — arraste no mapa para mover.
+      <div class="row"><select id="mtype" style="width:auto">${Object.entries(MM.MT).map(([k, v]) => `<option value="${k}" ${k === m.t ? "selected" : ""}>${v[1]}</option>`).join("")}</select><button class="btn d" id="mdelb">Excluir marco</button></div>`;
     $("mtype").onchange = () => { const all = Object.assign({}, LAY.marcos || {}); all[ed.key] = (all[ed.key] || []).map(x => x.id === m.id ? Object.assign({}, x, { t: $("mtype").value }) : x); saveMarcos(all); };
     $("mdelb").onclick = () => delMarco(m.id); return;
   }
   const s = ed.g.segs.find(x => x.id === ed.sel); if (!s) return;
   const len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1), link = s.kind === "link";
   el.innerHTML = `<b style="color:var(--ink)">${esc(s.name)}</b> — ${link ? "ligação" : "corredor de lojas"} · hoje equivale a ~${Math.round(len * ed.lay.mpu)} m
-    <div class="row"><button class="btn" id="khz">↔ Deixar na horizontal</button><button class="btn" id="kvt">↕ Deixar na vertical</button>${link ? `<input type="text" id="kname" value="${esc(s.name)}" style="flex:1;min-width:140px" placeholder="nome (ex.: passarela)">` : ""}</div>
+    <div class="row"><button class="btn" id="khz">${ico("hz")}Deixar na horizontal</button><button class="btn" id="kvt">${ico("vt")}Deixar na vertical</button>${link ? `<input type="text" id="kname" value="${esc(s.name)}" style="flex:1;min-width:140px" placeholder="nome (ex.: passarela)">` : ""}</div>
     <div class="row"><input type="number" id="kreal" style="width:170px" placeholder="comprimento real (m)" min="1"><button class="btn" id="kset">Aplicar</button>
       ${link ? '<button class="btn d" id="kdel">Excluir ligação</button>' : ""}</div>
     <div class="mut">O comprimento real deste trecho define a escala em metros de todo o piso.</div>`;
@@ -694,7 +738,7 @@ $("bgf").onchange = e => {
     msg($("pmsg"), "Imagem carregada. Arraste os corredores para cima dela e salve.", true);
   }; im.src = fr.result; }; fr.readAsDataURL(f); e.target.value = "";
 };
-/* ✨ detecção: separa na imagem as regiões brancas (lojas) e a cor dos corredores; vira polígonos simplificados */
+/* detecção: separa na imagem as regiões brancas (lojas) e a cor dos corredores; vira polígonos simplificados */
 function traceContour(lab, W, H, id, sx, sy) {
   const D = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]], at = (x, y) => x >= 0 && y >= 0 && x < W && y < H && lab[y * W + x] === id;
   const out = []; let x = sx, y = sy, dir = 7, n = 0; const max = W * H;
@@ -783,7 +827,7 @@ function bridge(L, M, W, H, f) {
   return L;
 }
 async function detectShapes() {
-  const bg = ed.lay.bg; if (!bg) { msg($("pmsg"), "Envie primeiro a imagem da planta (🖼 Imagem de fundo)."); return; }
+  const bg = ed.lay.bg; if (!bg) { msg($("pmsg"), "Envie primeiro a imagem da planta (Imagem de fundo)."); return; }
   if ((ed.lay.shapes || []).length && !confirm("Já existem formas neste piso. Substituir pelas detectadas na imagem?")) return;
   msg($("pmsg"), "Analisando a imagem…", true);
   const im = new Image(); im.src = ed.bgOrig || bg.src; await im.decode();
@@ -832,7 +876,7 @@ async function detectShapes() {
   }
   ed.sel = null; preview(); segPanel(); pz.fit(MM.bounds(ed.g), Infinity);
   const nl = shapes.filter(x => x.k === "loja").length;
-  msg($("pmsg"), `✓ Detectadas ${nl} lojas, ${shapes.length - nl} área(s) de corredor e ${links.length} trechos de caminho. Agora toque em cada forma e escolha qual loja é (ou toque no nome na lista "sem forma"). Confira a Entrada e salve.`, true);
+  msg($("pmsg"), `Detectadas ${nl} lojas, ${shapes.length - nl} área(s) de corredor e ${links.length} trechos de caminho. Agora toque em cada forma e escolha qual loja é (ou toque no nome na lista "sem forma"). Confira a Entrada e salve.`, true);
 }
 $("detect").onclick = () => detectShapes().catch(e => msg($("pmsg"), "Não consegui analisar: " + e.message));
 async function persist(key, dados) {
@@ -841,7 +885,7 @@ async function persist(key, dados) {
 }
 $("psave").onclick = async () => {
   LAY[ed.key] = JSON.parse(JSON.stringify(ed.lay));
-  try { await persist(ed.key, LAY[ed.key]); rebuild(); setDirty(false); msg($("pmsg"), sb ? "✓ Planta salva. Já vale para todos os usuários." : "Planta salva neste navegador. Use “Exportar layout.json” para publicar no site.", true); }
+  try { await persist(ed.key, LAY[ed.key]); rebuild(); setDirty(false); msg($("pmsg"), sb ? "Planta salva. Já vale para todos os usuários." : "Planta salva neste navegador. Use “Exportar layout.json” para publicar no site.", true); }
   catch (e) { msg($("pmsg"), "Erro ao salvar: " + e.message); }
 };
 $("preset").onclick = async () => { if (!confirm("Voltar este piso para a planta esquemática automática? Sua edição será perdida.")) return; delete LAY[ed.key]; try { await persist(ed.key, null); } catch (e) { return msg($("pmsg"), "Erro: " + e.message); } rebuild(); openGroup(ed.key); };
@@ -865,7 +909,7 @@ async function openQR() {
 function renderQR() {
   const g = built.G[$("qg").value], base = $("qbase").value.trim().replace(/#.*$/, "");
   $("qrs").innerHTML = MM.qrPoints(g).map(p => { const q = qrcode(0, "M"); q.addData(base + "#" + p.code); q.make();
-    return `<div class="qr">${q.createSvgTag({ cellSize: 4, margin: 2, scalable: true })}<b>📍 ${esc(p.label)}</b><span>${esc(MM.BUILD[g.b].name)} · ${esc(MM.FLOORS[g.f])}</span><span>Aponte a câmera e veja o mapa das lojas</span></div>`; }).join("");
+    return `<div class="qr">${q.createSvgTag({ cellSize: 4, margin: 2, scalable: true })}<b>${esc(p.label)}</b><span>${esc(MM.BUILD[g.b].name)} · ${esc(MM.FLOORS[g.f])}</span><span>Aponte a câmera e veja o mapa das lojas</span></div>`; }).join("");
 }
 $("qg").onchange = renderQR; $("qbase").oninput = renderQR; $("qprint").onclick = () => window.print();
 
