@@ -58,6 +58,10 @@ Sem preencher o `config.js` o app funciona em modo estático (dados embutidos, s
 
 ## Novidades
 
+### Nomes das ruas na Região (cache v24)
+
+- O nome da rua da entrada aparece no trecho mais perto da porta e, no celular, a placa do prédio não cobre essa rua. Ruas que vinham por extenso no OpenStreetMap ficaram com o número (Rua 227, Rua 62).
+
 ### Região com as ruas (cache v23)
 
 - Aba **Região**: o shopping no lugar certo, com as ruas em volta. Tocar no prédio abre o mapa das lojas. Funciona sem internet e sem mensalidade.

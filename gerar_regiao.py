@@ -25,7 +25,8 @@ REFERENCIAS = {1356928550: "Planetário", 993337262: "Terminal Paulo Garcia", 72
 CAIXA = (-16.6660, -49.2620, -16.6575, -49.2515)  # sul, oeste, norte, leste
 LAT0, LNG0 = -16.6620, -49.2560                    # origem: x cresce para leste e y para sul, em metros
 
-CORRIGE = {"Rua 67 A": "Rua 67-A", "Avenida Goías": "Avenida Goiás"}
+CORRIGE = {"Rua 67 A": "Rua 67-A", "Avenida Goías": "Avenida Goiás",
+           "Rua Duzento e Vinte e Sete": "Rua 227", "Rua Sessenta e Dois": "Rua 62"}
 LARGURA = {"primary": 13, "secondary": 11, "tertiary": 10, "primary_link": 8, "residential": 8, "living_street": 6}
 KM = 111320
 KX = KM * math.cos(math.radians(LAT0))

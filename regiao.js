@@ -82,8 +82,9 @@ function regRotulos() {
     const visivel = x > 0 && x < W && y > 0 && y < H, c = [[x - w / 2, y - 14 - h], [x - w / 2, y + 14], [x + 14, y - h / 2], [x - 14 - w, y - h / 2], [x + 10, y - 10 - h], [x - 10 - w, y - 10 - h], [x + 10, y + 10], [x - 10 - w, y + 10]];
     [.25, .75].forEach(z => c.push([x - w * z, y - 14 - h], [x - w * z, y + 14])); cx.slice(0, fixos).forEach(o => { if (o.x0 > W / 2) c.push([o.x0 - w - 1, y - 14 - h], [o.x0 - w - 1, y + 14]); }); /* encostada nos botões */
     pl.style.display = visivel ? "" : "none"; if (!visivel) return;
+    const porta = caixa(X(p.ent[0]) - 8, Y(p.ent[1]) - 8, X(p.ent[0]) + 8, Y(p.ent[1]) + 8); /* com um prédio só, a rua da entrada fica à vista; com vários, a placa junto do ponto vale mais */
     let bom = null, mal = 1e9;
-    c.forEach(([a, b], i) => { const a2 = Math.max(4, Math.min(W - w - 4, a)), b2 = Math.max(4, Math.min(H - h - 4, b)), q = caixa(a2, b2, a2 + w, b2 + h); let v = i * .1 + Math.hypot(a2 - a, b2 - b) / 20; cx.forEach((o, j) => { if (bate(q, o)) v += j < fixos ? 60 : j < fixos + regItens.length ? 20 : 40; }); v += traco.filter(z => z[0] > q.x0 - 6 && z[0] < q.x1 + 6 && z[1] > q.y0 - 6 && z[1] < q.y1 + 6).length * 5; if (v < mal) { mal = v; bom = q; } });
+    c.forEach(([a, b], i) => { const a2 = Math.max(4, Math.min(W - w - 4, a)), b2 = Math.max(4, Math.min(H - h - 4, b)), q = caixa(a2, b2, a2 + w, b2 + h); let v = i * .1 + Math.hypot(a2 - a, b2 - b) / 20; cx.forEach((o, j) => { if (bate(q, o)) v += j < fixos ? 60 : j < fixos + regItens.length ? 20 : 40; }); v += traco.filter(z => z[0] > q.x0 - 6 && z[0] < q.x1 + 6 && z[1] > q.y0 - 6 && z[1] < q.y1 + 6).length * 5; if (lug.length === 1 && bate(q, porta)) v += 3; if (v < mal) { mal = v; bom = q; } });
     cx.push(caixa(bom.x0 - 3, bom.y0 - 3, bom.x1 + 3, bom.y1 + 3));
     pl.setAttribute("transform", `translate(${(bom.x0 - ox) / k} ${(bom.y0 - oy) / k}) scale(${e})`); r.setAttribute("width", w); r.setAttribute("height", h);
     n.setAttribute("x", 10); n.setAttribute("y", 19); s.setAttribute("x", 10); s.setAttribute("y", 35);
@@ -93,12 +94,15 @@ function regRotulos() {
   const passa = (t, c, x, y, r) => { const w = regMede(t, c, m), n = Math.ceil(w / 10), cs = Math.cos(r), sn = Math.sin(r), b = []; for (let i = 0; i <= n; i++) { const d = -w / 2 + w * i / n; b.push([x + cs * d, y + sn * d]); } return livre(b) ? b : null; };
   let h = ""; const ps = regPasso(), dentro = new Set(lug.map(([, p]) => p.rua)); regRuas().forEach(([a, b]) => REG.caminhos[a + ">" + b].trechos.forEach(t => dentro.add(t[0]))); if (ps) dentro.add(ps.nome);
   REG.refs.forEach(([t, x, y]) => { const b = passa(t, "rg-ref", X(x), Y(y), 0); if (b) { bolas.push(...b); h += `<text class="rg-ref" transform="translate(${x} ${y}) scale(${e})" dy="4">${esc(t)}</text>`; } });
+  /* rua da entrada: o nome vai no trecho mais perto da porta (a Rua 67-A tem um de cada lado da Av. Leste-Oeste) */
+  const portas = new Map(lug.map(([, p]) => [p.rua, p.ent]));
   const ruas = REG.nomes.slice().sort((a, b) => dentro.has(b[0]) - dentro.has(a[0]));
   ruas.forEach(([t, w, l]) => {
     if (k * w < 3 && !dentro.has(t)) return; /* de longe, só as ruas largas */
     const cl = "rg-nm" + (dentro.has(t) ? " rg-forte" : ""), larg = regMede(t, cl, m), postos = [];
     if (!l.ord) { l.sort((a, b) => b[3] - a[3]); l.ord = true; }
-    for (const [x, y, a, L] of l) { if (L * k < larg + 6) break; const sx = X(x), sy = Y(y); if (sx < 0 || sy < 0 || sx > W || sy > H || postos.some(p => Math.hypot(p[0] - sx, p[1] - sy) < 320)) continue; const b = passa(t, cl, sx, sy, a * Math.PI / 180); if (!b) continue; bolas.push(...b); postos.push([sx, sy]); h += `<text class="${cl}" transform="translate(${x} ${y}) rotate(${a}) scale(${e})" dy="4.5">${esc(t)}</text>`; if (postos.length > 2) break; }
+    const pt = portas.get(t), dp = q => Math.hypot(q[0] - pt[0], q[1] - pt[1]);
+    for (const [x, y, a, L] of pt ? l.slice().sort((a, b) => dp(a) - dp(b)) : l) { if (L * k < larg + 6) { if (pt) continue; break; } const sx = X(x), sy = Y(y); if (sx < 0 || sy < 0 || sx > W || sy > H || postos.some(p => Math.hypot(p[0] - sx, p[1] - sy) < 320)) continue; const b = passa(t, cl, sx, sy, a * Math.PI / 180); if (!b) continue; bolas.push(...b); postos.push([sx, sy]); h += `<text class="${cl}" transform="translate(${x} ${y}) rotate(${a}) scale(${e})" dy="4.5">${esc(t)}</text>`; if (postos.length > 2) break; }
   });
   cam.innerHTML = h;
 }
